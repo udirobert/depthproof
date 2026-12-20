@@ -48,6 +48,8 @@ LAS is the dominant exchange format for subsurface well data — a 1992 public-d
 - **Service companies and digitization vendors**: pre-delivery conformance checking with evidence hashes turns "the file you sent was broken" disputes into a shared factual record.
 - **Subsurface data science**: ML pipelines trained on LAS corpora inherit every silent corruption; a strict validation gate with semantic fingerprinting makes dataset versioning and deduplication measurable.
 
+**Companion layer — digitization fidelity.** DepthProof validates the LAS file itself; it does not measure whether a digitized curve faithfully reproduces the paper or raster scan it came from. That adjacent problem is addressed by [Inkwell](https://github.com/sneldao/inkwell) ([hosted tour](https://inkwell.persidian.com/)), an independent audit bench for scanned well-log digitization. The two failure modes are orthogonal: a file can be fully LAS-conforming yet wrongly traced, or faithfully traced yet malformed on delivery. A defensible intake pipeline needs both layers — format evidence from DepthProof, scan-linked fidelity evidence from Inkwell.
+
 The single-file, zero-dependency artifact matters commercially too: it runs in air-gapped data rooms, on regulatory portals, in CI pipelines and on any machine with Python 3.10+, with nothing to license (MIT — see `LICENSE`), install or audit beyond the 24 KB artifact itself.
 
 ## Quick start
