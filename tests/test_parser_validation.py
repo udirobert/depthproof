@@ -140,13 +140,17 @@ class DataValidationTests(unittest.TestCase):
         self.assertIn("index-stop-mismatch", codes(doc))
         self.assertIn("row-count-mismatch", codes(doc))
 
-    def test_step_zero_is_error(self):
+    def test_step_zero_declares_nonuniform_grid_as_informational(self):
         text = las_text().replace(
             " STEP.FT                         0.5",
             " STEP.FT                         0.0",
         )
         doc = validate_text(text)
-        self.assertIn("metadata-step-zero", codes(doc))
+        finding = next(
+            f for f in doc.findings.findings if f.rule == "metadata-step-zero"
+        )
+        self.assertEqual("info", finding.severity)
+        self.assertNotIn("row-count-mismatch", codes(doc))
 
     def test_wrapped_eof_incomplete_record_is_detected(self):
         text = las_text(wrap="YES")

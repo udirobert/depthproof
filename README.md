@@ -23,12 +23,12 @@ cd depthproof
 python3 test_all.py
 ```
 
-Download the prebuilt single-file artifact from the [v0.1.0 release](https://github.com/udirobert/depthproof/releases/tag/v0.1.0), or build it yourself:
+Download the prebuilt single-file artifact from the [v0.2.0 release](https://github.com/udirobert/depthproof/releases/tag/v0.2.0), or build it yourself:
 
 ```bash
 python3 scripts/build_zipapp.py
-python3 dist/depthproof-0.1.0.pyz --version
-python3 dist/depthproof-0.1.0.pyz validate fixtures/pair/reference.las
+python3 dist/depthproof-0.2.0.pyz --version
+python3 dist/depthproof-0.2.0.pyz validate fixtures/pair/reference.las
 ```
 
 The `.pyz` uses only the Python standard library and is the build artifact supplied as the submission's required way to see the project.
@@ -76,7 +76,7 @@ python3 -m depthproof rules --json
 python3 test_all.py
 ```
 
-At the time of submission preparation this runs **102 tests** in about one second on the development machine. The suite includes:
+At the time of submission preparation this runs **111 tests** in a few seconds on the development machine. The suite includes:
 
 - strict LAS delimiter and section-structure tests
 - increasing and decreasing exact depth-grid tests
@@ -115,8 +115,9 @@ DepthProof targets **LAS 2.0**. It validates, among other things:
 - duplicate index values
 - first/last index agreement with `STRT`/`STOP`
 - row-count agreement with `STRT`/`STOP`/`STEP`
+- `STEP 0` as the LAS 2.0 nonuniform-grid declaration, with index direction still checked from `STRT` to `STOP`
 - NULL sentinel accounting and high-null-ratio warnings
-- ASCII printable-character and line-ending conformance
+- ASCII printable-character and line-ending conformance, including the LAS 2.0 allowance for an unterminated final line
 - blank lines and comments in the data section
 
 Custom/vendor sections after `~V` and before `~A` are retained as opaque text rather than misparsed as standard headers.
@@ -126,7 +127,7 @@ Custom/vendor sections after `~V` and before `~A` are retained as opaque text ra
 - **fatal** — input cannot be meaningfully processed, or a hard resource limit is exceeded
 - **error** — format, structural or numeric-grid violation
 - **warning** — compatibility/provenance concern that does not prevent semantic interpretation
-- **info** — explicit evidence about valid but noteworthy input, such as a comment inside data
+- **info** — explicit evidence about valid but noteworthy input, such as STEP 0 declaring a nonuniform grid
 
 Every diagnostic has a stable rule id such as `DP015` and, where applicable, a 1-based line and column.
 
@@ -149,7 +150,7 @@ Every validation summary contains `semanticSha256`: a SHA-256 fingerprint of Dep
 Example against the bundled pair:
 
 ```text
-DepthProof 0.1.0 diff: DIFFERENT
+DepthProof 0.2.0 diff: DIFFERENT
 ...
 channels:
   GR: different; 3/5 equal, 1 numeric and 1 null mismatches, max difference 0.4
@@ -224,7 +225,7 @@ depthproof/
   report.py       text and JSON evidence reports
   rules.py        stable public rule catalog
 scripts/
-  build_zipapp.py  reproducible single-file artifact build
+  build_zipapp.py  self-contained single-file artifact build
 tests/
   specification, adversarial, property, mutation, oracle, throughput and CLI tests
 fixtures/
@@ -255,12 +256,12 @@ Expected outcomes: the tests pass; the synthetic reference validates cleanly; th
 
 ## Development verification performed
 
-- `python3 test_all.py` — 102 tests passed
-- `python3.12 test_all.py` — 102 tests passed
+- `python3 test_all.py` — 111 tests passed
+- `python3.12 test_all.py` — 111 tests passed
 - `ruff check depthproof tests test_all.py` — passed
 - the bundled WVGES excerpt validates with only the documented LF-line-ending warning
 - the bundled reference/candidate pair produces the expected two-difference semantic diff
-- fresh-archive verification in a clean Daytona Python 3.12 sandbox: 102 tests passed, reference validation exited 0, differing pair diff exited 1
+- fresh-archive verification in a clean Daytona Python 3.12 sandbox: 111 tests passed, reference validation exited 0, differing pair diff exited 1
 - remote hostile-input probes: 100,000 valid rows validated in about 1.3 s; 100,001 rows hit the structured row cap; 1 MiB binary input, 20,000 repeated-index rows, oversize input and a 64 MiB NUL input all completed without tracebacks
 
 ## AI-use disclosure

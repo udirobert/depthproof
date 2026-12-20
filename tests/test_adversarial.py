@@ -163,12 +163,69 @@ class TruncationSemanticsTests(unittest.TestCase):
         self.assertNotIn("index-stop-mismatch", codes(doc))
         self.assertNotIn("row-count-mismatch", codes(doc))
 
-    def test_missing_final_crlf_is_a_line_ending_finding(self):
+    def test_missing_final_crlf_is_allowed_by_las_20(self):
         text = las_text()
         self.assertTrue(text.endswith("\r\n"))
         doc = validate_text(text[:-2])
-        self.assertIn("nonstandard-line-ending", codes(doc))
+        self.assertNotIn("nonstandard-line-ending", codes(doc))
         self.assertNotIn("missing-section", codes(doc))
+
+
+class NonuniformGridTests(unittest.TestCase):
+    def test_irregular_increasing_grid_with_step_zero_is_valid(self):
+        rows = ((100.0, 10.0), (100.25, 11.0), (100.75, 12.0))
+        text = las_text(rows=rows)
+        text = text.replace(
+            " STOP.FT                       101.0",
+            " STOP.FT                       100.75",
+        )
+        text = text.replace(
+            " STEP.FT                         0.5",
+            " STEP.FT                         0.0",
+        )
+        doc = validate_text(text)
+        self.assertEqual(
+            [],
+            [
+                (f.rule, f.message)
+                for f in doc.findings.findings
+                if f.severity in {"fatal", "error"}
+            ],
+        )
+        self.assertIn("metadata-step-zero", codes(doc))
+
+    def test_irregular_decreasing_grid_with_step_zero_is_valid(self):
+        rows = ((101.0, 10.0), (100.75, 11.0), (100.0, 12.0))
+        text = las_text(rows=rows)
+        text = text.replace(
+            " STRT.FT                       100.0",
+            " STRT.FT                       101.0",
+        )
+        text = text.replace(
+            " STOP.FT                       101.0",
+            " STOP.FT                       100.0",
+        )
+        text = text.replace(
+            " STEP.FT                         0.5",
+            " STEP.FT                         0.0",
+        )
+        doc = validate_text(text)
+        self.assertNotIn("index-not-monotonic", codes(doc))
+        self.assertNotIn("metadata-direction-mismatch", codes(doc))
+
+    def test_step_zero_still_enforces_start_stop_direction(self):
+        rows = ((100.0, 10.0), (101.0, 11.0), (100.5, 12.0))
+        text = las_text(rows=rows)
+        text = text.replace(
+            " STOP.FT                       101.0",
+            " STOP.FT                       100.5",
+        )
+        text = text.replace(
+            " STEP.FT                         0.5",
+            " STEP.FT                         0.0",
+        )
+        doc = validate_text(text)
+        self.assertIn("index-not-monotonic", codes(doc))
 
 
 class MetadataNumericFormTests(unittest.TestCase):
@@ -193,3 +250,21 @@ class MetadataNumericFormTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RowCapExactnessTests(unittest.TestCase):
+    def test_row_cap_retains_at_most_the_configured_rows(self):
+        rows = tuple((100 + index * 0.5, 1.0) for index in range(6))
+        text = las_text(rows=rows)
+        doc = validate_text(text, max_rows=3)
+        self.assertEqual(3, len(doc.rows))
+        self.assertIn("resource-limit", codes(doc))
+
+    def test_wrapped_incomplete_eof_row_does_not_exceed_row_cap(self):
+        rows = tuple((100 + index * 0.5, 1.0) for index in range(4))
+        text = las_text(rows=rows, wrap="YES")
+        parts = text.split("\r\n")
+        parts[-3] = ""
+        doc = validate_text("\r\n".join(parts), max_rows=3)
+        self.assertLessEqual(len(doc.rows), 3)
+        self.assertIn("resource-limit", codes(doc))

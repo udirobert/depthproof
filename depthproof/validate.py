@@ -164,7 +164,7 @@ def validate_document(doc):
                 )
             else:
                 seen[key] = curve.line
-        first = curves[0].mnemonic.upper()
+        first = curves[0].mnemonic
         if first not in INDEX_MNEMONICS:
             findings.add(
                 "missing-index-curve",
@@ -194,7 +194,7 @@ def validate_document(doc):
                         f"{mnemonic} uses unit {unit!r}; depth indexes must use M, F or FT",
                         line=line,
                     )
-        if units and index_unit:
+        if units:
             expected = units[0][1]
             for mnemonic, unit, line in units[1:] + [
                 ("index curve", index_unit, curves[0].line)
@@ -219,7 +219,10 @@ def validate_document(doc):
     step = metadata.get("STEP")
     null = metadata.get("NULL")
     if step == Decimal(0):
-        findings.add("metadata-step-zero", "STEP must be non-zero")
+        findings.add(
+            "metadata-step-zero",
+            "STEP is zero; LAS 2.0 uses this when successive index increments are not exactly consistent",
+        )
 
     if (
         strt is not None
@@ -247,6 +250,12 @@ def validate_document(doc):
                     line=item.line if item else None,
                 )
 
+    monotonic_direction = None
+    if step not in (None, Decimal(0)):
+        monotonic_direction = 1 if step > 0 else -1
+    elif strt is not None and stop is not None and strt != stop:
+        monotonic_direction = sign_of_pair(subtract_parts(stop, strt))
+
     indexes = []
     index_seen = set()
     previous = None
@@ -267,14 +276,14 @@ def validate_document(doc):
             duplicates.add(index)
         indexes.append(index)
         index_seen.add(index)
-        if previous is not None and step not in (None, Decimal(0)):
-            if step > 0 and index <= previous:
+        if previous is not None and monotonic_direction is not None:
+            if monotonic_direction > 0 and index <= previous:
                 findings.add(
                     "index-not-monotonic",
                     f"index {index} does not increase after {previous}",
                     line=row.line,
                 )
-            elif step < 0 and index >= previous:
+            elif monotonic_direction < 0 and index >= previous:
                 findings.add(
                     "index-not-monotonic",
                     f"index {index} does not decrease after {previous}",

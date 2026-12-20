@@ -15,6 +15,7 @@ from .model import DataRow, FindingCollector, HeaderItem, LasDocument, Section
 
 PLAIN_NUMBER = re.compile(r"^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$")
 EXP_NUMBER = re.compile(r"^[+-]?(?:\d+(?:\.\d*)?|\.\d+)[eE][+-]?\d+$")
+LINE_ENDING = re.compile(rb"\r\n|\r|\n")
 HEADER_SECTION_KEYS = {"V", "W", "C", "P"}
 OPAQUE_STANDARD_KEYS = {"O"}
 RESERVED_KEYS = HEADER_SECTION_KEYS | OPAQUE_STANDARD_KEYS | {"A"}
@@ -40,19 +41,19 @@ def metadata_decimal(text):
 
 
 def physical_lines(data: bytes):
-    """Yield (line_number, content_bytes, ending_name)."""
-    raw_lines = data.splitlines(keepends=True)
-    if not raw_lines and data:
-        raw_lines = [data]
-    for number, raw in enumerate(raw_lines, 1):
-        if raw.endswith(b"\r\n"):
-            yield number, raw[:-2], "crlf"
-        elif raw.endswith(b"\n"):
-            yield number, raw[:-1], "lf"
-        elif raw.endswith(b"\r"):
-            yield number, raw[:-1], "cr"
-        else:
-            yield number, raw, "none"
+    """Yield (line_number, content_bytes, ending_name) without a full line list."""
+    position = 0
+    line_number = 1
+    for match in LINE_ENDING.finditer(data):
+        terminator = match.group()
+        ending = (
+            "crlf" if terminator == b"\r\n" else "cr" if terminator == b"\r" else "lf"
+        )
+        yield line_number, data[position : match.start()], ending
+        position = match.end()
+        line_number += 1
+    if position < len(data):
+        yield line_number, data[position:], "none"
 
 
 def scan_characters(raw: bytes, line_no: int, findings: FindingCollector):
@@ -176,10 +177,18 @@ def normalize_row(tokens, count, line_no, findings, max_token=128):
     return DataRow(values=tuple(values), line=line_no)
 
 
+def terminator_bytes(ending):
+    if ending == "crlf":
+        return b"\r\n"
+    if ending in {"lf", "cr"}:
+        return b"\n" if ending == "lf" else b"\r"
+    return b""
+
+
 def parse_data_lines(data_lines, curve_count, wrap, findings, max_rows, max_token=128):
     rows = []
     if curve_count <= 0:
-        for line_no, _text in data_lines:
+        for line_no, _text, _physical_length in data_lines:
             if curve_count == 0:
                 findings.add(
                     "missing-curve-definition",
@@ -189,27 +198,16 @@ def parse_data_lines(data_lines, curve_count, wrap, findings, max_rows, max_toke
         return rows
 
     if wrap != "YES":
-        for line_no, text in data_lines:
+        for line_no, text, _physical_length in data_lines:
             stripped = text.strip()
-            if not stripped:
-                findings.add(
-                    "blank-data-line",
-                    "blank line inside the data section was ignored",
-                    line=line_no,
-                )
-                continue
-            if stripped.startswith("#"):
-                findings.add(
-                    "comment-in-data",
-                    "comment line inside the data section was ignored",
-                    line=line_no,
-                )
+            if not stripped or stripped.startswith("#"):
                 continue
             row = normalize_row(
                 stripped.split(), curve_count, line_no, findings, max_token=max_token
             )
             rows.append(row)
             if len(rows) > max_rows:
+                rows.pop()
                 findings.add(
                     "resource-limit", f"more than {max_rows} data rows", line=line_no
                 )
@@ -234,30 +232,18 @@ def parse_data_lines(data_lines, curve_count, wrap, findings, max_rows, max_toke
             current_tokens = []
             current_line = None
 
-    for line_no, text in data_lines:
-        # LAS wrapped-mode lines are at most 80 characters including CR and
-        # LF. physical_lines strips the terminator, so the CRLF-inclusive
-        # length is len(text)+2 even when a nonstandard LF-only input is used.
-        if len(text) + 2 > 80:
+    for line_no, text, physical_length in data_lines:
+        # LAS wrapped-mode lines are at most 80 characters including the
+        # line terminator actually present. The final line may legitimately
+        # have no terminator, and LF-only input has a one-byte terminator.
+        if physical_length > 80:
             findings.add(
                 "wrapped-line-too-long",
-                f"wrapped data line is {len(text) + 2} characters including CR/LF; maximum is 80",
+                f"wrapped data line is {physical_length} characters including its line terminator; maximum is 80",
                 line=line_no,
             )
         stripped = text.strip()
-        if not stripped:
-            findings.add(
-                "blank-data-line",
-                "blank line inside the data section was ignored",
-                line=line_no,
-            )
-            continue
-        if stripped.startswith("#"):
-            findings.add(
-                "comment-in-data",
-                "comment line inside the data section was ignored",
-                line=line_no,
-            )
+        if not stripped or stripped.startswith("#"):
             continue
         tokens = stripped.split()
         if not current_tokens:
@@ -281,6 +267,7 @@ def parse_data_lines(data_lines, curve_count, wrap, findings, max_rows, max_toke
         elif len(current_tokens) == curve_count:
             finish()
         if len(rows) > max_rows:
+            rows.pop()
             findings.add(
                 "resource-limit", f"more than {max_rows} data rows", line=line_no
             )
@@ -292,11 +279,20 @@ def parse_data_lines(data_lines, curve_count, wrap, findings, max_rows, max_toke
             f"wrapped record starting here has {len(current_tokens)} of {curve_count} values at end of file",
             line=current_line,
         )
-        rows.append(
-            normalize_row(
-                current_tokens, curve_count, current_line, findings, max_token=max_token
+        if len(rows) >= max_rows:
+            findings.add(
+                "resource-limit", f"more than {max_rows} data rows", line=current_line
             )
-        )
+        else:
+            rows.append(
+                normalize_row(
+                    current_tokens,
+                    curve_count,
+                    current_line,
+                    findings,
+                    max_token=max_token,
+                )
+            )
     return rows
 
 
@@ -308,34 +304,18 @@ def parse_las_bytes(data: bytes, source="<stdin>", max_rows=100000, max_token=12
         findings.add("empty-file", "input contains no bytes")
         return LasDocument(source, digest, byte_count, [], [], findings, 0, {})
 
-    lines = list(physical_lines(data))
     endings = {"crlf": 0, "lf": 0, "cr": 0, "none": 0}
-    decoded = []
-    for line_no, raw, ending in lines:
-        endings[ending] += 1
-        scan_characters(raw, line_no, findings)
-        decoded.append((line_no, raw.decode("ascii", errors="replace")))
-    if endings["lf"] or endings["cr"] or endings["none"]:
-        details = []
-        if endings["lf"]:
-            details.append(f"{endings['lf']} LF-only")
-        if endings["cr"]:
-            details.append(f"{endings['cr']} CR-only")
-        if endings["none"]:
-            details.append("unterminated final line")
-        findings.add(
-            "nonstandard-line-ending",
-            "input uses non-CRLF line termination ("
-            + ", ".join(details)
-            + "); LAS 2.0 specifies CRLF",
-        )
-
     sections = []
     current = None
     data_lines = []
     in_data = False
+    line_count = 0
 
-    for line_no, text in decoded:
+    for line_no, raw, ending in physical_lines(data):
+        line_count = line_no
+        endings[ending] += 1
+        scan_characters(raw, line_no, findings)
+        text = raw.decode("ascii", errors="replace")
         stripped = text.lstrip()
         if not in_data and stripped.startswith("~"):
             raw_key = stripped[1:2]
@@ -367,7 +347,25 @@ def parse_las_bytes(data: bytes, source="<stdin>", max_rows=100000, max_token=12
                     line=line_no,
                 )
             else:
-                data_lines.append((line_no, text))
+                physical_length = len(raw) + len(terminator_bytes(ending))
+                if not stripped:
+                    findings.add(
+                        "blank-data-line",
+                        "blank line inside the data section was ignored",
+                        line=line_no,
+                    )
+                    if physical_length > 80:
+                        data_lines.append((line_no, text, physical_length))
+                elif stripped.startswith("#"):
+                    findings.add(
+                        "comment-in-data",
+                        "comment line inside the data section was ignored",
+                        line=line_no,
+                    )
+                    if physical_length > 80:
+                        data_lines.append((line_no, text, physical_length))
+                else:
+                    data_lines.append((line_no, text, physical_length))
             continue
 
         if current is None:
@@ -379,6 +377,12 @@ def parse_las_bytes(data: bytes, source="<stdin>", max_rows=100000, max_token=12
                 )
             continue
         current.opaque_lines.append((line_no, text))
+
+    if endings["lf"] or endings["cr"]:
+        findings.add(
+            "nonstandard-line-ending",
+            f"input uses LF-only or CR-only termination ({endings['lf']} LF, {endings['cr']} CR lines); LAS 2.0 specifies CRLF except optionally on the last line",
+        )
 
     # Parse only the formatted header sections. ~O and custom sections are
     # deliberately opaque because free text there must not be misparsed.
@@ -437,11 +441,11 @@ def parse_las_bytes(data: bytes, source="<stdin>", max_rows=100000, max_token=12
         section.opaque_lines = [line for _line_no, line in section.opaque_lines]
 
     temp = LasDocument(
-        source, digest, byte_count, sections, [], findings, len(lines), endings
+        source, digest, byte_count, sections, [], findings, line_count, endings
     )
     rows = parse_data_lines(
         data_lines, len(temp.curves), temp.wrap, findings, max_rows, max_token=max_token
     )
     return LasDocument(
-        source, digest, byte_count, sections, rows, findings, len(lines), endings
+        source, digest, byte_count, sections, rows, findings, line_count, endings
     )

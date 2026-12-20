@@ -159,7 +159,10 @@ RULES = {
         "DP023", "Duplicate index value", "error", "Two rows use the same index value."
     ),
     "metadata-step-zero": _r(
-        "DP024", "STEP is zero", "error", "STEP must be non-zero."
+        "DP024",
+        "STEP zero declares a nonuniform grid",
+        "info",
+        "LAS 2.0 uses STEP 0 when successive index increments are not exactly consistent.",
     ),
     "metadata-direction-mismatch": _r(
         "DP025",
@@ -195,8 +198,8 @@ RULES = {
     "comment-in-data": _r(
         "DP031",
         "Comment inside data section",
-        "info",
-        "A comment line inside the ASCII data section was ignored.",
+        "error",
+        "LAS 2.0 defines comment lines above ~A; a comment inside the ASCII data section is not a numeric measurement row.",
     ),
     "blank-data-line": _r(
         "DP032",

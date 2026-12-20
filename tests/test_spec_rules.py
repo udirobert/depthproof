@@ -101,6 +101,31 @@ class WrappedModeSpecTests(unittest.TestCase):
         doc = validate_text(text)
         self.assertNotIn("wrapped-line-too-long", codes(doc))
 
+    def test_unterminated_final_wrapped_line_has_no_terminator_bytes(self):
+        rows = ((100.0, 10.0), (100.5, 11.0), (101.0, "1" * 79))
+        text = las_text(rows=rows, wrap="YES")[:-2]
+        doc = validate_text(text)
+        self.assertNotIn("wrapped-line-too-long", codes(doc))
+        self.assertNotIn("incomplete-wrapped-row", codes(doc))
+
+    def test_lf_only_wrapped_line_length_counts_one_terminator_byte(self):
+        rows = ((100.0, 10.0), (100.5, 11.0), (101.0, "1" * 78))
+        text = las_text(rows=rows, wrap="YES", newline="\n")
+        doc = validate_text(text)
+        self.assertIn("nonstandard-line-ending", codes(doc))
+        self.assertNotIn("wrapped-line-too-long", codes(doc))
+
+    def test_blank_index_unit_is_not_exempt_from_unit_consistency(self):
+        text = las_text().replace(" DEPT.FT", " DEPT.  ")
+        doc = validate_text(text)
+        self.assertIn("index-unit-mismatch", codes(doc))
+        self.assertIn("invalid-index-unit", codes(doc))
+
+    def test_lowercase_index_mnemonic_is_not_one_of_the_valid_index_mnemonics(self):
+        text = las_text().replace(" DEPT.FT", " dept.FT")
+        doc = validate_text(text)
+        self.assertIn("missing-index-curve", codes(doc))
+
 
 class ProvenanceSpecTests(unittest.TestCase):
     def test_missing_core_provenance_line_is_warning_not_numeric_failure(self):
@@ -191,14 +216,11 @@ class HeaderComponentCharacterTests(unittest.TestCase):
         doc = validate_text(text)
         self.assertIn("invalid-wrap", codes(doc))
 
-    def test_comment_in_data_is_informational_not_a_compliance_error(self):
+    def test_comment_in_data_is_a_compliance_error(self):
         text = las_text().replace(" 100.5 11", "# acquired before casing\r\n 100.5 11")
         doc = validate_text(text)
         finding = next(f for f in doc.findings.findings if f.rule == "comment-in-data")
-        self.assertEqual("info", finding.severity)
-        self.assertFalse(
-            [f for f in doc.findings.findings if f.severity in {"fatal", "error"}]
-        )
+        self.assertEqual("error", finding.severity)
 
 
 if __name__ == "__main__":
