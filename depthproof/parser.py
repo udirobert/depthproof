@@ -1,0 +1,338 @@
+"""Strict, loss-aware LAS 2.0 parser.
+
+The parser deliberately separates physical input handling, section parsing and
+numeric data parsing. It records enough raw evidence for line-precise reports
+without attempting silent repair.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import re
+from decimal import Decimal, InvalidOperation
+
+from .model import DataRow, FindingCollector, HeaderItem, LasDocument, Section
+
+PLAIN_NUMBER = re.compile(r"^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$")
+EXP_NUMBER = re.compile(r"^[+-]?(?:\d+(?:\.\d*)?|\.\d+)[eE][+-]?\d+$")
+HEADER_SECTION_KEYS = {"V", "W", "C", "P"}
+OPAQUE_STANDARD_KEYS = {"O"}
+RESERVED_KEYS = HEADER_SECTION_KEYS | OPAQUE_STANDARD_KEYS | {"A"}
+
+
+def physical_lines(data: bytes):
+    """Yield (line_number, content_bytes, ending_name)."""
+    raw_lines = data.splitlines(keepends=True)
+    if not raw_lines and data:
+        raw_lines = [data]
+    for number, raw in enumerate(raw_lines, 1):
+        if raw.endswith(b"\r\n"):
+            yield number, raw[:-2], "crlf"
+        elif raw.endswith(b"\n"):
+            yield number, raw[:-1], "lf"
+        elif raw.endswith(b"\r"):
+            yield number, raw[:-1], "cr"
+        else:
+            yield number, raw, "none"
+
+
+def scan_characters(raw: bytes, line_no: int, findings: FindingCollector):
+    bad = []
+    for column, byte in enumerate(raw, 1):
+        if not (32 <= byte <= 126):
+            bad.append((column, byte))
+    for column, byte in bad[:5]:
+        findings.add(
+            "invalid-character",
+            f"byte 0x{byte:02x} is outside the LAS printable ASCII set",
+            line=line_no,
+            column=column,
+        )
+    if len(bad) > 5:
+        findings.add(
+            "invalid-character",
+            f"{len(bad) - 5} further non-LAS bytes occur on this line",
+            line=line_no,
+        )
+
+
+def parse_header_item(raw: str, line_no: int):
+    """Parse MNEM.UNIT VALUE : DESCRIPTION without guessing.
+
+    The unit is present only when non-whitespace text directly follows the dot.
+    This mirrors the ambiguous but conventional LAS text layout.
+    """
+    # LAS 2.0 delimiters are the first dot, the first space after that dot,
+    # and the LAST colon. Using the last colon is essential because free-text
+    # descriptions may themselves contain colons.
+    colon = raw.rfind(":")
+    if colon < 0:
+        return None
+    left = raw[:colon]
+    description = raw[colon + 1 :]
+    dot = left.find(".")
+    if dot < 0:
+        return None
+    mnemonic = left[:dot].strip()
+    if not mnemonic:
+        return None
+    after = left[dot + 1 :]
+    space = after.find(" ")
+    if space < 0:
+        return None
+    unit = after[:space].strip()
+    value = after[space + 1 :].strip()
+    return HeaderItem(
+        mnemonic=mnemonic,
+        unit=unit,
+        value=value,
+        description=description.strip(),
+        line=line_no,
+        raw=raw,
+    )
+
+
+def parse_number(token: str, line_no: int, findings: FindingCollector, max_token=128):
+    if len(token) > max_token:
+        findings.add(
+            "long-token",
+            f"numeric token is {len(token)} characters, above the {max_token}-character safety limit",
+            line=line_no,
+        )
+        return None
+    exponent = False
+    if PLAIN_NUMBER.match(token):
+        pass
+    elif EXP_NUMBER.match(token):
+        exponent = True
+    else:
+        findings.add("invalid-number", f"{token!r} is not an integer or decimal floating-point value", line=line_no)
+        return None
+    if exponent:
+        exponent_text = re.search(r"[eE]([+-]?\d+)$", token).group(1)
+        if abs(int(exponent_text)) > 999:
+            findings.add(
+                "resource-limit",
+                f"numeric exponent {exponent_text} exceeds the ±999 exact-arithmetic safety bound",
+                line=line_no,
+            )
+            return None
+    try:
+        value = Decimal(token)
+    except (InvalidOperation, ValueError):
+        findings.add("invalid-number", f"{token!r} cannot be converted to a decimal number", line=line_no)
+        return None
+    if exponent:
+        findings.add(
+            "nonstandard-exponent",
+            f"{token!r} uses exponential notation outside the LAS 2.0 numeric format",
+            line=line_no,
+        )
+    return value
+
+
+def normalize_row(tokens, count, line_no, findings):
+    if len(tokens) != count:
+        findings.add(
+            "data-row-width",
+            f"row has {len(tokens)} values but {count} curves are defined",
+            line=line_no,
+        )
+    padded = list(tokens[:count]) + [None] * max(0, count - len(tokens))
+    values = []
+    for token in padded:
+        if token is None:
+            values.append(None)
+        else:
+            values.append(parse_number(token, line_no, findings))
+    return DataRow(values=values, tokens=tokens, line=line_no)
+
+
+def parse_data_lines(data_lines, curve_count, wrap, findings, max_rows):
+    rows = []
+    if curve_count <= 0:
+        for line_no, _text in data_lines:
+            if curve_count == 0:
+                findings.add("missing-curve-definition", "data cannot be mapped because no curves are defined", line=line_no)
+        return rows
+
+    if wrap != "YES":
+        for line_no, text in data_lines:
+            stripped = text.strip()
+            if not stripped:
+                findings.add("blank-data-line", "blank line inside the data section was ignored", line=line_no)
+                continue
+            if stripped.startswith("#"):
+                findings.add("comment-in-data", "comment line inside the data section was ignored", line=line_no)
+                continue
+            row = normalize_row(stripped.split(), curve_count, line_no, findings)
+            rows.append(row)
+            if len(rows) > max_rows:
+                findings.add("resource-limit", f"more than {max_rows} data rows", line=line_no)
+                break
+        return rows
+
+    current_tokens = []
+    current_line = None
+
+    def finish():
+        nonlocal current_tokens, current_line
+        if current_tokens:
+            rows.append(normalize_row(current_tokens, curve_count, current_line, findings))
+            current_tokens = []
+            current_line = None
+
+    for line_no, text in data_lines:
+        # LAS wrapped-mode lines are at most 80 characters including CR and
+        # LF. physical_lines strips the terminator, so the CRLF-inclusive
+        # length is len(text)+2 even when a nonstandard LF-only input is used.
+        if len(text) + 2 > 80:
+            findings.add(
+                "wrapped-line-too-long",
+                f"wrapped data line is {len(text) + 2} characters including CR/LF; maximum is 80",
+                line=line_no,
+            )
+        stripped = text.strip()
+        if not stripped:
+            findings.add("blank-data-line", "blank line inside the data section was ignored", line=line_no)
+            continue
+        if stripped.startswith("#"):
+            findings.add("comment-in-data", "comment line inside the data section was ignored", line=line_no)
+            continue
+        tokens = stripped.split()
+        if not current_tokens:
+            if len(tokens) != 1:
+                findings.add(
+                    "data-row-width",
+                    "wrapped record does not begin with a single index value; interpreting the line as one record",
+                    line=line_no,
+                )
+            current_tokens = list(tokens)
+            current_line = line_no
+        else:
+            current_tokens.extend(tokens)
+        if len(current_tokens) > curve_count:
+            findings.add(
+                "incomplete-wrapped-row",
+                f"wrapped record supplies more than {curve_count} values, so record boundaries are inconsistent",
+                line=line_no,
+            )
+            finish()
+        elif len(current_tokens) == curve_count:
+            finish()
+        if len(rows) > max_rows:
+            findings.add("resource-limit", f"more than {max_rows} data rows", line=line_no)
+            break
+
+    if current_tokens:
+        findings.add(
+            "incomplete-wrapped-row",
+            f"wrapped record starting here has {len(current_tokens)} of {curve_count} values at end of file",
+            line=current_line,
+        )
+        rows.append(normalize_row(current_tokens, curve_count, current_line, findings))
+    return rows
+
+
+def parse_las_bytes(data: bytes, source="<stdin>", max_rows=100000, max_token=128):
+    findings = FindingCollector()
+    digest = hashlib.sha256(data).hexdigest()
+    byte_count = len(data)
+    if byte_count == 0:
+        findings.add("empty-file", "input contains no bytes")
+        return LasDocument(source, digest, byte_count, [], [], findings, 0, {})
+
+    lines = list(physical_lines(data))
+    endings = {"crlf": 0, "lf": 0, "cr": 0, "none": 0}
+    decoded = []
+    for line_no, raw, ending in lines:
+        endings[ending] += 1
+        scan_characters(raw, line_no, findings)
+        decoded.append((line_no, raw.decode("ascii", errors="replace")))
+    if endings["lf"] or endings["cr"]:
+        findings.add(
+            "nonstandard-line-ending",
+            f"input uses LF-only or CR-only termination ({endings['lf']} LF, {endings['cr']} CR lines); LAS 2.0 specifies CRLF",
+        )
+
+    sections = []
+    current = None
+    data_lines = []
+    in_data = False
+
+    for line_no, text in decoded:
+        stripped = text.lstrip()
+        if not in_data and stripped.startswith("~"):
+            raw_key = stripped[1:2]
+            if not raw_key or not raw_key.isalpha():
+                findings.add(
+                    "malformed-section-header",
+                    "section header must have an alphabetic section character immediately after the tilde",
+                    line=line_no,
+                )
+            key = raw_key.upper() if raw_key else "?"
+            if raw_key.isalpha() and raw_key != raw_key.upper():
+                findings.add(
+                    "nonstandard-section-case",
+                    f"section character {raw_key!r} is lowercase; LAS reserved section characters are uppercase",
+                    line=line_no,
+                )
+            title = stripped[2:].strip() if len(stripped) > 2 else ""
+            current = Section(key=key, title=title, line=line_no)
+            sections.append(current)
+            if key == "A":
+                in_data = True
+            continue
+
+        if in_data:
+            if stripped.startswith("~"):
+                findings.add("section-after-data", "section header occurs inside or after the ASCII data section", line=line_no)
+            else:
+                data_lines.append((line_no, text))
+            continue
+
+        if current is None:
+            if stripped and not stripped.startswith("#"):
+                findings.add("stray-content", "content appears before the first LAS section header", line=line_no)
+            continue
+        current.opaque_lines.append((line_no, text))
+
+    # Parse only the formatted header sections. ~O and custom sections are
+    # deliberately opaque because free text there must not be misparsed.
+    for section in sections:
+        if section.key in HEADER_SECTION_KEYS:
+            seen = set()
+            for line_no, raw in section.opaque_lines:
+                stripped = raw.strip()
+                if not stripped or stripped.startswith("#"):
+                    continue
+                item = parse_header_item(raw, line_no)
+                if item is None:
+                    findings.add(
+                        "malformed-header-item",
+                        "expected MNEM.UNIT VALUE : DESCRIPTION",
+                        line=line_no,
+                    )
+                    continue
+                key = item.mnemonic.upper()
+                if key in seen:
+                    findings.add(
+                        "duplicate-header-item",
+                        f"mnemonic {item.mnemonic!r} occurs more than once in section ~{section.key}",
+                        line=line_no,
+                    )
+                seen.add(key)
+                section.items.append(item)
+        elif section.key not in OPAQUE_STANDARD_KEYS and section.key != "A":
+            if any(line.strip() and not line.strip().startswith("#") for _ln, line in section.opaque_lines):
+                findings.add(
+                    "unparsable-header-section",
+                    f"custom section ~{section.key} is retained as opaque text",
+                    line=section.line,
+                    severity="info",
+                )
+        section.opaque_lines = [line for _line_no, line in section.opaque_lines]
+
+    temp = LasDocument(source, digest, byte_count, sections, [], findings, len(lines), endings)
+    rows = parse_data_lines(data_lines, len(temp.curves), temp.wrap, findings, max_rows)
+    return LasDocument(source, digest, byte_count, sections, rows, findings, len(lines), endings)

@@ -1,0 +1,102 @@
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+from tests.helpers import las_text
+
+
+def run_cli(*args, input_bytes=None):
+    return subprocess.run(
+        [sys.executable, "-m", "depthproof", *args],
+        input=input_bytes,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        cwd=Path(__file__).resolve().parents[1],
+        timeout=10,
+    )
+
+
+class CliTests(unittest.TestCase):
+    def test_validate_valid_file_exits_zero(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "valid.las"
+            path.write_bytes(las_text().encode("ascii"))
+            result = run_cli("validate", str(path))
+        self.assertEqual(0, result.returncode, result.stderr.decode() + result.stdout.decode())
+        self.assertIn(b"VALID", result.stdout)
+        self.assertNotIn(b"Traceback", result.stderr)
+
+    def test_validate_malformed_file_exits_one_without_traceback(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "bad.las"
+            path.write_bytes(las_text().replace(" 100.5 11", " 100.5 BAD").encode("ascii"))
+            result = run_cli("validate", str(path))
+        self.assertEqual(1, result.returncode)
+        self.assertIn(b"DP015", result.stdout)
+        self.assertNotIn(b"Traceback", result.stderr)
+        self.assertEqual(b"", result.stderr)
+
+    def test_missing_file_exits_two_cleanly(self):
+        result = run_cli("validate", "does-not-exist.las")
+        self.assertEqual(2, result.returncode)
+        self.assertIn(b"DP000", result.stdout)
+        self.assertNotIn(b"Traceback", result.stderr)
+
+    def test_json_report_has_stable_contract(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "valid.las"
+            path.write_bytes(las_text().encode("ascii"))
+            result = run_cli("validate", str(path), "--json")
+        self.assertEqual(0, result.returncode)
+        report = json.loads(result.stdout)
+        self.assertEqual("depthproof", report["tool"]["name"])
+        self.assertEqual("valid", report["status"])
+        self.assertEqual(3, report["summary"]["rowCount"])
+        self.assertIn("sha256", report["input"])
+        self.assertIn("ruleCatalog", report)
+
+    def test_stdin_input_is_supported(self):
+        result = run_cli("validate", "-", input_bytes=las_text().encode("ascii"))
+        self.assertEqual(0, result.returncode)
+        self.assertIn(b"source: -", result.stdout)
+
+    def test_strict_turns_warnings_into_nonzero(self):
+        data = las_text(newline="\n").encode("ascii")
+        result = run_cli("validate", "-", "--strict", input_bytes=data)
+        self.assertEqual(1, result.returncode)
+        self.assertIn(b"WARNING", result.stdout)
+
+    def test_diff_identical_exits_zero_and_different_exits_one(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            left = Path(tmp) / "left.las"
+            right = Path(tmp) / "right.las"
+            left.write_bytes(las_text().encode("ascii"))
+            right.write_bytes(las_text().encode("ascii"))
+            same = run_cli("diff", str(left), str(right))
+            right.write_bytes(las_text().replace(" 100.5 11", " 100.5 12").encode("ascii"))
+            different = run_cli("diff", str(left), str(right))
+        self.assertEqual(0, same.returncode, same.stdout.decode())
+        self.assertIn(b"DIFF: SAME", same.stdout.upper())
+        self.assertEqual(1, different.returncode)
+        self.assertIn(b"DIFFERENT", different.stdout.upper())
+
+    def test_rules_json_is_machine_readable(self):
+        result = run_cli("rules", "--json")
+        self.assertEqual(0, result.returncode)
+        catalog = json.loads(result.stdout)
+        self.assertTrue(any(item["id"] == "invalid-number" for item in catalog))
+
+    def test_empty_stdin_is_fatal_report_not_traceback(self):
+        result = run_cli("validate", "-", input_bytes=b"")
+        self.assertEqual(1, result.returncode)
+        self.assertIn(b"DP029", result.stdout)
+        self.assertNotIn(b"Traceback", result.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()
