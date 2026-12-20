@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal
 
 from .decimalmath import (
     integral_quotient,
@@ -11,7 +11,8 @@ from .decimalmath import (
     sign_of_pair,
     subtract_parts,
 )
-from .parser import EXP_NUMBER, PLAIN_NUMBER
+from .fingerprint import semantic_fingerprint
+from .parser import EXP_NUMBER, metadata_decimal
 
 INDEX_MNEMONICS = {"DEPT", "DEPTH", "TIME", "INDEX"}
 
@@ -20,25 +21,6 @@ def decimal_text(value):
     if value is None:
         return None
     return str(value)
-
-
-def metadata_decimal(text):
-    text = (text or "").strip()
-    if len(text) > 128:
-        return None
-    if not (PLAIN_NUMBER.match(text) or EXP_NUMBER.match(text)):
-        return None
-    if "e" in text.lower():
-        exponent_text = text.lower().rsplit("e", 1)[1]
-        try:
-            if abs(int(exponent_text)) > 999:
-                return None
-        except ValueError:
-            return None
-    try:
-        return Decimal(text)
-    except (InvalidOperation, ValueError):
-        return None
 
 
 def validate_document(doc):
@@ -102,8 +84,29 @@ def validate_document(doc):
             findings.add("missing-required-field", f"{mnemonic} is missing from ~W")
             metadata[mnemonic] = None
             continue
-        value = metadata_decimal(item.value)
-        if value is None:
+        raw_value = item.value.strip()
+        value = metadata_decimal(raw_value)
+        if len(raw_value) > 128:
+            findings.add(
+                "long-token",
+                f"{mnemonic} numeric metadata is {len(raw_value)} characters, above the 128-character safety limit",
+                line=item.line,
+            )
+        elif "e" in raw_value.lower() and EXP_NUMBER.match(raw_value):
+            exponent_text = raw_value.lower().rsplit("e", 1)[1]
+            if abs(int(exponent_text)) > 999:
+                findings.add(
+                    "numeric-exponent-limit",
+                    f"{mnemonic} exponent {exponent_text} exceeds the ±999 exact-arithmetic safety bound",
+                    line=item.line,
+                )
+            elif value is not None:
+                findings.add(
+                    "nonstandard-exponent",
+                    f"{mnemonic} value {item.value!r} uses exponential notation outside the LAS 2.0 numeric format",
+                    line=item.line,
+                )
+        elif value is None:
             findings.add(
                 "invalid-metadata-number",
                 f"{mnemonic} value {item.value!r} is not an integer or decimal floating-point number",
@@ -204,6 +207,9 @@ def validate_document(doc):
                     )
 
     rows = doc.rows
+    input_truncated = any(
+        finding.rule == "resource-limit" for finding in findings.findings
+    )
     if not rows:
         findings.add("no-data-rows", "the ~A section contains no complete data rows")
         return doc
@@ -292,14 +298,19 @@ def validate_document(doc):
                 f"first index {indexes[0]} differs from STRT {strt}",
                 line=rows[0].line,
             )
-        if stop is not None and indexes[-1] != stop:
+        if not input_truncated and stop is not None and indexes[-1] != stop:
             findings.add(
                 "index-stop-mismatch",
                 f"last index {indexes[-1]} differs from STOP {stop}",
                 line=rows[-1].line,
             )
 
-    if strt is not None and stop is not None and step not in (None, Decimal(0)):
+    if (
+        not input_truncated
+        and strt is not None
+        and stop is not None
+        and step not in (None, Decimal(0))
+    ):
         interval = subtract_parts(stop, strt)
         quotient = integral_quotient_parts(interval, parts(step))
         if quotient is not None and quotient >= 0:
@@ -387,6 +398,7 @@ def summarize_document(doc):
         "version": doc.version,
         "wrap": doc.wrap,
         "sections": [section.key for section in doc.sections],
+        "semanticSha256": semantic_fingerprint(doc),
         "curveCount": len(doc.curves),
         "rowCount": len(doc.rows),
         "index": {

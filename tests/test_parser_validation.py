@@ -4,7 +4,7 @@ import unittest
 
 from depthproof.parser import parse_las_bytes
 from depthproof.validate import validate_document
-from tests.helpers import codes, encode_las, las_text
+from tests.helpers import PROJECT_ROOT, codes, encode_las, las_text
 
 
 def validate_text(text, **kwargs):
@@ -22,7 +22,9 @@ class ValidParsingTests(unittest.TestCase):
         self.assertEqual("NO", doc.wrap)
 
     def test_real_wvges_excerpt_is_structurally_valid(self):
-        with open("fixtures/wvges/4700101200-excerpt.las", "rb") as handle:
+        with open(
+            PROJECT_ROOT / "fixtures/wvges/4700101200-excerpt.las", "rb"
+        ) as handle:
             doc = validate_document(parse_las_bytes(handle.read(), source="wvges"))
         self.assertEqual({"nonstandard-line-ending"}, codes(doc))
         self.assertEqual(80, len(doc.rows))

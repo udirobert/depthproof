@@ -4,7 +4,7 @@ import unittest
 
 from depthproof.parser import parse_header_item, parse_las_bytes
 from depthproof.validate import validate_document
-from tests.helpers import codes, encode_las, las_text
+from tests.helpers import PROJECT_ROOT, codes, encode_las, las_text
 
 
 def validate_text(text, **kwargs):
@@ -126,10 +126,6 @@ class ProvenanceSpecTests(unittest.TestCase):
         self.assertTrue(any("regional alternative" in message for message in messages))
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class WrappedContinuationTests(unittest.TestCase):
     def test_multiline_wrapped_record_preserves_column_order(self):
         curve_lines = [
@@ -162,7 +158,9 @@ class WrappedContinuationTests(unittest.TestCase):
         )
 
     def test_public_malformed_wrapped_sample_is_diagnosed_without_crash(self):
-        with open("fixtures/public/sample_v20_wrapped.las", "rb") as handle:
+        with open(
+            PROJECT_ROOT / "fixtures/public/sample_v20_wrapped.las", "rb"
+        ) as handle:
             doc = validate_document(
                 parse_las_bytes(handle.read(), source="wrapped-public")
             )
@@ -201,3 +199,7 @@ class HeaderComponentCharacterTests(unittest.TestCase):
         self.assertFalse(
             [f for f in doc.findings.findings if f.severity in {"fatal", "error"}]
         )
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -20,6 +20,25 @@ OPAQUE_STANDARD_KEYS = {"O"}
 RESERVED_KEYS = HEADER_SECTION_KEYS | OPAQUE_STANDARD_KEYS | {"A"}
 
 
+def metadata_decimal(text):
+    text = (text or "").strip()
+    if len(text) > 128:
+        return None
+    if not (PLAIN_NUMBER.match(text) or EXP_NUMBER.match(text)):
+        return None
+    if "e" in text.lower():
+        exponent_text = text.lower().rsplit("e", 1)[1]
+        try:
+            if abs(int(exponent_text)) > 999:
+                return None
+        except ValueError:
+            return None
+    try:
+        return Decimal(text)
+    except (InvalidOperation, ValueError):
+        return None
+
+
 def physical_lines(data: bytes):
     """Yield (line_number, content_bytes, ending_name)."""
     raw_lines = data.splitlines(keepends=True)
@@ -117,7 +136,7 @@ def parse_number(token: str, line_no: int, findings: FindingCollector, max_token
         exponent_text = re.search(r"[eE]([+-]?\d+)$", token).group(1)
         if abs(int(exponent_text)) > 999:
             findings.add(
-                "resource-limit",
+                "numeric-exponent-limit",
                 f"numeric exponent {exponent_text} exceeds the ±999 exact-arithmetic safety bound",
                 line=line_no,
             )
@@ -296,10 +315,19 @@ def parse_las_bytes(data: bytes, source="<stdin>", max_rows=100000, max_token=12
         endings[ending] += 1
         scan_characters(raw, line_no, findings)
         decoded.append((line_no, raw.decode("ascii", errors="replace")))
-    if endings["lf"] or endings["cr"]:
+    if endings["lf"] or endings["cr"] or endings["none"]:
+        details = []
+        if endings["lf"]:
+            details.append(f"{endings['lf']} LF-only")
+        if endings["cr"]:
+            details.append(f"{endings['cr']} CR-only")
+        if endings["none"]:
+            details.append("unterminated final line")
         findings.add(
             "nonstandard-line-ending",
-            f"input uses LF-only or CR-only termination ({endings['lf']} LF, {endings['cr']} CR lines); LAS 2.0 specifies CRLF",
+            "input uses non-CRLF line termination ("
+            + ", ".join(details)
+            + "); LAS 2.0 specifies CRLF",
         )
 
     sections = []
@@ -405,7 +433,6 @@ def parse_las_bytes(data: bytes, source="<stdin>", max_rows=100000, max_token=12
                     "unparsable-header-section",
                     f"custom section ~{section.key} is retained as opaque text",
                     line=section.line,
-                    severity="info",
                 )
         section.opaque_lines = [line for _line_no, line in section.opaque_lines]
 

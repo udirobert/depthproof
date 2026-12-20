@@ -18,7 +18,7 @@ def validation_status(doc, strict=False):
     if counts.get("error"):
         return "error"
     if counts.get("warning"):
-        return "valid-with-warnings"
+        return "error" if strict else "valid-with-warnings"
     return "valid"
 
 
@@ -87,6 +87,7 @@ def render_validation_human(doc, strict=False, show_all=False):
         f"{summary['curveCount']} curves, {summary['rowCount']} rows, "
         f"index {summary['index']['first']} → {summary['index']['last']}, wrap {summary['wrap'] or 'unknown'}"
     )
+    lines.append(f"semantic sha256: {summary['semanticSha256'][:16]}…")
     findings = sorted(
         doc.findings.findings,
         key=lambda f: (SEVERITY_ORDER.get(f.severity, 9), f.line or 0, f.code),

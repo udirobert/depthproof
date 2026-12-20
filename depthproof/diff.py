@@ -16,10 +16,11 @@ from .decimalmath import (
     parts,
     subtract_parts,
 )
+from .fingerprint import curve_map, value_map
 from .parser import EXP_NUMBER, PLAIN_NUMBER
 from .report import validation_status
 from .service import InputFailure, load_document
-from .validate import metadata_decimal, summarize_document
+from .validate import summarize_document
 
 
 def parse_tolerance(text):
@@ -43,44 +44,6 @@ def parse_tolerance(text):
     if value < 0:
         raise InputFailure("tolerance must be non-negative")
     return value
-
-
-def null_sentinel(doc):
-    item = doc.header_value("W", "NULL")
-    return metadata_decimal(item.value) if item else None
-
-
-def curve_map(doc):
-    result = {}
-    duplicates = []
-    for position, curve in enumerate(doc.curves):
-        key = curve.mnemonic.upper()
-        if key in result:
-            duplicates.append(key)
-            continue
-        result[key] = (position, curve)
-    return result, duplicates
-
-
-def value_map(doc):
-    """Return index -> curve-key -> normalized value (None means NULL/unparsed)."""
-    curves, _duplicates = curve_map(doc)
-    sentinel = null_sentinel(doc)
-    rows = {}
-    for row in doc.rows:
-        if not row.values or row.values[0] is None:
-            continue
-        index = row.values[0]
-        if index in rows:
-            continue
-        values = {}
-        for key, (position, _curve) in curves.items():
-            value = row.values[position] if position < len(row.values) else None
-            if value is not None and sentinel is not None and value == sentinel:
-                value = None
-            values[key] = value
-        rows[index] = values
-    return rows
 
 
 def decimal_text(value):
@@ -197,7 +160,11 @@ def diff_documents(reference, candidate, tolerance=Decimal(0)):
         "curvesOnlyInReference": sorted(ref_keys - cand_keys),
         "curvesOnlyInCandidate": sorted(cand_keys - ref_keys),
         "unitMismatches": unit_mismatches,
-        "rowCount": {"reference": len(ref_rows), "candidate": len(cand_rows)},
+        "rowCount": {
+            "reference": len(reference.rows),
+            "candidate": len(candidate.rows),
+        },
+        "uniqueIndexCount": {"reference": len(ref_rows), "candidate": len(cand_rows)},
         "indexesOnlyInReference": {
             "count": len(ref_indexes - cand_indexes),
             "examples": [
@@ -233,13 +200,20 @@ def diff_documents(reference, candidate, tolerance=Decimal(0)):
     else:
         status = "same"
 
+    reference_summary = summarize_document(reference)
+    candidate_summary = summarize_document(candidate)
+    fingerprints_equal = (
+        reference_summary["semanticSha256"] == candidate_summary["semanticSha256"]
+    )
+
     return {
         "tool": {"name": "depthproof", "version": __version__, "mode": "diff"},
         "status": status,
         "tolerance": str(tolerance),
+        "semanticFingerprintsEqual": fingerprints_equal,
         "inputs": {
-            "reference": summarize_document(reference),
-            "candidate": summarize_document(candidate),
+            "reference": reference_summary,
+            "candidate": candidate_summary,
         },
         "validation": {
             "reference": {
@@ -270,6 +244,10 @@ def diff_files(
     stdin_buffer=None,
 ):
     tolerance = parse_tolerance(tolerance_text)
+    if reference_path == "-" and candidate_path == "-":
+        raise InputFailure(
+            "diff cannot read both reference and candidate from one stdin stream"
+        )
     reference = load_document(
         reference_path,
         max_bytes=max_bytes,
@@ -299,6 +277,10 @@ def render_diff_human(result):
         "validation: "
         f"reference {validation['reference']['status']}, candidate {validation['candidate']['status']}"
     )
+    lines.append(
+        "exact semantic fingerprints: "
+        + ("equal" if result["semanticFingerprintsEqual"] else "different")
+    )
     diff = result["differences"]
     lines.append("")
     lines.append("inventory:")
@@ -316,7 +298,8 @@ def render_diff_human(result):
             )
     lines.append("index grid:")
     lines.append(
-        f"  rows: {diff['rowCount']['reference']} vs {diff['rowCount']['candidate']}"
+        f"  rows: {diff['rowCount']['reference']} vs {diff['rowCount']['candidate']}; "
+        f"unique indexes: {diff['uniqueIndexCount']['reference']} vs {diff['uniqueIndexCount']['candidate']}"
     )
     lines.append(
         f"  indexes only in reference: {diff['indexesOnlyInReference']['count']}"

@@ -225,7 +225,7 @@ RULES = {
     "unparsable-header-section": _r(
         "DP036",
         "Header section not parsed",
-        "warning",
+        "info",
         "A custom or vendor section is retained as opaque text rather than interpreted.",
     ),
     "long-token": _r(
@@ -281,6 +281,12 @@ RULES = {
         "Invalid header unit",
         "error",
         "A header unit must directly follow the dot and must not contain spaces or colons.",
+    ),
+    "numeric-exponent-limit": _r(
+        "DP046",
+        "Numeric exponent outside exact-arithmetic bound",
+        "error",
+        "An exponential numeric token exceeds the documented exact-arithmetic safety bound.",
     ),
 }
 

@@ -74,6 +74,9 @@ class CliTests(unittest.TestCase):
         result = run_cli("validate", "-", "--strict", input_bytes=data)
         self.assertEqual(1, result.returncode)
         self.assertIn(b"WARNING", result.stdout)
+        json_result = run_cli("validate", "-", "--strict", "--json", input_bytes=data)
+        self.assertEqual(1, json_result.returncode)
+        self.assertIn(b'"status": "error"', json_result.stdout)
 
     def test_diff_identical_exits_zero_and_different_exits_one(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -90,6 +93,12 @@ class CliTests(unittest.TestCase):
         self.assertIn(b"DIFF: SAME", same.stdout.upper())
         self.assertEqual(1, different.returncode)
         self.assertIn(b"DIFFERENT", different.stdout.upper())
+
+    def test_diff_rejects_stdin_for_both_inputs(self):
+        result = run_cli("diff", "-", "-", input_bytes=las_text().encode("ascii"))
+        self.assertEqual(2, result.returncode)
+        self.assertIn(b"one stdin stream", result.stdout)
+        self.assertNotIn(b"Traceback", result.stderr)
 
     def test_rules_json_is_machine_readable(self):
         result = run_cli("rules", "--json")

@@ -100,7 +100,9 @@ class DeterministicFuzzTests(unittest.TestCase):
         doc = validate_bytes(text.encode("ascii"), source="huge-exponent")
         elapsed = time.monotonic() - started
         self.assertLess(elapsed, 1.0)
-        self.assertTrue(any(f.rule == "resource-limit" for f in doc.findings.findings))
+        self.assertTrue(
+            any(f.rule == "numeric-exponent-limit" for f in doc.findings.findings)
+        )
 
     def test_tiny_step_metadata_does_not_overflow_or_hang(self):
         text = las_text().replace(
@@ -112,10 +114,6 @@ class DeterministicFuzzTests(unittest.TestCase):
         elapsed = time.monotonic() - started
         self.assertLess(elapsed, 1.0)
         self.assertIsNotNone(doc.findings.aslist())
-
-
-if __name__ == "__main__":
-    unittest.main()
 
 
 class ThroughputRegressionTests(unittest.TestCase):
@@ -142,3 +140,7 @@ class ThroughputRegressionTests(unittest.TestCase):
         self.assertFalse(
             [f for f in doc.findings.findings if f.severity in {"fatal", "error"}]
         )
+
+
+if __name__ == "__main__":
+    unittest.main()

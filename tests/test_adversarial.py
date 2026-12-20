@@ -150,5 +150,46 @@ class ResourceAdversaryTests(unittest.TestCase):
         )
 
 
+class TruncationSemanticsTests(unittest.TestCase):
+    def test_row_limit_does_not_create_false_completion_findings(self):
+        rows = tuple((100 + index * 0.5, 1.0) for index in range(6))
+        text = las_text(rows=rows)
+        text = text.replace(
+            " STOP.FT                       101.0",
+            " STOP.FT                       102.5",
+        )
+        doc = validate_text(text, max_rows=3)
+        self.assertIn("resource-limit", codes(doc))
+        self.assertNotIn("index-stop-mismatch", codes(doc))
+        self.assertNotIn("row-count-mismatch", codes(doc))
+
+    def test_missing_final_crlf_is_a_line_ending_finding(self):
+        text = las_text()
+        self.assertTrue(text.endswith("\r\n"))
+        doc = validate_text(text[:-2])
+        self.assertIn("nonstandard-line-ending", codes(doc))
+        self.assertNotIn("missing-section", codes(doc))
+
+
+class MetadataNumericFormTests(unittest.TestCase):
+    def test_numeric_metadata_resource_bounds_are_specific(self):
+        long_digit = "9" * 129
+        text = las_text().replace("100.0 : START DEPTH", long_digit + " : START DEPTH")
+        doc = validate_text(text)
+        self.assertIn("long-token", codes(doc))
+        self.assertNotIn("invalid-metadata-number", codes(doc))
+
+        text = las_text().replace("100.0 : START DEPTH", "1e1000 : START DEPTH")
+        doc = validate_text(text)
+        self.assertIn("numeric-exponent-limit", codes(doc))
+        self.assertNotIn("invalid-metadata-number", codes(doc))
+
+    def test_exponential_metadata_is_nonstandard_even_within_safety_bound(self):
+        text = las_text().replace("100.0 : START DEPTH", "1e2 : START DEPTH")
+        doc = validate_text(text)
+        self.assertIn("nonstandard-exponent", codes(doc))
+        self.assertNotIn("invalid-metadata-number", codes(doc))
+
+
 if __name__ == "__main__":
     unittest.main()

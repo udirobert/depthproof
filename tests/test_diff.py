@@ -6,7 +6,7 @@ from decimal import Decimal
 from depthproof.diff import diff_documents
 from depthproof.parser import parse_las_bytes
 from depthproof.validate import validate_document
-from tests.helpers import las_text
+from tests.helpers import PROJECT_ROOT, las_text
 
 
 def doc(text, source):
@@ -94,10 +94,6 @@ class SemanticDiffTests(unittest.TestCase):
         self.assertIn("channels", result["differences"])
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class ExactDifferenceTests(unittest.TestCase):
     def test_difference_is_not_lost_by_decimal_context_precision(self):
         reference = las_text().replace(
@@ -126,9 +122,18 @@ class BundledDemoPairTests(unittest.TestCase):
     def test_reference_candidate_pair_has_expected_semantic_evidence(self):
         from depthproof.diff import diff_files
 
-        result = diff_files("fixtures/pair/reference.las", "fixtures/pair/candidate.las")
+        result = diff_files(
+            str(PROJECT_ROOT / "fixtures/pair/reference.las"),
+            str(PROJECT_ROOT / "fixtures/pair/candidate.las"),
+        )
         self.assertEqual("different", result["status"])
-        channel = next(item for item in result["differences"]["channels"] if item["curve"] == "GR")
+        channel = next(
+            item for item in result["differences"]["channels"] if item["curve"] == "GR"
+        )
         self.assertEqual(1, channel["numericMismatches"])
         self.assertEqual(1, channel["nullMismatches"])
         self.assertEqual("0.4", channel["maxDifference"])
+
+
+if __name__ == "__main__":
+    unittest.main()
