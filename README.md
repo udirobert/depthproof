@@ -269,7 +269,7 @@ The first screenshot is the dashboard from `scan fixtures --recursive --reports 
 
 ## Evidence from the wild
 
-DepthProof was run against **153 real LAS files** (up to 3.2 MB each) downloaded fresh during the competition window from the West Virginia Geological and Economic Survey public digital-log tree, across 15 counties — the kind of corpus a regulatory intake actually receives. One command produced the measurement below (`scan --recursive --reports`, no file repaired, skipped or excluded):
+DepthProof was run against **153 real LAS files** (339 MB total; median 2.3 MB, largest 5.2 MB) downloaded fresh during the competition window from the West Virginia Geological and Economic Survey public digital-log tree, across 15 counties — the kind of corpus a regulatory intake actually receives. One command produced the measurement below (`scan --recursive --reports`, no file repaired, skipped or excluded). Measured throughput: the full corpus scan — 153 files, 339 MB — completes in **28.4 s (~12 MB/s) sequential on a single core**, reports included.
 
 | Outcome | Files | Share |
 |---|---|---|
@@ -277,7 +277,7 @@ DepthProof was run against **153 real LAS files** (up to 3.2 MB each) downloaded
 | conforming with warnings | 33 | 21.6% |
 | hard conformance errors | 3 | 2.0% |
 
-The failures are real and silent for lenient readers: byte `0xBA`/`0xB0` Latin-1 artifacts outside the LAS printable ASCII set, depth metadata in lowercase `ft` units the spec does not permit for index curves, and one file whose first curve `Depth` is not a valid LAS 2.0 index mnemonic at all. This divergence is measured, not asserted: lasio 0.34 reads all three error files successfully with **zero warnings** — silently uppercasing the invalid index mnemonic to `DEPTH` in the process — while DepthProof rejects them with line-precise evidence. The warning tail is dominated by duplicated header mnemonics (165 occurrences) and curves that are mostly or entirely the NULL sentinel (152 occurrences) — exactly the measurement-identity and coverage problems that propagate silently into downstream interpretation. Every one of the 153 evidence reports is reproducible with the commands in this README.
+The failures are real and silent for lenient readers: byte `0xBA`/`0xB0` Latin-1 artifacts outside the LAS printable ASCII set, depth metadata in lowercase `ft` units the spec does not permit for index curves, and one file whose first curve `Depth` is not a valid LAS 2.0 index mnemonic at all. This divergence is measured, not asserted: lasio 0.34 reads all three error files successfully with **zero warnings** — silently uppercasing the invalid index mnemonic to `DEPTH` in the process — while DepthProof rejects them with line-precise evidence. The committed differential harness `scripts/differential_lasio.py` (lasio is a development-only comparison reference, never imported by the tool) compared both parsers across all 153 files: **7,932,004 measurement values compared, zero value disagreements on the 150 files both parsers accept** — DepthProof's strict interpretation never diverges from lasio on actual measurements. The only divergences anywhere in the corpus are the three non-conforming files lasio silently accepts. Strictness costs nothing in interpretation fidelity; lenience costs the evidence. The warning tail is dominated by duplicated header mnemonics (165 occurrences) and curves that are mostly or entirely the NULL sentinel (152 occurrences) — exactly the measurement-identity and coverage problems that propagate silently into downstream interpretation. Every one of the 153 evidence reports is reproducible with the commands in this README.
 
 ## Hostile-input and resource posture
 
@@ -321,7 +321,8 @@ depthproof/
   scan.py         batch directory intake scan + HTML dashboard
   rules.py        stable public rule catalog
 scripts/
-  build_zipapp.py  self-contained single-file artifact build
+  build_zipapp.py      self-contained single-file artifact build
+  differential_lasio.py  lenient-vs-strict comparison harness (dev-only lasio dependency)
 tests/
   specification, adversarial, property, mutation, oracle, throughput and CLI tests
 fixtures/

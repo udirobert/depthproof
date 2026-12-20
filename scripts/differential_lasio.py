@@ -30,6 +30,7 @@ import argparse
 import json
 import sys
 from decimal import Decimal, InvalidOperation
+from math import isnan
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -120,9 +121,9 @@ def lasio_interpretation(path):
                 try:
                     # lasio substitutes NULL with NaN; normalize NaN back to a
                     # null marker so null-versus-null is agreement, not noise.
-                    if raw == raw:  # NaN != NaN
+                    if not isnan(raw):
                         value = Decimal(str(raw))
-                except (InvalidOperation, ValueError):
+                except (TypeError, InvalidOperation, ValueError):
                     value = None
                 values[curve.mnemonic.upper()] = value
         rows[str(Decimal(str(depth_values[position])))] = values
