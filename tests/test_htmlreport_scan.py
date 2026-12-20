@@ -42,7 +42,11 @@ class HtmlReportTests(unittest.TestCase):
         self.assertIn("svg", parser.tags)
         self.assertIn("valid", html)
         self.assertNotIn("http://", html.replace("http-equiv", ""))
-        self.assertNotIn("https://", html)
+        import re as _re
+
+        urls = _re.findall(r'https://[^\s"<>]+', html)
+        self.assertTrue(urls)  # footer credit links back to the project
+        self.assertEqual({"https://github.com/udirobert/depthproof"}, set(urls))
         self.assertNotIn("<script", html)
         self.assertIn("input sha-256", html.lower())
 
