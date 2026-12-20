@@ -53,6 +53,8 @@ def build_parser():
     )
     validate.add_argument("--max-bytes", type=positive_int, default=64 * 1024 * 1024)
     validate.add_argument("--max-rows", type=positive_int, default=100000)
+    validate.add_argument("--max-lines", type=positive_int, default=1000000)
+    validate.add_argument("--max-values", type=positive_int, default=2000000)
 
     diff = sub.add_parser("diff", help="compare two LAS files semantically")
     diff.add_argument("reference")
@@ -65,6 +67,8 @@ def build_parser():
     )
     diff.add_argument("--max-bytes", type=positive_int, default=64 * 1024 * 1024)
     diff.add_argument("--max-rows", type=positive_int, default=100000)
+    diff.add_argument("--max-lines", type=positive_int, default=1000000)
+    diff.add_argument("--max-values", type=positive_int, default=2000000)
 
     rules = sub.add_parser("rules", help="print the stable validation-rule catalog")
     rules.add_argument("--json", action="store_true")
@@ -77,6 +81,8 @@ def validate_command(args):
             args.file,
             max_bytes=args.max_bytes,
             max_rows=args.max_rows,
+            max_lines=args.max_lines,
+            max_values=args.max_values,
             stdin_buffer=sys.stdin.buffer,
         )
     except InputFailure as exc:
@@ -110,6 +116,8 @@ def diff_command(args):
             tolerance_text=args.tolerance,
             max_bytes=args.max_bytes,
             max_rows=args.max_rows,
+            max_lines=args.max_lines,
+            max_values=args.max_values,
             stdin_buffer=sys.stdin.buffer,
         )
     except InputFailure as exc:

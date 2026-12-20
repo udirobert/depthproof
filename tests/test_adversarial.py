@@ -56,6 +56,22 @@ class IndexShapeTests(unittest.TestCase):
         doc = validate_text(text)
         self.assertIn("data-row-width", codes(doc))
 
+    def test_tab_is_not_a_data_column_separator(self):
+        text = las_text().replace(" 100.5 11", " 100.5\t11")
+        doc = validate_text(text)
+        self.assertIn("invalid-character", codes(doc))
+        self.assertIn("data-row-width", codes(doc))
+        self.assertIn("invalid-number", codes(doc))
+
+    def test_step_sign_mismatch_does_not_cascade_into_false_monotonic_errors(self):
+        text = las_text().replace(
+            " STEP.FT                         0.5",
+            " STEP.FT                        -0.5",
+        )
+        doc = validate_text(text)
+        self.assertIn("metadata-direction-mismatch", codes(doc))
+        self.assertNotIn("index-not-monotonic", codes(doc))
+
     def test_parenthesized_null_and_comma_decimal_are_invalid_numeric_text(self):
         for bad in ("(null)", "11,5"):
             text = las_text().replace(" 100.5 11", f" 100.5 {bad}")
@@ -81,10 +97,17 @@ class StructureAdversaryTests(unittest.TestCase):
         doc = validate_text(text)
         self.assertIn("malformed-section-header", codes(doc))
 
-    def test_lowercase_reserved_section_is_diagnosed(self):
+    def test_lowercase_reserved_section_is_not_silently_normalized(self):
         text = las_text().replace("~WELL INFORMATION", "~wELL INFORMATION")
         doc = validate_text(text)
         self.assertIn("nonstandard-section-case", codes(doc))
+        self.assertIn("missing-section", codes(doc))
+
+    def test_tab_before_tilde_does_not_create_a_section_header(self):
+        text = las_text().replace("~WELL INFORMATION", "\t~WELL INFORMATION")
+        doc = validate_text(text)
+        self.assertIn("invalid-character", codes(doc))
+        self.assertIn("missing-section", codes(doc))
 
     def test_data_before_first_section_is_stray_content(self):
         text = " 100.0 11\r\n" + las_text()
@@ -250,6 +273,44 @@ class MetadataNumericFormTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ValueCapTests(unittest.TestCase):
+    def test_value_cap_retains_only_complete_rows_within_budget(self):
+        doc = validate_text(las_text(), max_values=4)
+        self.assertEqual(2, len(doc.rows))
+        self.assertIn("resource-limit", codes(doc))
+
+    def test_value_cap_at_actual_value_count_is_not_exceeded(self):
+        doc = validate_text(las_text(), max_values=6)
+        self.assertNotIn("resource-limit", codes(doc))
+
+    def test_missing_row_values_are_not_materialized_as_padding(self):
+        text = las_text().replace(" 100.5 11", " 100.5")
+        doc = validate_text(text)
+        self.assertIn("data-row-width", codes(doc))
+        self.assertEqual(1, len(doc.rows[1].values))
+
+    def test_single_long_row_hits_value_cap_before_row_completion(self):
+        values = " ".join(["1"] * 20)
+        text = las_text().replace(" 100.5 11", f" 100.5 {values}")
+        doc = validate_text(text, max_values=5)
+        self.assertIn("resource-limit", codes(doc))
+        self.assertEqual(1, len(doc.rows))
+
+
+class PhysicalLineCapTests(unittest.TestCase):
+    def test_physical_line_cap_is_exact_and_preserves_total_line_count(self):
+        text = las_text()
+        total_lines = len(text.splitlines())
+        doc = validate_text(text, max_lines=5)
+        self.assertEqual(total_lines, doc.line_count)
+        self.assertIn("resource-limit", codes(doc))
+
+    def test_physical_line_cap_at_actual_line_count_is_not_exceeded(self):
+        text = las_text()
+        doc = validate_text(text, max_lines=len(text.splitlines()))
+        self.assertNotIn("resource-limit", codes(doc))
 
 
 class RowCapExactnessTests(unittest.TestCase):

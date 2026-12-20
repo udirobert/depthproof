@@ -85,6 +85,33 @@ class IndexAndUnitSpecTests(unittest.TestCase):
         self.assertNotIn("index-step-mismatch", codes(doc))
         self.assertNotIn("row-count-mismatch", codes(doc))
 
+    def test_index_mnemonic_with_nondepth_unit_is_valid(self):
+        curve_lines = [
+            " INDEX.na                             : LINE INDEX",
+            " TIME.SEC                             : ELAPSED TIME",
+        ]
+        rows = ((1, 0.0), (2, 0.6), (3, 1.2))
+        text = las_text(rows=rows, curve_lines=curve_lines)
+        for mnemonic in ("STRT", "STOP", "STEP"):
+            text = text.replace(f" {mnemonic}.FT", f" {mnemonic}.na")
+        text = text.replace(
+            " STRT.na                       100.0", " STRT.na                         1"
+        )
+        text = text.replace(
+            " STOP.na                       101.0", " STOP.na                         3"
+        )
+        text = text.replace(
+            " STEP.na                         0.5", " STEP.na                         1"
+        )
+        doc = validate_text(text)
+        self.assertFalse(
+            [
+                (finding.rule, finding.message)
+                for finding in doc.findings.findings
+                if finding.severity in {"fatal", "error"}
+            ]
+        )
+
 
 class WrappedModeSpecTests(unittest.TestCase):
     def test_wrapped_lines_over_80_characters_including_crlf_are_errors(self):

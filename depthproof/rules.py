@@ -193,7 +193,7 @@ RULES = {
         "DP030",
         "Resource limit exceeded",
         "fatal",
-        "The input exceeds a configured byte, token or row safety limit.",
+        "The input exceeds a configured byte, line, value-count, token or row safety limit.",
     ),
     "comment-in-data": _r(
         "DP031",

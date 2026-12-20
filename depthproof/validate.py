@@ -26,7 +26,7 @@ def decimal_text(value):
 def validate_document(doc):
     """Validate a parsed document in place and return it."""
     findings = doc.findings
-    keys = [section.key.upper() for section in doc.sections]
+    keys = [section.key for section in doc.sections]
 
     for required in ("V", "W", "C", "A"):
         if required not in keys:
@@ -70,7 +70,7 @@ def validate_document(doc):
             )
     if wrap_item is None:
         findings.add("missing-required-field", "WRAP is missing from ~V")
-    elif wrap_item.value.strip() not in {"YES", "NO"}:
+    elif wrap_item.value.strip(" ") not in {"YES", "NO"}:
         findings.add(
             "invalid-wrap",
             f"WRAP is {wrap_item.value!r}, expected YES or NO",
@@ -84,7 +84,7 @@ def validate_document(doc):
             findings.add("missing-required-field", f"{mnemonic} is missing from ~W")
             metadata[mnemonic] = None
             continue
-        raw_value = item.value.strip()
+        raw_value = item.value.strip(" ")
         value = metadata_decimal(raw_value)
         if len(raw_value) > 128:
             findings.add(
@@ -141,7 +141,7 @@ def validate_document(doc):
     well = doc.header_value("W", "WELL")
     uwi = doc.header_value("W", "UWI")
     api = doc.header_value("W", "API")
-    if not any(item and item.value.strip() for item in (well, uwi, api)):
+    if not any(item and item.value.strip(" ") for item in (well, uwi, api)):
         findings.add(
             "missing-well-identity",
             "none of WELL, UWI or API contains a non-empty identifier",
@@ -250,15 +250,12 @@ def validate_document(doc):
                     line=item.line if item else None,
                 )
 
-    monotonic_direction = None
-    if step not in (None, Decimal(0)):
-        monotonic_direction = 1 if step > 0 else -1
-    elif strt is not None and stop is not None and strt != stop:
-        monotonic_direction = sign_of_pair(subtract_parts(stop, strt))
-
     indexes = []
     index_seen = set()
     previous = None
+    increasing_possible = True
+    decreasing_possible = True
+    monotonic_reported = False
     duplicates = set()
     divisibility_cache = {}
     for row in rows:
@@ -276,19 +273,22 @@ def validate_document(doc):
             duplicates.add(index)
         indexes.append(index)
         index_seen.add(index)
-        if previous is not None and monotonic_direction is not None:
-            if monotonic_direction > 0 and index <= previous:
+        if previous is not None:
+            if index <= previous:
+                increasing_possible = False
+            if index >= previous:
+                decreasing_possible = False
+            if (
+                not increasing_possible
+                and not decreasing_possible
+                and not monotonic_reported
+            ):
                 findings.add(
                     "index-not-monotonic",
-                    f"index {index} does not increase after {previous}",
+                    f"index sequence is neither consistently increasing nor consistently decreasing at {index} after {previous}",
                     line=row.line,
                 )
-            elif monotonic_direction < 0 and index >= previous:
-                findings.add(
-                    "index-not-monotonic",
-                    f"index {index} does not decrease after {previous}",
-                    line=row.line,
-                )
+                monotonic_reported = True
         if step not in (None, Decimal(0)):
             if index not in divisibility_cache:
                 divisibility_cache[index] = integral_quotient(index, step) is not None

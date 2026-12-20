@@ -23,12 +23,12 @@ cd depthproof
 python3 test_all.py
 ```
 
-Download the prebuilt single-file artifact from the [v0.2.0 release](https://github.com/udirobert/depthproof/releases/tag/v0.2.0), or build it yourself:
+Download the prebuilt single-file artifact from the [v0.2.1 release](https://github.com/udirobert/depthproof/releases/tag/v0.2.1), or build it yourself:
 
 ```bash
 python3 scripts/build_zipapp.py
-python3 dist/depthproof-0.2.0.pyz --version
-python3 dist/depthproof-0.2.0.pyz validate fixtures/pair/reference.las
+python3 dist/depthproof-0.2.1.pyz --version
+python3 dist/depthproof-0.2.1.pyz validate fixtures/pair/reference.las
 ```
 
 The `.pyz` uses only the Python standard library and is the build artifact supplied as the submission's required way to see the project.
@@ -76,7 +76,7 @@ python3 -m depthproof rules --json
 python3 test_all.py
 ```
 
-At the time of submission preparation this runs **111 tests** in a few seconds on the development machine. The suite includes:
+At the time of submission preparation this runs **121 tests** in a few seconds on the development machine. The suite includes:
 
 - strict LAS delimiter and section-structure tests
 - increasing and decreasing exact depth-grid tests
@@ -107,7 +107,7 @@ DepthProof targets **LAS 2.0**. It validates, among other things:
 - valid index mnemonics: exactly `DEPT`, `DEPTH`, `TIME` or `INDEX`
 - consistency of `STRT`/`STOP`/`STEP`/index units
 - depth-index unit restrictions (`M`, `F` or `FT`) when the index is depth
-- unwrapped row width and wrapped record reconstruction
+- unwrapped row width and wrapped record reconstruction, with ASCII space as the only column separator
 - the 80-character wrapped-mode line limit, including CR/LF
 - integer/decimal numeric form; text, comma decimals, `(null)` and run-on fixed-width values are not repaired
 - exact divisibility of index values by `STEP` using coefficient/exponent integer arithmetic, not binary floats or context-rounded `Decimal` division
@@ -150,7 +150,7 @@ Every validation summary contains `semanticSha256`: a SHA-256 fingerprint of Dep
 Example against the bundled pair:
 
 ```text
-DepthProof 0.2.0 diff: DIFFERENT
+DepthProof 0.2.1 diff: DIFFERENT
 ...
 channels:
   GR: different; 3/5 equal, 1 numeric and 1 null mismatches, max difference 0.4
@@ -192,12 +192,14 @@ channels:
 DepthProof is deliberately explicit about resource boundaries:
 
 - default input cap: 64 MiB per file
+- default physical-line cap: 1,000,000 lines per file
 - default row cap: 100,000 rows per file
+- default data-value cap: 2,000,000 values per file
 - numeric token cap: 128 characters
 - exact-arithmetic exponent bound: ±999
 - repeated findings are capped per rule and counted in `suppressedFindingCounts`
 
-Both caps are configurable with `--max-bytes` and `--max-rows`. Exceeding a limit produces a structured fatal/input failure, not a traceback or silent truncation. These are safety boundaries, not claims of unlimited streaming behavior.
+These caps are configurable with `--max-bytes`, `--max-lines`, `--max-rows` and `--max-values`. Exceeding a limit produces a structured fatal/input failure, not a traceback or silent truncation. These are safety boundaries, not claims of unlimited streaming behavior.
 
 ## Scope and limitations
 
@@ -256,12 +258,12 @@ Expected outcomes: the tests pass; the synthetic reference validates cleanly; th
 
 ## Development verification performed
 
-- `python3 test_all.py` — 111 tests passed
-- `python3.12 test_all.py` — 111 tests passed
+- `python3 test_all.py` — 121 tests passed
+- `python3.12 test_all.py` — 121 tests passed
 - `ruff check depthproof tests test_all.py` — passed
 - the bundled WVGES excerpt validates with only the documented LF-line-ending warning
 - the bundled reference/candidate pair produces the expected two-difference semantic diff
-- fresh-archive verification in a clean Daytona Python 3.12 sandbox: 111 tests passed, reference validation exited 0, differing pair diff exited 1
+- fresh-archive verification in a clean Daytona Python 3.12 sandbox: 121 tests passed, reference validation exited 0, differing pair diff exited 1
 - remote hostile-input probes: 100,000 valid rows validated in about 1.3 s; 100,001 rows hit the structured row cap; 1 MiB binary input, 20,000 repeated-index rows, oversize input and a 64 MiB NUL input all completed without tracebacks
 
 ## AI-use disclosure

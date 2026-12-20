@@ -16,13 +16,28 @@ from .model import DataRow, FindingCollector, HeaderItem, LasDocument, Section
 PLAIN_NUMBER = re.compile(r"^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$")
 EXP_NUMBER = re.compile(r"^[+-]?(?:\d+(?:\.\d*)?|\.\d+)[eE][+-]?\d+$")
 LINE_ENDING = re.compile(rb"\r\n|\r|\n")
+SPACE_RUN = re.compile(r" +")
 HEADER_SECTION_KEYS = {"V", "W", "C", "P"}
 OPAQUE_STANDARD_KEYS = {"O"}
 RESERVED_KEYS = HEADER_SECTION_KEYS | OPAQUE_STANDARD_KEYS | {"A"}
 
 
+def las_strip(text):
+    return text.strip(" ")
+
+
+def las_split(text, max_parts=None):
+    text = las_strip(text)
+    if not text:
+        return [], False
+    if max_parts is None:
+        return SPACE_RUN.split(text), False
+    parts = SPACE_RUN.split(text, max_parts)
+    return parts[:max_parts], len(parts) > max_parts
+
+
 def metadata_decimal(text):
-    text = (text or "").strip()
+    text = (text or "").strip(" ")
     if len(text) > 128:
         return None
     if not (PLAIN_NUMBER.match(text) or EXP_NUMBER.match(text)):
@@ -94,20 +109,20 @@ def parse_header_item(raw: str, line_no: int):
     dot = left.find(".")
     if dot < 0:
         return None
-    mnemonic = left[:dot].strip()
+    mnemonic = las_strip(left[:dot])
     if not mnemonic:
         return None
     after = left[dot + 1 :]
     space = after.find(" ")
     if space < 0:
         return None
-    unit = after[:space].strip()
-    value = after[space + 1 :].strip()
+    unit = las_strip(after[:space])
+    value = las_strip(after[space + 1 :])
     return HeaderItem(
         mnemonic=mnemonic,
         unit=unit,
         value=value,
-        description=description.strip(),
+        description=las_strip(description),
         line=line_no,
         raw=raw,
     )
@@ -167,7 +182,7 @@ def normalize_row(tokens, count, line_no, findings, max_token=128):
             f"row has {len(tokens)} values but {count} curves are defined",
             line=line_no,
         )
-    padded = list(tokens[:count]) + [None] * max(0, count - len(tokens))
+    padded = list(tokens[:count])
     values = []
     for token in padded:
         if token is None:
@@ -185,8 +200,17 @@ def terminator_bytes(ending):
     return b""
 
 
-def parse_data_lines(data_lines, curve_count, wrap, findings, max_rows, max_token=128):
+def parse_data_lines(
+    data_lines,
+    curve_count,
+    wrap,
+    findings,
+    max_rows,
+    max_token=128,
+    max_values=2000000,
+):
     rows = []
+    total_values = 0
     if curve_count <= 0:
         for line_no, _text, _physical_length in data_lines:
             if curve_count == 0:
@@ -199,13 +223,23 @@ def parse_data_lines(data_lines, curve_count, wrap, findings, max_rows, max_toke
 
     if wrap != "YES":
         for line_no, text, _physical_length in data_lines:
-            stripped = text.strip()
+            stripped = las_strip(text)
             if not stripped or stripped.startswith("#"):
                 continue
+            remaining = max_values - total_values
+            tokens, truncated = las_split(stripped, remaining + 1)
+            if truncated or len(tokens) > remaining:
+                findings.add(
+                    "resource-limit",
+                    f"more than {max_values} data values",
+                    line=line_no,
+                )
+                break
             row = normalize_row(
-                stripped.split(), curve_count, line_no, findings, max_token=max_token
+                tokens, curve_count, line_no, findings, max_token=max_token
             )
             rows.append(row)
+            total_values += len(tokens)
             if len(rows) > max_rows:
                 rows.pop()
                 findings.add(
@@ -218,8 +252,9 @@ def parse_data_lines(data_lines, curve_count, wrap, findings, max_rows, max_toke
     current_line = None
 
     def finish():
-        nonlocal current_tokens, current_line
+        nonlocal current_tokens, current_line, total_values
         if current_tokens:
+            token_count = len(current_tokens)
             rows.append(
                 normalize_row(
                     current_tokens,
@@ -229,6 +264,7 @@ def parse_data_lines(data_lines, curve_count, wrap, findings, max_rows, max_toke
                     max_token=max_token,
                 )
             )
+            total_values += token_count
             current_tokens = []
             current_line = None
 
@@ -242,10 +278,18 @@ def parse_data_lines(data_lines, curve_count, wrap, findings, max_rows, max_toke
                 f"wrapped data line is {physical_length} characters including its line terminator; maximum is 80",
                 line=line_no,
             )
-        stripped = text.strip()
+        stripped = las_strip(text)
         if not stripped or stripped.startswith("#"):
             continue
-        tokens = stripped.split()
+        remaining = max_values - total_values - len(current_tokens)
+        tokens, truncated = las_split(stripped, remaining + 1)
+        if truncated or len(tokens) > remaining:
+            findings.add(
+                "resource-limit",
+                f"more than {max_values} data values",
+                line=line_no,
+            )
+            break
         if not current_tokens:
             if len(tokens) != 1:
                 findings.add(
@@ -296,7 +340,14 @@ def parse_data_lines(data_lines, curve_count, wrap, findings, max_rows, max_toke
     return rows
 
 
-def parse_las_bytes(data: bytes, source="<stdin>", max_rows=100000, max_token=128):
+def parse_las_bytes(
+    data: bytes,
+    source="<stdin>",
+    max_rows=100000,
+    max_token=128,
+    max_lines=1000000,
+    max_values=2000000,
+):
     findings = FindingCollector()
     digest = hashlib.sha256(data).hexdigest()
     byte_count = len(data)
@@ -304,19 +355,30 @@ def parse_las_bytes(data: bytes, source="<stdin>", max_rows=100000, max_token=12
         findings.add("empty-file", "input contains no bytes")
         return LasDocument(source, digest, byte_count, [], [], findings, 0, {})
 
-    endings = {"crlf": 0, "lf": 0, "cr": 0, "none": 0}
+    crlf_count = data.count(b"\r\n")
+    endings = {
+        "crlf": crlf_count,
+        "lf": data.count(b"\n") - crlf_count,
+        "cr": data.count(b"\r") - crlf_count,
+        "none": 1 if data[-1:] not in {b"\r", b"\n"} else 0,
+    }
+    line_count = sum(endings.values())
     sections = []
     current = None
     data_lines = []
     in_data = False
-    line_count = 0
 
     for line_no, raw, ending in physical_lines(data):
-        line_count = line_no
-        endings[ending] += 1
+        if line_no > max_lines:
+            findings.add(
+                "resource-limit",
+                f"more than {max_lines} physical input lines",
+                line=line_no,
+            )
+            break
         scan_characters(raw, line_no, findings)
         text = raw.decode("ascii", errors="replace")
-        stripped = text.lstrip()
+        stripped = text.lstrip(" ")
         if not in_data and stripped.startswith("~"):
             raw_key = stripped[1:2]
             if not raw_key or not raw_key.isalpha():
@@ -325,7 +387,7 @@ def parse_las_bytes(data: bytes, source="<stdin>", max_rows=100000, max_token=12
                     "section header must have an alphabetic section character immediately after the tilde",
                     line=line_no,
                 )
-            key = raw_key.upper() if raw_key else "?"
+            key = raw_key if raw_key else "?"
             if raw_key.isalpha() and raw_key != raw_key.upper():
                 findings.add(
                     "nonstandard-section-case",
@@ -390,7 +452,7 @@ def parse_las_bytes(data: bytes, source="<stdin>", max_rows=100000, max_token=12
         if section.key in HEADER_SECTION_KEYS:
             seen = set()
             for line_no, raw in section.opaque_lines:
-                stripped = raw.strip()
+                stripped = las_strip(raw)
                 if not stripped or stripped.startswith("#"):
                     continue
                 item = parse_header_item(raw, line_no)
@@ -402,7 +464,7 @@ def parse_las_bytes(data: bytes, source="<stdin>", max_rows=100000, max_token=12
                     )
                     continue
                 prefix = raw[: raw.find(".")]
-                core_mnemonic = prefix.strip()
+                core_mnemonic = las_strip(prefix)
                 if (
                     any(char.isspace() for char in core_mnemonic)
                     or ":" in core_mnemonic
@@ -430,7 +492,7 @@ def parse_las_bytes(data: bytes, source="<stdin>", max_rows=100000, max_token=12
                 section.items.append(item)
         elif section.key not in OPAQUE_STANDARD_KEYS and section.key != "A":
             if any(
-                line.strip() and not line.strip().startswith("#")
+                las_strip(line) and not las_strip(line).startswith("#")
                 for _ln, line in section.opaque_lines
             ):
                 findings.add(
@@ -444,7 +506,13 @@ def parse_las_bytes(data: bytes, source="<stdin>", max_rows=100000, max_token=12
         source, digest, byte_count, sections, [], findings, line_count, endings
     )
     rows = parse_data_lines(
-        data_lines, len(temp.curves), temp.wrap, findings, max_rows, max_token=max_token
+        data_lines,
+        len(temp.curves),
+        temp.wrap,
+        findings,
+        max_rows,
+        max_token=max_token,
+        max_values=max_values,
     )
     return LasDocument(
         source, digest, byte_count, sections, rows, findings, line_count, endings

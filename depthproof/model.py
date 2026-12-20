@@ -139,9 +139,8 @@ class LasDocument:
     line_endings: dict[str, int]
 
     def section(self, key):
-        wanted = key.upper()
         for section in self.sections:
-            if section.key.upper() == wanted:
+            if section.key == key:
                 return section
         return None
 
@@ -160,9 +159,9 @@ class LasDocument:
     @property
     def version(self):
         item = self.header_value("V", "VERS")
-        return item.value.strip() if item else ""
+        return item.value.strip(" ") if item else ""
 
     @property
     def wrap(self):
         item = self.header_value("V", "WRAP")
-        return item.value.strip().upper() if item else ""
+        return item.value.strip(" ").upper() if item else ""

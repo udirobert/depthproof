@@ -241,6 +241,8 @@ def diff_files(
     tolerance_text="0",
     max_bytes=64 * 1024 * 1024,
     max_rows=100000,
+    max_lines=1000000,
+    max_values=2000000,
     stdin_buffer=None,
 ):
     tolerance = parse_tolerance(tolerance_text)
@@ -252,12 +254,16 @@ def diff_files(
         reference_path,
         max_bytes=max_bytes,
         max_rows=max_rows,
+        max_lines=max_lines,
+        max_values=max_values,
         stdin_buffer=stdin_buffer,
     )
     candidate = load_document(
         candidate_path,
         max_bytes=max_bytes,
         max_rows=max_rows,
+        max_lines=max_lines,
+        max_values=max_values,
         stdin_buffer=stdin_buffer,
     )
     return diff_documents(reference, candidate, tolerance)

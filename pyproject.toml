@@ -1,6 +1,6 @@
 [project]
 name = "depthproof"
-version = "0.2.0"
+version = "0.2.1"
 description = "Hostile-input LAS well-log validator and semantic diff tool"
 requires-python = ">=3.10"
 
