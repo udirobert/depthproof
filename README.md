@@ -5,6 +5,13 @@ It parses hostile input without silent repair, reports line-precise findings wit
 
 Built for the **Precision** discipline of the Code Olympics Winter Championship 2026. Sprint is not applicable; the implementation is intentionally a complete Precision tool rather than a compressed sub-300-line program.
 
+![DepthProof HTML report for a real WVGES well: curves plotted as log tracks, evidence hashes, zero findings](docs/img/html-report.png)
+
+*`validate --report` output for a real 18,497-row regulatory well log — self-contained HTML, no JavaScript, generated in under a second. The report above is reproduced exactly by `python3 -m depthproof validate examples/wvges-4700101200.las --report out.html`.*
+
+> **In 30 seconds:** Precision lane · zero dependencies · one test command:
+> `python3 test_all.py` (147 tests). Validate: `python3 -m depthproof validate fixtures/wrapped/valid_wrapped.las` → clean. Batch: `python3 -m depthproof scan fixtures --recursive --reports /tmp/reports` → intake dashboard with per-curve plots. Diff: `python3 -m depthproof diff fixtures/pair/reference.las fixtures/pair/candidate.las` → semantic differences by channel.
+
 ## Why this exists
 
 LAS files look simple, but small conformance failures can silently corrupt well-log measurements: a missing wrapped-mode value shifts later columns, a rounded depth grid no longer lands on `STEP`, duplicate curve names make column identity ambiguous, and binary floating-point arithmetic can hide or invent grid errors.
@@ -53,11 +60,24 @@ Build the prebuilt single-file artifact yourself (the build is byte-reproducible
 
 ```bash
 python3 scripts/build_zipapp.py
-python3 dist/depthproof-0.2.2.pyz --version
-python3 dist/depthproof-0.2.2.pyz validate fixtures/pair/reference.las
+python3 dist/depthproof-0.2.3.pyz --version
+python3 dist/depthproof-0.2.3.pyz validate fixtures/pair/reference.las
 ```
 
 The `.pyz` uses only the Python standard library and is the build artifact supplied as the submission's required way to see the project. Artifact SHA-256: `0f16ca7005f34484edef84c0e26fdeb82012665b54ff94ff208a847338a8249c`.
+
+Validate a file with a visual, self-contained HTML report (curve plots, findings pinned at depth, evidence hashes):
+
+```bash
+python3 -m depthproof validate well.las --report report.html
+```
+
+Audit an entire directory of LAS files — the batch intake posture — with per-file reports and an aggregate dashboard:
+
+```bash
+python3 -m depthproof scan /path/to/las-corpus --reports scan-out
+# open scan-out/index.html
+```
 
 Validate a file:
 
@@ -102,7 +122,7 @@ python3 -m depthproof rules --json
 python3 test_all.py
 ```
 
-At the time of submission preparation this runs **130 tests** in a few seconds on the development machine. The suite includes:
+At the time of submission preparation this runs **144 tests** in a few seconds on the development machine. The suite includes:
 
 - strict LAS delimiter and section-structure tests
 - increasing and decreasing exact depth-grid tests
@@ -115,6 +135,8 @@ At the time of submission preparation this runs **130 tests** in a few seconds o
 - a 10,000-row throughput regression test
 - CLI exit-code, stdin, JSON-contract, zipapp-artifact and no-traceback tests
 - independent test-only oracle comparisons for parsing and diff counts
+- HTML-report well-formedness, determinism, NULL-gap segment and finding-marker tests
+- batch-scan aggregation, dashboard and JSON-contract tests
 - a cwd-independent one-command runner and fixture paths
 
 No test framework has to be installed; the suite uses Python's standard `unittest`.
@@ -176,13 +198,24 @@ Every validation summary contains `semanticSha256`: a SHA-256 fingerprint of Dep
 Example against the bundled pair:
 
 ```text
-DepthProof 0.2.2 diff: DIFFERENT
+DepthProof 0.2.3 diff: DIFFERENT
 ...
 channels:
   GR: different; 3/5 equal, 1 numeric and 1 null mismatches, max difference 0.4
     index 100.5: 11 vs 11.4 (Δ 0.4)
     index 101.5: 13 vs NULL
 ```
+
+## Visual reports and batch intake
+
+Terminal and JSON output are the evidence core; two visual surfaces present the same findings for people:
+
+- `validate <file> --report out.html` writes a self-contained (zero-JavaScript, zero-dependency) HTML report: evidence header (input SHA-256, semantic fingerprint, counts), each curve plotted as a well-log track with depth increasing downward, NULL gaps breaking curve segments exactly where measurements are absent, and findings pinned to the depths where they occur. Error findings mark the plot at their depth, so a rejected file never looks valid.
+- `scan <directory> [--recursive] [--reports DIR]` validates every `.las` file in a directory and summarizes conformance: headline conforming/failing counts, a per-file status table, and a most-frequent-failures leaderboard. With `--reports DIR` it also writes per-file HTML reports plus an `index.html` intake dashboard — the batch gate posture for regulatory/archival intake.
+
+![DepthProof intake-scan dashboard](docs/scan-dashboard.png)
+
+The screenshot above is the dashboard from `scan fixtures --recursive --reports …` (4 of 5 bundled files conform; the intentionally malformed public wrapped sample fails with its rule counts itemized in the leaderboard).
 
 ## JSON contract
 
@@ -212,6 +245,12 @@ channels:
 - `0` — inputs are semantically the same within tolerance
 - `1` — inputs differ, or either input has validation fatal/error findings
 - `2` — input could not be read, or the tolerance/safety contract failed
+
+### `scan`
+
+- `0` — every scanned file conforms (warnings allowed)
+- `1` — at least one scanned file has fatal/error findings or could not be read
+- `2` — scan target is not a directory, contains no `.las` files (hint: `--recursive` searches subdirectories), or the dashboard could not be written
 
 ## Hostile-input and resource posture
 
@@ -251,6 +290,8 @@ depthproof/
   fingerprint.py  canonical semantic measurement fingerprints
   model.py        row/header/finding/document model
   report.py       text and JSON evidence reports
+  htmlreport.py   self-contained visual HTML reports (per-curve log tracks)
+  scan.py         batch directory intake scan + HTML dashboard
   rules.py        stable public rule catalog
 scripts/
   build_zipapp.py  self-contained single-file artifact build
@@ -278,21 +319,22 @@ python3 test_all.py
 python3 -m depthproof validate fixtures/pair/reference.las
 python3 -m depthproof validate fixtures/wrapped/valid_wrapped.las
 python3 -m depthproof validate fixtures/wvges/4700101200-excerpt.las
+python3 -m depthproof scan fixtures --recursive --reports /tmp/depthproof-reports  # then open /tmp/depthproof-reports/index.html
 python3 -m depthproof validate fixtures/public/sample_v20_wrapped.las
 python3 -m depthproof diff fixtures/pair/reference.las fixtures/pair/candidate.las
 python3 -m depthproof diff fixtures/pair/reference.las fixtures/pair/candidate.las --tolerance 0.5
 ```
 
-Expected outcomes: the tests pass; the synthetic reference and the valid wrapped file validate cleanly (exit 0); the real WVGES excerpt validates with only the LF-line-ending warning (exit 0); the public wrapped sample exits nonzero with wrapped-record/grid evidence because it is intentionally malformed; the zero-tolerance diff exits nonzero with one numeric and one NULL mismatch; and the `--tolerance 0.5` diff still exits nonzero because tolerance does not erase NULL-versus-value mismatches. `examples/demo.sh` follows the same path.
+Expected outcomes: the tests pass; the synthetic reference and the valid wrapped file validate cleanly (exit 0); the real WVGES excerpt validates with only the LF-line-ending warning (exit 0); the scan reports 4/5 files conforming and exits 1 because the intentionally malformed public wrapped sample fails, and writes the intake dashboard plus per-file reports (including the WVGES excerpt's curve tracks) to `/tmp/depthproof-reports`; the public wrapped sample exits nonzero with wrapped-record/grid evidence; the zero-tolerance diff exits nonzero with one numeric and one NULL mismatch; and the `--tolerance 0.5` diff still exits nonzero because tolerance does not erase NULL-versus-value mismatches. `examples/demo.sh` follows the same path.
 
 ## Development verification performed
 
-- `python3 test_all.py` — 130 tests passed (including a golden-snapshot test pinning the reference file's JSON contract)
+- `python3 test_all.py` — 147 tests passed (including a golden-snapshot test pinning the reference file's JSON contract)
 - `ruff check depthproof tests test_all.py` — passed
 - the bundled WVGES excerpt validates with only the documented LF-line-ending warning
 - the bundled valid wrapped fixture validates cleanly (exit 0, zero findings)
 - the bundled reference/candidate pair produces the expected two-difference semantic diff
-- the built `.pyz` artifact reports `depthproof 0.2.2`, validates the clean reference with exit 0, and returns the expected differing-pair exit 1; rebuilds are byte-identical (see *Quick start*)
+- the built `.pyz` artifact reports `depthproof 0.2.3`, validates the clean reference with exit 0, and returns the expected differing-pair exit 1; rebuilds are byte-identical (see *Quick start*)
 
 Resource-cap behavior (row/line/value/byte limits, exponent bound, mutation fuzzing) is covered by automated tests in `tests/test_adversarial.py` and `tests/test_properties_and_fuzz.py`, which any judge can re-run — no timing or scale claims beyond the suite are made.
 
