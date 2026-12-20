@@ -23,7 +23,7 @@ cd depthproof
 python3 test_all.py
 ```
 
-Build and run the single-file artifact:
+Download the prebuilt single-file artifact from the [v0.1.0 release](https://github.com/udirobert/depthproof/releases/tag/v0.1.0), or build it yourself:
 
 ```bash
 python3 scripts/build_zipapp.py
