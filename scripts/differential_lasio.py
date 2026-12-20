@@ -126,7 +126,14 @@ def lasio_interpretation(path):
                 except (TypeError, InvalidOperation, ValueError):
                     value = None
                 values[curve.mnemonic.upper()] = value
-        rows[str(Decimal(str(depth_values[position])))] = values
+        # Depths can themselves be non-numeric in hostile files (clock times,
+        # dates); use the raw printed form as the row key in that case rather
+        # than dying inside Decimal().
+        try:
+            key = str(Decimal(str(depth_values[position])))
+        except (InvalidOperation, ValueError):
+            key = str(depth_values[position])
+        rows[key] = values
     return {
         "curves": curves,
         "rows": rows,
