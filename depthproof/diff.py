@@ -275,8 +275,14 @@ def diff_files(
     return diff_documents(reference, candidate, tolerance)
 
 
-def render_diff_human(result):
-    lines = [f"DepthProof {__version__} diff: {result['status'].upper()}"]
+def render_diff_human(result, color=False):
+    from .report import paint
+
+    status_text = result["status"].upper()
+    status_code = "32;1" if status_text == "SAME" else "31;1"
+    lines = [
+        f"DepthProof {__version__} diff: {paint(color, status_code, status_text)}"
+    ]
     inputs = result["inputs"]
     lines.append(
         f"reference: {inputs['reference']['source']} ({inputs['reference']['rowCount']} rows, sha256 {inputs['reference']['sha256'][:16]}…)"
@@ -295,7 +301,7 @@ def render_diff_human(result):
         fingerprint_text = "equal"
     else:
         fingerprint_text = "different"
-    lines.append("exact semantic fingerprints: " + fingerprint_text)
+    lines.append("exact semantic fingerprints (pre-tolerance): " + fingerprint_text)
     diff = result["differences"]
     lines.append("")
     lines.append("inventory:")
@@ -360,4 +366,5 @@ def render_diff_human(result):
         lines.append(
             f"  … {len(diff['channels']) - 20} further channels omitted; use --json for the full report"
         )
+    lines.append("(hashes truncated; full SHA-256 values are in --json output)")
     return "\n".join(lines) + "\n"

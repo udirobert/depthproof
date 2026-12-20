@@ -106,6 +106,40 @@ class CliTests(unittest.TestCase):
         catalog = json.loads(result.stdout)
         self.assertTrue(any(item["id"] == "invalid-number" for item in catalog))
 
+    def test_human_color_wraps_severity_and_strips_to_plain(self):
+        import re
+
+        from depthproof.report import render_validation_human
+        from depthproof.service import load_document
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "bad.las"
+            write_path = path.write_bytes(
+                las_text().replace(" 100.5 11", " 100.5 BAD").encode("ascii")
+            )
+            self.assertIsNotNone(write_path)
+            doc = load_document(str(path))
+        plain = render_validation_human(doc)
+        colored = render_validation_human(doc, color=True)
+        self.assertIn("\x1b[31mERROR\x1b[0m", colored)
+        self.assertEqual(plain, re.sub(r"\x1b\[[0-9;]*m", "", colored))
+        self.assertIn("full SHA-256 values are in --json", plain)
+
+    def test_diff_human_labels_fingerprints_pre_tolerance(self):
+        from depthproof.diff import diff_files, render_diff_human
+
+        with tempfile.TemporaryDirectory() as tmp:
+            left = Path(tmp) / "left.las"
+            right = Path(tmp) / "right.las"
+            left.write_bytes(las_text().encode("ascii"))
+            right.write_bytes(
+                las_text().replace(" 100.5 11", " 100.5 11.4").encode("ascii")
+            )
+            result = diff_files(str(left), str(right), tolerance_text="0.5")
+            text = render_diff_human(result)
+        self.assertIn("SAME", text)
+        self.assertIn("exact semantic fingerprints (pre-tolerance): different", text)
+
     def test_empty_stdin_is_fatal_report_not_traceback(self):
         result = run_cli("validate", "-", input_bytes=b"")
         self.assertEqual(1, result.returncode)

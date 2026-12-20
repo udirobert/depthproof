@@ -316,9 +316,14 @@ def validate_document(doc):
             if index not in divisibility_cache:
                 divisibility_cache[index] = integral_quotient(index, step) is not None
             if not divisibility_cache[index]:
+                grid_hint = (
+                    f"index values must lie on the STRT + n*STEP grid (STRT {strt}, STEP {step})"
+                    if strt is not None
+                    else "index values must lie on a whole-multiple-of-STEP grid"
+                )
                 findings.add(
                     "index-step-mismatch",
-                    f"index {index} divided by STEP {step} is not a whole number",
+                    f"index {index} divided by STEP {step} is not a whole number; {grid_hint}",
                     line=row.line,
                 )
         previous = index

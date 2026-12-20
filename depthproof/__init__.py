@@ -1,3 +1,3 @@
 """DepthProof: strict LAS well-log validation and semantic comparison."""
 
-__version__ = "0.2.2"
+__version__ = "0.2.3"

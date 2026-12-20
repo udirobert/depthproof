@@ -64,7 +64,7 @@ python3 dist/depthproof-0.2.3.pyz --version
 python3 dist/depthproof-0.2.3.pyz validate fixtures/pair/reference.las
 ```
 
-The `.pyz` uses only the Python standard library and is the build artifact supplied as the submission's required way to see the project. Artifact SHA-256: `0f16ca7005f34484edef84c0e26fdeb82012665b54ff94ff208a847338a8249c`.
+The `.pyz` uses only the Python standard library and is the build artifact supplied as the submission's required way to see the project. Artifact SHA-256: `5c9a70892ed9c3a19a83b176732c5fc17ea4b017881e9211ca514777c2200192`.
 
 Validate a file with a visual, self-contained HTML report (curve plots, findings pinned at depth, evidence hashes):
 
@@ -215,7 +215,9 @@ Terminal and JSON output are the evidence core; two visual surfaces present the 
 
 ![DepthProof intake-scan dashboard](docs/scan-dashboard.png)
 
-The screenshot above is the dashboard from `scan fixtures --recursive --reports …` (4 of 5 bundled files conform; the intentionally malformed public wrapped sample fails with its rule counts itemized in the leaderboard).
+![DepthProof per-file HTML report with log tracks](docs/img/html-report.png)
+
+The first screenshot is the dashboard from `scan fixtures --recursive --reports …` (4 of 5 bundled files conform; the intentionally malformed public wrapped sample fails with its rule counts itemized in the leaderboard). The second is the per-file report for the bundled WVGES excerpt (`validate fixtures/wvges/4700101200-excerpt.las --report …`): evidence header up top, log tracks below, findings table underneath.
 
 ## JSON contract
 

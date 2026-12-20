@@ -35,7 +35,12 @@ def scan_directory(
         if path.is_file() and path.suffix.lower() in SCAN_EXTENSIONS
     )
     if not files:
-        raise InputFailure(f"no .las files found in {directory}")
+        hint = (
+            ""
+            if recursive
+            else " (try --recursive to search subdirectories)"
+        )
+        raise InputFailure(f"no .las files found in {directory}{hint}")
     truncated = len(files) > max_files
     files = files[:max_files]
 
@@ -113,7 +118,16 @@ def scan_directory(
     }
 
 
-def render_scan_human(result):
+def render_scan_human(result, color=False):
+    from .report import paint
+
+    status_ansi = {
+        "valid": "32",
+        "valid-with-warnings": "33",
+        "error": "31",
+        "fatal": "31;1",
+        "input-failure": "35",
+    }
     lines = []
     scan = result["scan"]
     lines.append(
@@ -133,8 +147,11 @@ def render_scan_human(result):
     width = max((len(e["file"]) for e in result["entries"]), default=4)
     for entry in result["entries"]:
         counts = entry["counts"]
+        status_text = paint(
+            color, status_ansi.get(entry["status"], ""), entry["status"].ljust(15)
+        )
         lines.append(
-            f"{entry['file']:{width}}  {entry['status']:<15} "
+            f"{entry['file']:{width}}  {status_text} "
             f"fatal={counts.get('fatal', 0)} error={counts.get('error', 0)} "
             f"warning={counts.get('warning', 0)} info={counts.get('info', 0)}"
         )

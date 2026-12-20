@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 from pathlib import Path
 
@@ -16,6 +17,16 @@ from .report import (
 )
 from .rules import as_catalog
 from .service import InputFailure, load_document
+
+
+def use_color(json_output=False):
+    """Color only on a real TTY; --json, pipes, NO_COLOR and TERM=dumb stay plain."""
+    return (
+        not json_output
+        and sys.stdout.isatty()
+        and "NO_COLOR" not in os.environ
+        and os.environ.get("TERM") != "dumb"
+    )
 
 
 def positive_int(text):
@@ -39,7 +50,12 @@ def build_parser():
     )
     sub = parser.add_subparsers(dest="command")
 
-    validate = sub.add_parser("validate", help="validate one LAS file")
+    validate = sub.add_parser(
+        "validate",
+        help="validate one LAS file",
+        description="Validate one LAS 2.0 file and print line-precise findings.",
+        epilog="example: depthproof validate well.las --report well.html",
+    )
     validate.add_argument("file", help="LAS file to validate, or '-' for stdin")
     validate.add_argument(
         "--json", action="store_true", help="emit machine-readable JSON"
@@ -54,18 +70,26 @@ def build_parser():
     )
     validate.add_argument(
         "--report",
+        "--reports",
         metavar="HTML",
-        help="write a self-contained visual HTML report with curve plots to this path",
+        help="write a self-contained visual HTML report with curve plots to this path (scan accepts the same flag for a directory)",
     )
     validate.add_argument("--max-bytes", type=positive_int, default=64 * 1024 * 1024)
     validate.add_argument("--max-rows", type=positive_int, default=100000)
     validate.add_argument("--max-lines", type=positive_int, default=1000000)
     validate.add_argument("--max-values", type=positive_int, default=2000000)
 
-    diff = sub.add_parser("diff", help="compare two LAS files semantically")
-    diff.add_argument("reference")
-    diff.add_argument("candidate")
-    diff.add_argument("--json", action="store_true")
+    diff = sub.add_parser(
+        "diff",
+        help="compare two LAS files semantically",
+        description="Compare two LAS files by measurement meaning (curves, units, index grid, values, NULLs), not by text layout.",
+        epilog="example: depthproof diff reference.las candidate.las --tolerance 0.01",
+    )
+    diff.add_argument("reference", help="reference (first) LAS file, or '-' for stdin")
+    diff.add_argument("candidate", help="candidate (second) LAS file, or '-' for stdin")
+    diff.add_argument(
+        "--json", action="store_true", help="emit machine-readable JSON"
+    )
     diff.add_argument(
         "--tolerance",
         default="0",
@@ -77,15 +101,25 @@ def build_parser():
     diff.add_argument("--max-values", type=positive_int, default=2000000)
 
     scan = sub.add_parser(
-        "scan", help="validate every .las file in a directory and summarize"
+        "scan",
+        help="validate every .las file in a directory and summarize",
+        description="Batch intake validation: validate every .las file in a directory and summarize conformance. Exits 1 if any file fails.",
+        epilog="example: depthproof scan ./logs --recursive --reports ./dashboard",
     )
     scan.add_argument("directory", help="directory containing .las files")
-    scan.add_argument("--json", action="store_true")
-    scan.add_argument("--recursive", action="store_true")
+    scan.add_argument(
+        "--json", action="store_true", help="emit machine-readable JSON"
+    )
+    scan.add_argument(
+        "--recursive",
+        action="store_true",
+        help="search subdirectories as well",
+    )
     scan.add_argument(
         "--reports",
+        "--report",
         metavar="DIR",
-        help="write per-file HTML reports plus an index.html intake dashboard here",
+        help="write per-file HTML reports plus an index.html intake dashboard here (validate's --report writes a single file)",
     )
     scan.add_argument("--max-files", type=positive_int, default=1000)
     scan.add_argument("--max-bytes", type=positive_int, default=64 * 1024 * 1024)
@@ -94,7 +128,9 @@ def build_parser():
     scan.add_argument("--max-values", type=positive_int, default=2000000)
 
     rules = sub.add_parser("rules", help="print the stable validation-rule catalog")
-    rules.add_argument("--json", action="store_true")
+    rules.add_argument(
+        "--json", action="store_true", help="emit machine-readable JSON"
+    )
     return parser
 
 
@@ -112,7 +148,11 @@ def validate_command(args):
         if args.json:
             sys.stdout.write(dumps_report(input_failure_report(args.file, str(exc))))
         else:
-            sys.stdout.write(render_input_failure_human(args.file, str(exc)))
+            sys.stdout.write(
+                render_input_failure_human(
+                    args.file, str(exc), color=use_color(args.json)
+                )
+            )
         return 2
 
     if args.report:
@@ -127,7 +167,12 @@ def validate_command(args):
         sys.stdout.write(dumps_report(validation_report(doc, strict=args.strict)))
     else:
         sys.stdout.write(
-            render_validation_human(doc, strict=args.strict, show_all=args.all_findings)
+            render_validation_human(
+                doc,
+                strict=args.strict,
+                show_all=args.all_findings,
+                color=use_color(args.json),
+            )
         )
     counts = doc.findings.counts()
     if counts.get("fatal") or counts.get("error"):
@@ -163,14 +208,16 @@ def diff_command(args):
         else:
             sys.stdout.write(
                 render_input_failure_human(
-                    f"{args.reference} vs {args.candidate}", str(exc)
+                    f"{args.reference} vs {args.candidate}",
+                    str(exc),
+                    color=use_color(args.json),
                 )
             )
         return 2
     if args.json:
         sys.stdout.write(dumps_report(result))
     else:
-        sys.stdout.write(render_diff_human(result))
+        sys.stdout.write(render_diff_human(result, color=use_color(args.json)))
     return 1 if result["status"] in {"fatal", "error", "different"} else 0
 
 
@@ -207,7 +254,10 @@ def scan_command(args):
     if args.json:
         sys.stdout.write(scan_report_json(result))
     else:
-        sys.stdout.write(render_scan_human(result))
+        sys.stdout.write(render_scan_human(result, color=use_color(args.json)))
+    failing_statuses = {"fatal", "error", "input-failure"}
+    if failing_statuses & set(result["totals"]["status"]):
+        return 1
     return 0
 
 

@@ -1,7 +1,8 @@
 #!/bin/sh
-# Terminal demo used for the submission video. It intentionally exercises both
-# clean input and malformed input; individual validate/diff commands may exit
-# non-zero, so each is separated by an echoed shell-neutral barrier.
+# Terminal demo used for the submission video. Arc: clean validation ->
+# wrapped mode -> real-world excerpt -> batch scan with visual dashboard ->
+# malformed input strictness -> semantic diff. Individual commands may exit
+# non-zero by design, so each is separated by an echoed [exit N] barrier.
 set -u
 cd "$(dirname "$0")/.."
 
@@ -15,6 +16,9 @@ show() {
 show python3 -m depthproof validate fixtures/pair/reference.las
 show python3 -m depthproof validate fixtures/wrapped/valid_wrapped.las
 show python3 -m depthproof validate fixtures/wvges/4700101200-excerpt.las
+REPORTS="$(mktemp -d)"
+show python3 -m depthproof scan fixtures --recursive --reports "$REPORTS"
+printf 'intake dashboard: %s/index.html\n' "$REPORTS"
 show python3 -m depthproof validate fixtures/public/sample_v20_wrapped.las
 show python3 -m depthproof diff fixtures/pair/reference.las fixtures/pair/candidate.las
 show python3 -m depthproof diff fixtures/pair/reference.las fixtures/pair/candidate.las --tolerance 0.5
