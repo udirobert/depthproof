@@ -1,9 +1,9 @@
 # DepthProof
 
 **DepthProof is a zero-dependency LAS 2.0 well-log validator and semantic diff tool.**
-It parses hostile input without silent repair, reports line-precise findings with stable rule identifiers, checks exact decimal depth grids, and compares two logs by measurement meaning rather than text layout.
+It parses hostile input without silent repair, reports line-precise findings with stable rule identifiers, checks exact decimal depth grids, derives canonical semantic fingerprints, and compares two logs by measurement meaning rather than text layout.
 
-Built for the **Precision** discipline of the Code Olympics Winter Championship 2026.
+Built for the **Precision** discipline of the Code Olympics Winter Championship 2026. Sprint is not applicable; the implementation is intentionally a complete Precision tool rather than a compressed sub-300-line program.
 
 ## Why this exists
 
@@ -66,19 +66,20 @@ python3 -m depthproof rules --json
 python3 test_all.py
 ```
 
-At the time of submission preparation this runs **91 tests** in about one second on the development machine. The suite includes:
+At the time of submission preparation this runs **101 tests** in about one second on the development machine. The suite includes:
 
 - strict LAS delimiter and section-structure tests
 - increasing and decreasing exact depth-grid tests
 - wrapped-mode continuation, overflow, truncation, and malformed-record tests
 - duplicate curves, duplicate indexes, malformed metadata, null-ratio and unit-mismatch tests
 - exact decimal arithmetic tests that would fail under ordinary binary floating-point comparison
-- semantic diff tests for values, units, inventory, grids, tolerances and per-file NULL sentinels
+- semantic diff and canonical fingerprint tests for values, units, inventory, grids, column order, decimal scale, tolerances and per-file NULL sentinels
 - deterministic mutation fuzzing over malformed bytes
 - pathological exponent/resource tests
 - a 10,000-row throughput regression test
 - CLI exit-code, stdin, JSON-contract and no-traceback tests
 - independent test-only oracle comparisons for parsing and diff counts
+- a cwd-independent one-command runner and fixture paths
 
 No test framework has to be installed; the suite uses Python's standard `unittest`.
 
@@ -129,7 +130,11 @@ Every diagnostic has a stable rule id such as `DP015` and, where applicable, a 1
 4. numeric values at common indexes
 5. NULL/missing semantics after applying **each file's own NULL sentinel**
 
-The first curve is treated as the index and is not also compared as a measurement channel. Whitespace layout and decimal scale (`11` versus `11.000`) are not semantic differences. Duplicate curves or duplicate indexes are validation errors; diff still returns partial evidence where possible.
+The first curve is treated as the index and is not also compared as a measurement channel. Whitespace layout, measurement-column order, row ordering and decimal scale (`11` versus `11.000`) are not semantic differences. Duplicate curves or duplicate indexes are validation errors; diff still returns partial evidence where possible.
+
+### Canonical semantic fingerprints
+
+Every validation summary contains `semanticSha256`: a SHA-256 fingerprint of DepthProof's canonical measurement interpretation. The canonical form sorts indexes and curve keys, normalizes decimal scale, ignores whitespace/column-order layout, and applies each file's own NULL sentinel. It is evidence for comparing normalized interpretations, **not a validity proof**; validation findings remain authoritative. `diff --json` exposes `semanticFingerprintsEqual`, and human diff output labels the comparison as exact because a nonzero tolerance can make files equal for diff purposes even when their exact fingerprints differ.
 
 Example against the bundled pair:
 
@@ -150,19 +155,19 @@ channels:
 - `status` — `valid`, `valid-with-warnings`, `error` or `fatal`
 - `counts` — finding counts by severity
 - `input` — source, byte count, line count and SHA-256 evidence hash
-- `summary` — structure, row/curve counts, index range, per-curve nulls and ranges
+- `summary` — structure, row/curve counts, index range, per-curve nulls/ranges and `semanticSha256`
 - `findings` — ordered findings with rule ids, severity and line/column evidence
 - `suppressedFindingCounts` — repeat counts after per-rule flood caps
 - `ruleCatalog` — the stable public diagnostic catalog
 
-`diff --json` additionally embeds validation evidence for both inputs and structured inventory/grid/channel differences.
+`diff --json` additionally embeds validation evidence for both inputs, exact semantic-fingerprint equality, parsed versus unique-index row counts, and structured inventory/grid/channel differences.
 
 ## Exit codes
 
 ### `validate`
 
 - `0` — no fatal/error findings; warnings are allowed
-- `1` — validation fatal/error findings, or warnings while `--strict` is active
+- `1` — validation fatal/error findings, or warnings while `--strict` is active (strict mode also reports warning-only input with status `error`)
 - `2` — input could not be read, or command-line/input safety contract failed
 
 ### `diff`
@@ -204,6 +209,7 @@ depthproof/
   validate.py     LAS 2.0 conformance and exact grid validation
   decimalmath.py  exact coefficient/exponent arithmetic for finite decimals
   diff.py         semantic comparison and exact tolerance logic
+  fingerprint.py  canonical semantic measurement fingerprints
   model.py        row/header/finding/document model
   report.py       text and JSON evidence reports
   rules.py        stable public rule catalog
@@ -218,13 +224,27 @@ The implementation uses only the Python standard library.
 ## Fixtures and provenance
 
 - `fixtures/wvges/4700101200-excerpt.las` — 80-row excerpt derived during the competition window from public West Virginia Geological and Economic Survey sample data; see `fixtures/wvges/README.md`. Data courtesy of the West Virginia Geological and Economic Survey.
-- `fixtures/public/sample_v20_wrapped.las` — small public wrapped-mode sample used as a **negative** fixture because its rows do not supply one value per declared curve; see `fixtures/public/README.md`.
+- `fixtures/public/sample_v20_wrapped.las` — small MIT-licensed public wrapped-mode sample used as a **negative** fixture because its rows do not supply one value per declared curve; provenance and license notice are in `fixtures/public/README.md` and `fixtures/public/LICENSE-las_rs.MIT`.
 - `fixtures/pair/` — original synthetic files created for the semantic-diff demo.
+
+## Notes for judges
+
+A fast evaluation path is:
+
+```bash
+python3 test_all.py
+python3 -m depthproof validate fixtures/pair/reference.las
+python3 -m depthproof validate fixtures/public/sample_v20_wrapped.las
+python3 -m depthproof diff fixtures/pair/reference.las fixtures/pair/candidate.las
+python3 -m depthproof diff fixtures/pair/reference.las fixtures/pair/candidate.las --tolerance 0.5
+```
+
+Expected outcomes: the tests pass; the synthetic reference validates cleanly; the public wrapped sample exits nonzero with wrapped-record/grid evidence because it is intentionally malformed; the zero-tolerance diff exits nonzero with one numeric and one NULL mismatch; and the `--tolerance 0.5` diff still exits nonzero because tolerance does not erase NULL-versus-value mismatches. `examples/demo.sh` follows the same path.
 
 ## Development verification performed
 
-- `python3 test_all.py` — 91 tests passed
-- `python3.12 test_all.py` — 91 tests passed
+- `python3 test_all.py` — 101 tests passed
+- `python3.12 test_all.py` — 101 tests passed
 - `ruff check depthproof tests test_all.py` — passed
 - the bundled WVGES excerpt validates with only the documented LF-line-ending warning
 - the bundled reference/candidate pair produces the expected two-difference semantic diff
