@@ -10,7 +10,7 @@ Built for the **Precision** discipline of the Code Olympics Winter Championship 
 *`validate --report` output for a real 18,497-row regulatory well log — self-contained HTML, no JavaScript, generated in under a second. The report above is reproduced exactly by `python3 -m depthproof validate examples/wvges-4700101200.las --report out.html`.*
 
 > **In 30 seconds:** Precision lane · zero dependencies · one test command:
-> `python3 test_all.py` (147 tests). Validate: `python3 -m depthproof validate fixtures/wrapped/valid_wrapped.las` → clean. Batch: `python3 -m depthproof scan fixtures --recursive --reports /tmp/reports` → intake dashboard with per-curve plots. Diff: `python3 -m depthproof diff fixtures/pair/reference.las fixtures/pair/candidate.las` → semantic differences by channel.
+> `python3 test_all.py` (157 tests). Validate: `python3 -m depthproof validate fixtures/wrapped/valid_wrapped.las` → clean. Batch: `python3 -m depthproof scan fixtures --recursive --reports /tmp/reports` → intake dashboard with per-curve plots. Diff: `python3 -m depthproof diff fixtures/pair/reference.las fixtures/pair/candidate.las` → semantic differences by channel.
 
 ## Why this exists
 
@@ -122,7 +122,7 @@ python3 -m depthproof rules --json
 python3 test_all.py
 ```
 
-At the time of submission preparation this runs **144 tests** in a few seconds on the development machine. The suite includes:
+At the time of submission preparation this runs **157 tests** in a few seconds on the development machine. The suite includes:
 
 - strict LAS delimiter and section-structure tests
 - increasing and decreasing exact depth-grid tests
@@ -212,6 +212,9 @@ Terminal and JSON output are the evidence core; two visual surfaces present the 
 
 - `validate <file> --report out.html` writes a self-contained (zero-JavaScript, zero-dependency) HTML report: evidence header (input SHA-256, semantic fingerprint, counts), each curve plotted as a well-log track with depth increasing downward, NULL gaps breaking curve segments exactly where measurements are absent, and findings pinned to the depths where they occur. Error findings mark the plot at their depth, so a rejected file never looks valid.
 - `scan <directory> [--recursive] [--reports DIR]` validates every `.las` file in a directory and summarizes conformance: headline conforming/failing counts, a per-file status table, and a most-frequent-failures leaderboard. With `--reports DIR` it also writes per-file HTML reports plus an `index.html` intake dashboard — the batch gate posture for regulatory/archival intake.
+- `diff <reference> <candidate> --report out.html` writes the visual semantic diff: reference and candidate overlaid as log tracks, with a red marker at every depth where the two interpretations diverge beyond tolerance. The committed example pair makes the point precisely — `examples/wvges-4700101200-reprocessed.las` reorders columns and reformats whitespace on **every one of its 37,002 data lines** relative to the original, so a text diff is noise end to end, while the semantic diff isolates exactly the two planted measurement changes (GR at index 2000.000, RHOB null at index 4500.250):
+
+![DepthProof semantic diff: overlays with differences pinned at depth](docs/img/diff-report.png)
 
 ![DepthProof intake-scan dashboard](docs/scan-dashboard.png)
 
@@ -253,6 +256,18 @@ The first screenshot is the dashboard from `scan fixtures --recursive --reports 
 - `0` — every scanned file conforms (warnings allowed)
 - `1` — at least one scanned file has fatal/error findings or could not be read
 - `2` — scan target is not a directory, contains no `.las` files (hint: `--recursive` searches subdirectories), or the dashboard could not be written
+
+## Evidence from the wild
+
+DepthProof was run against **153 real LAS files** (up to 3.2 MB each) downloaded fresh during the competition window from the West Virginia Geological and Economic Survey public digital-log tree, across 15 counties — the kind of corpus a regulatory intake actually receives. One command produced the measurement below (`scan --recursive --reports`, no file repaired, skipped or excluded):
+
+| Outcome | Files | Share |
+|---|---|---|
+| fully conforming | 117 | 76.5% |
+| conforming with warnings | 33 | 21.6% |
+| hard conformance errors | 3 | 2.0% |
+
+The failures are real and silent for lenient readers: byte `0xBA`/`0xB0` Latin-1 artifacts outside the LAS printable ASCII set, depth metadata in lowercase `ft` units the spec does not permit for index curves, and one file whose first curve `Depth` is not a valid LAS 2.0 index mnemonic at all. This divergence is measured, not asserted: lasio 0.34 reads all three error files successfully with **zero warnings** — silently uppercasing the invalid index mnemonic to `DEPTH` in the process — while DepthProof rejects them with line-precise evidence. The warning tail is dominated by duplicated header mnemonics (165 occurrences) and curves that are mostly or entirely the NULL sentinel (152 occurrences) — exactly the measurement-identity and coverage problems that propagate silently into downstream interpretation. Every one of the 153 evidence reports is reproducible with the commands in this README.
 
 ## Hostile-input and resource posture
 
@@ -331,7 +346,7 @@ Expected outcomes: the tests pass; the synthetic reference and the valid wrapped
 
 ## Development verification performed
 
-- `python3 test_all.py` — 147 tests passed (including a golden-snapshot test pinning the reference file's JSON contract)
+- `python3 test_all.py` — 157 tests passed (including a golden-snapshot test pinning the reference file's JSON contract)
 - `ruff check depthproof tests test_all.py` — passed
 - the bundled WVGES excerpt validates with only the documented LF-line-ending warning
 - the bundled valid wrapped fixture validates cleanly (exit 0, zero findings)
