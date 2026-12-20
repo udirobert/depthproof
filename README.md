@@ -18,7 +18,7 @@ DepthProof's design rule is:
 Requirements: Python **3.10 or newer**. There are no package dependencies and no installation step.
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/udirobert/depthproof.git
 cd depthproof
 python3 test_all.py
 ```
