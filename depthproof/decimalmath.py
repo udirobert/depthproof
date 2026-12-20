@@ -87,6 +87,8 @@ def compare_magnitude_parts(left, right):
 def pair_text(pair):
     """Render an exact coefficient/exponent pair in plain decimal notation."""
     coeff, exponent = pair
+    if coeff == 0:
+        return "0"
     sign = "-" if coeff < 0 else ""
     digits = str(abs(coeff))
     if exponent >= 0:

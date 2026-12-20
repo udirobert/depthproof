@@ -1,0 +1,234 @@
+# DepthProof
+
+**DepthProof is a zero-dependency LAS 2.0 well-log validator and semantic diff tool.**
+It parses hostile input without silent repair, reports line-precise findings with stable rule identifiers, checks exact decimal depth grids, and compares two logs by measurement meaning rather than text layout.
+
+Built for the **Precision** discipline of the Code Olympics Winter Championship 2026.
+
+## Why this exists
+
+LAS files look simple, but small conformance failures can silently corrupt well-log measurements: a missing wrapped-mode value shifts later columns, a rounded depth grid no longer lands on `STEP`, duplicate curve names make column identity ambiguous, and binary floating-point arithmetic can hide or invent grid errors.
+
+DepthProof's design rule is:
+
+> **Never guess. Parse what is present, preserve evidence, and report exactly what violates the format or the measurement grid.**
+
+## Quick start
+
+Requirements: Python **3.10 or newer**. There are no package dependencies and no installation step.
+
+```bash
+git clone <repository-url>
+cd depthproof
+python3 test_all.py
+```
+
+Validate a file:
+
+```bash
+python3 -m depthproof validate fixtures/pair/reference.las
+```
+
+Machine-readable output:
+
+```bash
+python3 -m depthproof validate fixtures/wvges/4700101200-excerpt.las --json
+```
+
+Compare two files semantically:
+
+```bash
+python3 -m depthproof diff fixtures/pair/reference.las fixtures/pair/candidate.las
+```
+
+Allow small numeric differences while still using exact decimal arithmetic:
+
+```bash
+python3 -m depthproof diff fixtures/pair/reference.las fixtures/pair/candidate.las --tolerance 0.5
+```
+
+Read from standard input:
+
+```bash
+cat fixtures/pair/reference.las | python3 -m depthproof validate -
+```
+
+Print the public diagnostic-rule catalog:
+
+```bash
+python3 -m depthproof rules
+python3 -m depthproof rules --json
+```
+
+## Test command
+
+```bash
+python3 test_all.py
+```
+
+At the time of submission preparation this runs **91 tests** in about one second on the development machine. The suite includes:
+
+- strict LAS delimiter and section-structure tests
+- increasing and decreasing exact depth-grid tests
+- wrapped-mode continuation, overflow, truncation, and malformed-record tests
+- duplicate curves, duplicate indexes, malformed metadata, null-ratio and unit-mismatch tests
+- exact decimal arithmetic tests that would fail under ordinary binary floating-point comparison
+- semantic diff tests for values, units, inventory, grids, tolerances and per-file NULL sentinels
+- deterministic mutation fuzzing over malformed bytes
+- pathological exponent/resource tests
+- a 10,000-row throughput regression test
+- CLI exit-code, stdin, JSON-contract and no-traceback tests
+- independent test-only oracle comparisons for parsing and diff counts
+
+No test framework has to be installed; the suite uses Python's standard `unittest`.
+
+## What `validate` checks
+
+DepthProof targets **LAS 2.0**. It validates, among other things:
+
+- required `~V`, `~W`, `~C` and `~A` sections
+- section order, duplicate standard sections and malformed section characters
+- the strict header delimiters defined by LAS 2.0: first dot, first space after that dot, and last colon
+- mnemonic and unit character constraints
+- `VERS` and exact uppercase `WRAP` declarations
+- required numeric metadata: `STRT`, `STOP`, `STEP`, `NULL`
+- provenance-field presence, with regional alternatives handled as warnings
+- valid index mnemonics: exactly `DEPT`, `DEPTH`, `TIME` or `INDEX`
+- consistency of `STRT`/`STOP`/`STEP`/index units
+- depth-index unit restrictions (`M`, `F` or `FT`) when the index is depth
+- unwrapped row width and wrapped record reconstruction
+- the 80-character wrapped-mode line limit, including CR/LF
+- integer/decimal numeric form; text, comma decimals, `(null)` and run-on fixed-width values are not repaired
+- exact divisibility of index values by `STEP` using coefficient/exponent integer arithmetic, not binary floats or context-rounded `Decimal` division
+- monotonic increasing or decreasing index order
+- duplicate index values
+- first/last index agreement with `STRT`/`STOP`
+- row-count agreement with `STRT`/`STOP`/`STEP`
+- NULL sentinel accounting and high-null-ratio warnings
+- ASCII printable-character and line-ending conformance
+- blank lines and comments in the data section
+
+Custom/vendor sections after `~V` and before `~A` are retained as opaque text rather than misparsed as standard headers.
+
+### Severity policy
+
+- **fatal** — input cannot be meaningfully processed, or a hard resource limit is exceeded
+- **error** — format, structural or numeric-grid violation
+- **warning** — compatibility/provenance concern that does not prevent semantic interpretation
+- **info** — explicit evidence about valid but noteworthy input, such as a comment inside data
+
+Every diagnostic has a stable rule id such as `DP015` and, where applicable, a 1-based line and column.
+
+## Semantic diff
+
+`diff` does not compare bytes or whitespace. It compares:
+
+1. curve inventory by mnemonic
+2. units for common curves
+3. the unique index grid
+4. numeric values at common indexes
+5. NULL/missing semantics after applying **each file's own NULL sentinel**
+
+The first curve is treated as the index and is not also compared as a measurement channel. Whitespace layout and decimal scale (`11` versus `11.000`) are not semantic differences. Duplicate curves or duplicate indexes are validation errors; diff still returns partial evidence where possible.
+
+Example against the bundled pair:
+
+```text
+DepthProof 0.1.0 diff: DIFFERENT
+...
+channels:
+  GR: different; 3/5 equal, 1 numeric and 1 null mismatches, max difference 0.4
+    index 100.5: 11 vs 11.4 (Δ 0.4)
+    index 101.5: 13 vs NULL
+```
+
+## JSON contract
+
+`validate --json` emits one object with these major keys:
+
+- `tool` — name and version
+- `status` — `valid`, `valid-with-warnings`, `error` or `fatal`
+- `counts` — finding counts by severity
+- `input` — source, byte count, line count and SHA-256 evidence hash
+- `summary` — structure, row/curve counts, index range, per-curve nulls and ranges
+- `findings` — ordered findings with rule ids, severity and line/column evidence
+- `suppressedFindingCounts` — repeat counts after per-rule flood caps
+- `ruleCatalog` — the stable public diagnostic catalog
+
+`diff --json` additionally embeds validation evidence for both inputs and structured inventory/grid/channel differences.
+
+## Exit codes
+
+### `validate`
+
+- `0` — no fatal/error findings; warnings are allowed
+- `1` — validation fatal/error findings, or warnings while `--strict` is active
+- `2` — input could not be read, or command-line/input safety contract failed
+
+### `diff`
+
+- `0` — inputs are semantically the same within tolerance
+- `1` — inputs differ, or either input has validation fatal/error findings
+- `2` — input could not be read, or the tolerance/safety contract failed
+
+## Hostile-input and resource posture
+
+DepthProof is deliberately explicit about resource boundaries:
+
+- default input cap: 64 MiB per file
+- default row cap: 100,000 rows per file
+- numeric token cap: 128 characters
+- exact-arithmetic exponent bound: ±999
+- repeated findings are capped per rule and counted in `suppressedFindingCounts`
+
+Both caps are configurable with `--max-bytes` and `--max-rows`. Exceeding a limit produces a structured fatal/input failure, not a traceback or silent truncation. These are safety boundaries, not claims of unlimited streaming behavior.
+
+## Scope and limitations
+
+- LAS **2.0 only**. LAS 1.2 and LAS 3.0 are rejected rather than partially misparsed.
+- ASCII data only; binary log formats such as DLIS/LIS are out of scope.
+- DepthProof validates and compares; it is not a visual log viewer, editor, unit converter or machine-learning system.
+- Validation is strict about malformed input, but LF-only line endings and missing provenance metadata are reported as compatibility warnings because they are common in real-world files.
+- Wrapped-mode files with missing values are inherently ambiguous because records are count-based. DepthProof does not invent missing values; it reports the resulting boundary/grid evidence.
+- Duplicate curve mnemonics are treated as errors even though some permissive readers rename them, because silent renaming changes column identity.
+- The exact-arithmetic exponent bound is documented above; physically implausible exponent attacks are rejected as resource risks.
+- The parser holds parsed rows in memory so validation and diff can provide complete evidence. The explicit caps above bound that behavior.
+
+## Architecture
+
+```text
+depthproof/
+  cli.py          command-line contract and exit codes
+  service.py      input loading and byte/row safety boundaries
+  parser.py       physical input, sections, strict headers, wrapped/unwrapped data
+  validate.py     LAS 2.0 conformance and exact grid validation
+  decimalmath.py  exact coefficient/exponent arithmetic for finite decimals
+  diff.py         semantic comparison and exact tolerance logic
+  model.py        row/header/finding/document model
+  report.py       text and JSON evidence reports
+  rules.py        stable public rule catalog
+tests/
+  specification, adversarial, property, mutation, oracle, throughput and CLI tests
+fixtures/
+  real/public-derived and synthetic demonstration inputs
+```
+
+The implementation uses only the Python standard library.
+
+## Fixtures and provenance
+
+- `fixtures/wvges/4700101200-excerpt.las` — 80-row excerpt derived during the competition window from public West Virginia Geological and Economic Survey sample data; see `fixtures/wvges/README.md`. Data courtesy of the West Virginia Geological and Economic Survey.
+- `fixtures/public/sample_v20_wrapped.las` — small public wrapped-mode sample used as a **negative** fixture because its rows do not supply one value per declared curve; see `fixtures/public/README.md`.
+- `fixtures/pair/` — original synthetic files created for the semantic-diff demo.
+
+## Development verification performed
+
+- `python3 test_all.py` — 91 tests passed
+- `python3.12 test_all.py` — 91 tests passed
+- `ruff check depthproof tests test_all.py` — passed
+- the bundled WVGES excerpt validates with only the documented LF-line-ending warning
+- the bundled reference/candidate pair produces the expected two-difference semantic diff
+
+## AI-use disclosure
+
+This project was designed and implemented with assistance from Devin/Cognition AI during the competition window. The implementation, tests and documentation were iteratively reviewed and executed locally. No pre-kickoff project implementation code was copied. Public LAS documentation was used as the format reference; `lasio` documentation informed known real-world pathologies but no lasio code is included or required.

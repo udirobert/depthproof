@@ -120,3 +120,15 @@ class ExactDifferenceTests(unittest.TestCase):
         for text in ("NaN", "Infinity", "-Infinity"):
             with self.assertRaises(InputFailure):
                 parse_tolerance(text)
+
+
+class BundledDemoPairTests(unittest.TestCase):
+    def test_reference_candidate_pair_has_expected_semantic_evidence(self):
+        from depthproof.diff import diff_files
+
+        result = diff_files("fixtures/pair/reference.las", "fixtures/pair/candidate.las")
+        self.assertEqual("different", result["status"])
+        channel = next(item for item in result["differences"]["channels"] if item["curve"] == "GR")
+        self.assertEqual(1, channel["numericMismatches"])
+        self.assertEqual(1, channel["nullMismatches"])
+        self.assertEqual("0.4", channel["maxDifference"])

@@ -37,21 +37,24 @@ def physical_lines(data: bytes):
 
 
 def scan_characters(raw: bytes, line_no: int, findings: FindingCollector):
-    bad = []
+    examples = []
+    bad_count = 0
     for column, byte in enumerate(raw, 1):
         if not (32 <= byte <= 126):
-            bad.append((column, byte))
-    for column, byte in bad[:5]:
+            bad_count += 1
+            if len(examples) < 5:
+                examples.append((column, byte))
+    for column, byte in examples:
         findings.add(
             "invalid-character",
             f"byte 0x{byte:02x} is outside the LAS printable ASCII set",
             line=line_no,
             column=column,
         )
-    if len(bad) > 5:
+    if bad_count > len(examples):
         findings.add(
             "invalid-character",
-            f"{len(bad) - 5} further non-LAS bytes occur on this line",
+            f"{bad_count - len(examples)} further non-LAS bytes occur on this line",
             line=line_no,
         )
 
