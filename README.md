@@ -10,7 +10,7 @@ Built for the **Precision** discipline of the Code Olympics Winter Championship 
 *`validate --report` output for a real 18,497-row regulatory well log — self-contained HTML, no JavaScript, generated in under a second. The report above is reproduced exactly by `python3 -m depthproof validate examples/wvges-4700101200.las --report out.html`.*
 
 > **In 30 seconds:** Precision lane · zero dependencies · one test command:
-> `python3 test_all.py` (157 tests). Validate: `python3 -m depthproof validate fixtures/wrapped/valid_wrapped.las` → clean. Batch: `python3 -m depthproof scan fixtures --recursive --reports /tmp/reports` → intake dashboard with per-curve plots. Diff: `python3 -m depthproof diff fixtures/pair/reference.las fixtures/pair/candidate.las` → semantic differences by channel. **Your LAS files never leave your machine** — everything runs locally on your bytes, offline included.
+> `python3 test_all.py` (160 tests). Validate: `python3 -m depthproof validate fixtures/wrapped/valid_wrapped.las` → clean. Batch: `python3 -m depthproof scan fixtures --recursive --reports /tmp/reports` → intake dashboard with per-curve plots. Diff: `python3 -m depthproof diff fixtures/pair/reference.las fixtures/pair/candidate.las` → semantic differences by channel. **Your LAS files never leave your machine** — everything runs locally on your bytes, offline included.
 
 [![tests](https://github.com/udirobert/depthproof/actions/workflows/tests.yml/badge.svg)](https://github.com/udirobert/depthproof/actions/workflows/tests.yml) [![release](https://img.shields.io/github/v/release/udirobert/depthproof)](https://github.com/udirobert/depthproof/releases) [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
@@ -126,7 +126,7 @@ python3 -m depthproof rules --json
 python3 test_all.py
 ```
 
-At the time of submission preparation this runs **157 tests** in a few seconds on the development machine. The suite includes:
+At the time of submission preparation this runs **160 tests** in a few seconds on the development machine. The suite includes:
 
 - strict LAS delimiter and section-structure tests
 - increasing and decreasing exact depth-grid tests
@@ -357,7 +357,7 @@ Expected outcomes: the tests pass; the synthetic reference and the valid wrapped
 
 ## Development verification performed
 
-- `python3 test_all.py` — 157 tests passed (including a golden-snapshot test pinning the reference file's JSON contract)
+- `python3 test_all.py` — 160 tests passed (including a golden-snapshot test pinning the reference file's JSON contract)
 - `ruff check depthproof tests test_all.py` — passed
 - the bundled WVGES excerpt validates with only the documented LF-line-ending warning
 - the bundled valid wrapped fixture validates cleanly (exit 0, zero findings)
