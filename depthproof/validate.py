@@ -4,7 +4,13 @@ from __future__ import annotations
 
 from decimal import Decimal, InvalidOperation
 
-from .decimalmath import integral_quotient, integral_quotient_parts, parts, sign_of_pair, subtract_parts
+from .decimalmath import (
+    integral_quotient,
+    integral_quotient_parts,
+    parts,
+    sign_of_pair,
+    subtract_parts,
+)
 from .parser import EXP_NUMBER, PLAIN_NUMBER
 
 INDEX_MNEMONICS = {"DEPT", "DEPTH", "TIME", "INDEX"}
@@ -45,7 +51,9 @@ def validate_document(doc):
             findings.add("missing-section", f"required section ~{required} is absent")
 
     if keys and keys[0] != "V":
-        findings.add("section-order", "~V must be the first section", line=doc.sections[0].line)
+        findings.add(
+            "section-order", "~V must be the first section", line=doc.sections[0].line
+        )
     positions = {key: keys.index(key) for key in set(keys)}
     if all(key in positions for key in ("V", "W")) and positions["W"] < positions["V"]:
         findings.add("section-order", "~W occurs before ~V")
@@ -61,7 +69,10 @@ def validate_document(doc):
     for reserved in ("V", "W", "C", "P", "O", "A"):
         count = keys.count(reserved)
         if count > 1:
-            findings.add("duplicate-section", f"standard section ~{reserved} occurs {count} times")
+            findings.add(
+                "duplicate-section",
+                f"standard section ~{reserved} occurs {count} times",
+            )
 
     version_item = doc.header_value("V", "VERS")
     wrap_item = doc.header_value("V", "WRAP")
@@ -77,8 +88,12 @@ def validate_document(doc):
             )
     if wrap_item is None:
         findings.add("missing-required-field", "WRAP is missing from ~V")
-    elif wrap_item.value.strip().upper() not in {"YES", "NO"}:
-        findings.add("invalid-wrap", f"WRAP is {wrap_item.value!r}, expected YES or NO", line=wrap_item.line)
+    elif wrap_item.value.strip() not in {"YES", "NO"}:
+        findings.add(
+            "invalid-wrap",
+            f"WRAP is {wrap_item.value!r}, expected YES or NO",
+            line=wrap_item.line,
+        )
 
     metadata = {}
     for mnemonic in ("STRT", "STOP", "STEP", "NULL"):
@@ -104,24 +119,36 @@ def validate_document(doc):
         if doc.header_value("W", mnemonic) is None:
             findings.add("missing-provenance-field", f"{mnemonic} is absent from ~W")
     if doc.header_value("W", "PROV") is None:
-        missing_region = [key for key in ("CNTY", "STAT", "CTRY") if doc.header_value("W", key) is None]
+        missing_region = [
+            key
+            for key in ("CNTY", "STAT", "CTRY")
+            if doc.header_value("W", key) is None
+        ]
         if missing_region:
             findings.add(
                 "missing-provenance-field",
-                "neither PROV nor the complete CNTY/STAT/CTRY regional alternative is present; missing " + ", ".join(missing_region),
+                "neither PROV nor the complete CNTY/STAT/CTRY regional alternative is present; missing "
+                + ", ".join(missing_region),
             )
     if doc.header_value("W", "UWI") is None and doc.header_value("W", "API") is None:
-        findings.add("missing-provenance-field", "neither UWI nor API identifies the well")
+        findings.add(
+            "missing-provenance-field", "neither UWI nor API identifies the well"
+        )
 
     well = doc.header_value("W", "WELL")
     uwi = doc.header_value("W", "UWI")
     api = doc.header_value("W", "API")
     if not any(item and item.value.strip() for item in (well, uwi, api)):
-        findings.add("missing-well-identity", "none of WELL, UWI or API contains a non-empty identifier")
+        findings.add(
+            "missing-well-identity",
+            "none of WELL, UWI or API contains a non-empty identifier",
+        )
 
     curves = doc.curves
     if not curves:
-        findings.add("missing-curve-definition", "~C contains no parseable curve definitions")
+        findings.add(
+            "missing-curve-definition", "~C contains no parseable curve definitions"
+        )
     else:
         seen = {}
         for curve in curves:
@@ -155,7 +182,9 @@ def validate_document(doc):
             if item is not None:
                 units.append((mnemonic, item.unit, item.line))
         if index_is_depth:
-            for mnemonic, unit, line in units + [("index curve", index_unit, curves[0].line)]:
+            for mnemonic, unit, line in units + [
+                ("index curve", index_unit, curves[0].line)
+            ]:
                 if unit not in {"M", "F", "FT"}:
                     findings.add(
                         "invalid-index-unit",
@@ -164,7 +193,9 @@ def validate_document(doc):
                     )
         if units and index_unit:
             expected = units[0][1]
-            for mnemonic, unit, line in units[1:] + [("index curve", index_unit, curves[0].line)]:
+            for mnemonic, unit, line in units[1:] + [
+                ("index curve", index_unit, curves[0].line)
+            ]:
                 if unit != expected:
                     findings.add(
                         "index-unit-mismatch",
@@ -181,20 +212,25 @@ def validate_document(doc):
     stop = metadata.get("STOP")
     step = metadata.get("STEP")
     null = metadata.get("NULL")
-    if step == Decimal("0"):
+    if step == Decimal(0):
         findings.add("metadata-step-zero", "STEP must be non-zero")
 
-    if strt is not None and stop is not None and step not in (None, Decimal("0")):
-        if strt != stop and sign_of_pair(subtract_parts(stop, strt)) != (1 if step > 0 else -1):
-            findings.add(
-                "metadata-direction-mismatch",
-                f"STEP sign does not move from STRT {strt} toward STOP {stop}",
-            )
+    if (
+        strt is not None
+        and stop is not None
+        and step not in (None, Decimal(0))
+        and strt != stop
+        and sign_of_pair(subtract_parts(stop, strt)) != (1 if step > 0 else -1)
+    ):
+        findings.add(
+            "metadata-direction-mismatch",
+            f"STEP sign does not move from STRT {strt} toward STOP {stop}",
+        )
 
     # The standard's divisibility rule is absolute, not merely relative to
     # STRT: each of STRT, STOP and every index value divided by STEP must be
     # a whole number. This is the guard against rounded depth grids.
-    if step not in (None, Decimal("0")):
+    if step not in (None, Decimal(0)):
         for mnemonic in ("STRT", "STOP"):
             value = metadata.get(mnemonic)
             item = doc.header_value("W", mnemonic)
@@ -216,13 +252,16 @@ def validate_document(doc):
         index = row.values[0]
         if index is None:
             continue
-        if index in index_seen:
-            if index not in duplicates:
-                findings.add("duplicate-index", f"index value {index} occurs more than once", line=row.line)
-                duplicates.add(index)
+        if index in index_seen and index not in duplicates:
+            findings.add(
+                "duplicate-index",
+                f"index value {index} occurs more than once",
+                line=row.line,
+            )
+            duplicates.add(index)
         indexes.append(index)
         index_seen.add(index)
-        if previous is not None and step not in (None, Decimal("0")):
+        if previous is not None and step not in (None, Decimal(0)):
             if step > 0 and index <= previous:
                 findings.add(
                     "index-not-monotonic",
@@ -235,7 +274,7 @@ def validate_document(doc):
                     f"index {index} does not decrease after {previous}",
                     line=row.line,
                 )
-        if step not in (None, Decimal("0")):
+        if step not in (None, Decimal(0)):
             if index not in divisibility_cache:
                 divisibility_cache[index] = integral_quotient(index, step) is not None
             if not divisibility_cache[index]:
@@ -260,7 +299,7 @@ def validate_document(doc):
                 line=rows[-1].line,
             )
 
-    if strt is not None and stop is not None and step not in (None, Decimal("0")):
+    if strt is not None and stop is not None and step not in (None, Decimal(0)):
         interval = subtract_parts(stop, strt)
         quotient = integral_quotient_parts(interval, parts(step))
         if quotient is not None and quotient >= 0:
@@ -336,7 +375,9 @@ def summarize_document(doc):
             entry["maximum"] = str(max(values))
         curves.append(entry)
 
-    indexes = [row.values[0] for row in doc.rows if row.values and row.values[0] is not None]
+    indexes = [
+        row.values[0] for row in doc.rows if row.values and row.values[0] is not None
+    ]
     return {
         "source": doc.source,
         "sha256": doc.sha256,

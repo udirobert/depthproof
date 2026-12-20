@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import sys
 
+from . import __version__
 from .report import (
     dumps_report,
     input_failure_report,
@@ -30,14 +31,26 @@ def build_parser():
     parser = argparse.ArgumentParser(
         prog="depthproof",
         description="Strict LAS 2.0 well-log validation and semantic comparison.",
+        epilog="examples: depthproof validate well.las --json | depthproof diff reference.las candidate.las --tolerance 0.01",
+    )
+    parser.add_argument(
+        "--version", action="version", version=f"depthproof {__version__}"
     )
     sub = parser.add_subparsers(dest="command")
 
     validate = sub.add_parser("validate", help="validate one LAS file")
     validate.add_argument("file", help="LAS file to validate, or '-' for stdin")
-    validate.add_argument("--json", action="store_true", help="emit machine-readable JSON")
-    validate.add_argument("--strict", action="store_true", help="treat warnings as a non-zero result")
-    validate.add_argument("--all-findings", action="store_true", help="show every collected finding in text output")
+    validate.add_argument(
+        "--json", action="store_true", help="emit machine-readable JSON"
+    )
+    validate.add_argument(
+        "--strict", action="store_true", help="treat warnings as a non-zero result"
+    )
+    validate.add_argument(
+        "--all-findings",
+        action="store_true",
+        help="show every collected finding in text output",
+    )
     validate.add_argument("--max-bytes", type=positive_int, default=64 * 1024 * 1024)
     validate.add_argument("--max-rows", type=positive_int, default=100000)
 
@@ -45,7 +58,11 @@ def build_parser():
     diff.add_argument("reference")
     diff.add_argument("candidate")
     diff.add_argument("--json", action="store_true")
-    diff.add_argument("--tolerance", default="0", help="decimal absolute tolerance for numeric equality")
+    diff.add_argument(
+        "--tolerance",
+        default="0",
+        help="decimal absolute tolerance for numeric equality",
+    )
     diff.add_argument("--max-bytes", type=positive_int, default=64 * 1024 * 1024)
     diff.add_argument("--max-rows", type=positive_int, default=100000)
 
@@ -56,7 +73,12 @@ def build_parser():
 
 def validate_command(args):
     try:
-        doc = load_document(args.file, max_bytes=args.max_bytes, max_rows=args.max_rows, stdin_buffer=sys.stdin.buffer)
+        doc = load_document(
+            args.file,
+            max_bytes=args.max_bytes,
+            max_rows=args.max_rows,
+            stdin_buffer=sys.stdin.buffer,
+        )
     except InputFailure as exc:
         if args.json:
             sys.stdout.write(dumps_report(input_failure_report(args.file, str(exc))))
@@ -67,7 +89,9 @@ def validate_command(args):
     if args.json:
         sys.stdout.write(dumps_report(validation_report(doc, strict=args.strict)))
     else:
-        sys.stdout.write(render_validation_human(doc, strict=args.strict, show_all=args.all_findings))
+        sys.stdout.write(
+            render_validation_human(doc, strict=args.strict, show_all=args.all_findings)
+        )
     counts = doc.findings.counts()
     if counts.get("fatal") or counts.get("error"):
         return 1
@@ -90,9 +114,19 @@ def diff_command(args):
         )
     except InputFailure as exc:
         if args.json:
-            sys.stdout.write(dumps_report(input_failure_report(f"{args.reference} vs {args.candidate}", str(exc))))
+            sys.stdout.write(
+                dumps_report(
+                    input_failure_report(
+                        f"{args.reference} vs {args.candidate}", str(exc)
+                    )
+                )
+            )
         else:
-            sys.stdout.write(render_input_failure_human(f"{args.reference} vs {args.candidate}", str(exc)))
+            sys.stdout.write(
+                render_input_failure_human(
+                    f"{args.reference} vs {args.candidate}", str(exc)
+                )
+            )
         return 2
     if args.json:
         sys.stdout.write(dumps_report(result))
@@ -109,7 +143,9 @@ def rules_command(args):
         sys.stdout.write(json.dumps(catalog, indent=2) + "\n")
     else:
         for rule in catalog:
-            sys.stdout.write(f"{rule['code']} {rule['severity'].upper():7} {rule['id']}: {rule['description']}\n")
+            sys.stdout.write(
+                f"{rule['code']} {rule['severity'].upper():7} {rule['id']}: {rule['description']}\n"
+            )
     return 0
 
 

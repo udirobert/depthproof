@@ -14,8 +14,8 @@ def run_cli(*args, input_bytes=None):
     return subprocess.run(
         [sys.executable, "-m", "depthproof", *args],
         input=input_bytes,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
+        capture_output=True,
+        check=False,
         cwd=Path(__file__).resolve().parents[1],
         timeout=10,
     )
@@ -27,14 +27,18 @@ class CliTests(unittest.TestCase):
             path = Path(tmp) / "valid.las"
             path.write_bytes(las_text().encode("ascii"))
             result = run_cli("validate", str(path))
-        self.assertEqual(0, result.returncode, result.stderr.decode() + result.stdout.decode())
+        self.assertEqual(
+            0, result.returncode, result.stderr.decode() + result.stdout.decode()
+        )
         self.assertIn(b"VALID", result.stdout)
         self.assertNotIn(b"Traceback", result.stderr)
 
     def test_validate_malformed_file_exits_one_without_traceback(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "bad.las"
-            path.write_bytes(las_text().replace(" 100.5 11", " 100.5 BAD").encode("ascii"))
+            path.write_bytes(
+                las_text().replace(" 100.5 11", " 100.5 BAD").encode("ascii")
+            )
             result = run_cli("validate", str(path))
         self.assertEqual(1, result.returncode)
         self.assertIn(b"DP015", result.stdout)
@@ -78,7 +82,9 @@ class CliTests(unittest.TestCase):
             left.write_bytes(las_text().encode("ascii"))
             right.write_bytes(las_text().encode("ascii"))
             same = run_cli("diff", str(left), str(right))
-            right.write_bytes(las_text().replace(" 100.5 11", " 100.5 12").encode("ascii"))
+            right.write_bytes(
+                las_text().replace(" 100.5 11", " 100.5 12").encode("ascii")
+            )
             different = run_cli("diff", str(left), str(right))
         self.assertEqual(0, same.returncode, same.stdout.decode())
         self.assertIn(b"DIFF: SAME", same.stdout.upper())

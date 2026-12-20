@@ -7,7 +7,14 @@ def format_value(value):
     return str(value)
 
 
-def las_text(rows=((100.0, 10.0), (100.5, 11.0), (101.0, 12.0)), wrap="NO", null="-999.25", extra_well="", curve_lines=None, newline="\r\n"):
+def las_text(
+    rows=((100.0, 10.0), (100.5, 11.0), (101.0, 12.0)),
+    wrap="NO",
+    null="-999.25",
+    extra_well="",
+    curve_lines=None,
+    newline="\r\n",
+):
     if curve_lines is None:
         curve_lines = [
             " DEPT.FT                              : DEPTH",
@@ -25,7 +32,9 @@ def las_text(rows=((100.0, 10.0), (100.5, 11.0), (101.0, 12.0)), wrap="NO", null
     lines = [
         "~VERSION INFORMATION",
         " VERS.                          2.0 : CWLS LOG ASCII STANDARD - VERSION 2.0",
-        f" WRAP.                          {wrap} : ONE LINE PER DEPTH STEP" if wrap == "NO" else f" WRAP.                         {wrap} : MULTIPLE LINES PER DEPTH STEP",
+        f" WRAP.                          {wrap} : ONE LINE PER DEPTH STEP"
+        if wrap == "NO"
+        else f" WRAP.                         {wrap} : MULTIPLE LINES PER DEPTH STEP",
         "~WELL INFORMATION",
         " STRT.FT                       100.0 : START DEPTH",
         " STOP.FT                       101.0 : STOP DEPTH",
@@ -44,11 +53,13 @@ def las_text(rows=((100.0, 10.0), (100.5, 11.0), (101.0, 12.0)), wrap="NO", null
     ]
     if extra_well:
         lines.append(extra_well)
-    lines.extend([
-        "~CURVE INFORMATION",
-        curve_block,
-        "~A  DEPTH GR",
-    ])
+    lines.extend(
+        [
+            "~CURVE INFORMATION",
+            curve_block,
+            "~A  DEPTH GR",
+        ]
+    )
     lines.extend(data_lines)
     return newline.join(lines) + newline
 

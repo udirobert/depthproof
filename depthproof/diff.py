@@ -9,21 +9,31 @@ from __future__ import annotations
 from decimal import Decimal, InvalidOperation
 
 from . import __version__
-from .decimalmath import abs_parts, compare_magnitude_parts, pair_text, parts, subtract_parts
+from .decimalmath import (
+    abs_parts,
+    compare_magnitude_parts,
+    pair_text,
+    parts,
+    subtract_parts,
+)
+from .parser import EXP_NUMBER, PLAIN_NUMBER
 from .report import validation_status
 from .service import InputFailure, load_document
-from .parser import EXP_NUMBER, PLAIN_NUMBER
 from .validate import metadata_decimal, summarize_document
 
 
 def parse_tolerance(text):
     text = str(text).strip()
     if len(text) > 128 or not (PLAIN_NUMBER.match(text) or EXP_NUMBER.match(text)):
-        raise InputFailure(f"tolerance {text!r} is not an integer or decimal floating-point number")
+        raise InputFailure(
+            f"tolerance {text!r} is not an integer or decimal floating-point number"
+        )
     if "e" in text.lower():
         try:
             if abs(int(text.lower().rsplit("e", 1)[1])) > 999:
-                raise InputFailure("tolerance exponent exceeds the ±999 exact-arithmetic safety bound")
+                raise InputFailure(
+                    "tolerance exponent exceeds the ±999 exact-arithmetic safety bound"
+                )
         except ValueError as exc:
             raise InputFailure(f"tolerance {text!r} is not a decimal number") from exc
     try:
@@ -77,7 +87,9 @@ def decimal_text(value):
     return None if value is None else str(value)
 
 
-def compare_curve_values(reference, candidate, common_indexes, key, tolerance, examples=5):
+def compare_curve_values(
+    reference, candidate, common_indexes, key, tolerance, examples=5
+):
     compared = 0
     equal = 0
     both_null = 0
@@ -110,7 +122,10 @@ def compare_curve_values(reference, candidate, common_indexes, key, tolerance, e
             equal += 1
             continue
         numeric_mismatches += 1
-        if max_difference is None or compare_magnitude_parts(difference_parts, max_difference) > 0:
+        if (
+            max_difference is None
+            or compare_magnitude_parts(difference_parts, max_difference) > 0
+        ):
             max_difference = difference_parts
         if len(example_rows) < examples:
             example_rows.append(
@@ -129,12 +144,14 @@ def compare_curve_values(reference, candidate, common_indexes, key, tolerance, e
         "bothNull": both_null,
         "nullMismatches": null_mismatches,
         "numericMismatches": numeric_mismatches,
-        "maxDifference": pair_text(max_difference) if max_difference is not None else None,
+        "maxDifference": pair_text(max_difference)
+        if max_difference is not None
+        else None,
         "examples": example_rows,
     }
 
 
-def diff_documents(reference, candidate, tolerance=Decimal("0")):
+def diff_documents(reference, candidate, tolerance=Decimal(0)):
     ref_curves, ref_dupes = curve_map(reference)
     cand_curves, cand_dupes = curve_map(candidate)
     ref_keys = set(ref_curves)
@@ -151,7 +168,9 @@ def diff_documents(reference, candidate, tolerance=Decimal("0")):
         left = ref_curves[key][1].unit
         right = cand_curves[key][1].unit
         if left != right:
-            unit_mismatches.append({"curve": key, "reference": left, "candidate": right})
+            unit_mismatches.append(
+                {"curve": key, "reference": left, "candidate": right}
+            )
 
     first_ref = next(iter(reference.curves), None)
     first_cand = next(iter(candidate.curves), None)
@@ -164,7 +183,15 @@ def diff_documents(reference, candidate, tolerance=Decimal("0")):
     channel_results = []
     common_channels = sorted((ref_keys & cand_keys) - skip_keys)
     for key in common_channels:
-        channel_results.append(compare_curve_values(reference=ref_rows, candidate=cand_rows, common_indexes=common_indexes, key=key, tolerance=tolerance))
+        channel_results.append(
+            compare_curve_values(
+                reference=ref_rows,
+                candidate=cand_rows,
+                common_indexes=common_indexes,
+                key=key,
+                tolerance=tolerance,
+            )
+        )
 
     differences = {
         "curvesOnlyInReference": sorted(ref_keys - cand_keys),
@@ -173,11 +200,15 @@ def diff_documents(reference, candidate, tolerance=Decimal("0")):
         "rowCount": {"reference": len(ref_rows), "candidate": len(cand_rows)},
         "indexesOnlyInReference": {
             "count": len(ref_indexes - cand_indexes),
-            "examples": [str(value) for value in sorted(ref_indexes - cand_indexes)[:10]],
+            "examples": [
+                str(value) for value in sorted(ref_indexes - cand_indexes)[:10]
+            ],
         },
         "indexesOnlyInCandidate": {
             "count": len(cand_indexes - ref_indexes),
-            "examples": [str(value) for value in sorted(cand_indexes - ref_indexes)[:10]],
+            "examples": [
+                str(value) for value in sorted(cand_indexes - ref_indexes)[:10]
+            ],
         },
         "channels": channel_results,
     }
@@ -230,18 +261,39 @@ def diff_documents(reference, candidate, tolerance=Decimal("0")):
     }
 
 
-def diff_files(reference_path, candidate_path, tolerance_text="0", max_bytes=64 * 1024 * 1024, max_rows=100000, stdin_buffer=None):
+def diff_files(
+    reference_path,
+    candidate_path,
+    tolerance_text="0",
+    max_bytes=64 * 1024 * 1024,
+    max_rows=100000,
+    stdin_buffer=None,
+):
     tolerance = parse_tolerance(tolerance_text)
-    reference = load_document(reference_path, max_bytes=max_bytes, max_rows=max_rows, stdin_buffer=stdin_buffer)
-    candidate = load_document(candidate_path, max_bytes=max_bytes, max_rows=max_rows, stdin_buffer=stdin_buffer)
+    reference = load_document(
+        reference_path,
+        max_bytes=max_bytes,
+        max_rows=max_rows,
+        stdin_buffer=stdin_buffer,
+    )
+    candidate = load_document(
+        candidate_path,
+        max_bytes=max_bytes,
+        max_rows=max_rows,
+        stdin_buffer=stdin_buffer,
+    )
     return diff_documents(reference, candidate, tolerance)
 
 
 def render_diff_human(result):
     lines = [f"DepthProof {__version__} diff: {result['status'].upper()}"]
     inputs = result["inputs"]
-    lines.append(f"reference: {inputs['reference']['source']} ({inputs['reference']['rowCount']} rows, sha256 {inputs['reference']['sha256'][:16]}…)")
-    lines.append(f"candidate: {inputs['candidate']['source']} ({inputs['candidate']['rowCount']} rows, sha256 {inputs['candidate']['sha256'][:16]}…)")
+    lines.append(
+        f"reference: {inputs['reference']['source']} ({inputs['reference']['rowCount']} rows, sha256 {inputs['reference']['sha256'][:16]}…)"
+    )
+    lines.append(
+        f"candidate: {inputs['candidate']['source']} ({inputs['candidate']['rowCount']} rows, sha256 {inputs['candidate']['sha256'][:16]}…)"
+    )
     validation = result["validation"]
     lines.append(
         "validation: "
@@ -250,29 +302,49 @@ def render_diff_human(result):
     diff = result["differences"]
     lines.append("")
     lines.append("inventory:")
-    lines.append(f"  only in reference: {', '.join(diff['curvesOnlyInReference']) or '-'}")
-    lines.append(f"  only in candidate: {', '.join(diff['curvesOnlyInCandidate']) or '-'}")
+    lines.append(
+        f"  only in reference: {', '.join(diff['curvesOnlyInReference']) or '-'}"
+    )
+    lines.append(
+        f"  only in candidate: {', '.join(diff['curvesOnlyInCandidate']) or '-'}"
+    )
     if diff["unitMismatches"]:
         lines.append("  unit mismatches:")
         for item in diff["unitMismatches"][:10]:
-            lines.append(f"    {item['curve']}: {item['reference'] or '-'} vs {item['candidate'] or '-'}")
+            lines.append(
+                f"    {item['curve']}: {item['reference'] or '-'} vs {item['candidate'] or '-'}"
+            )
     lines.append("index grid:")
-    lines.append(f"  rows: {diff['rowCount']['reference']} vs {diff['rowCount']['candidate']}")
+    lines.append(
+        f"  rows: {diff['rowCount']['reference']} vs {diff['rowCount']['candidate']}"
+    )
     lines.append(
         f"  indexes only in reference: {diff['indexesOnlyInReference']['count']}"
-        + (f" ({', '.join(diff['indexesOnlyInReference']['examples'])})" if diff["indexesOnlyInReference"]["examples"] else "")
+        + (
+            f" ({', '.join(diff['indexesOnlyInReference']['examples'])})"
+            if diff["indexesOnlyInReference"]["examples"]
+            else ""
+        )
     )
     lines.append(
         f"  indexes only in candidate: {diff['indexesOnlyInCandidate']['count']}"
-        + (f" ({', '.join(diff['indexesOnlyInCandidate']['examples'])})" if diff["indexesOnlyInCandidate"]["examples"] else "")
+        + (
+            f" ({', '.join(diff['indexesOnlyInCandidate']['examples'])})"
+            if diff["indexesOnlyInCandidate"]["examples"]
+            else ""
+        )
     )
     lines.append("channels:")
     if not diff["channels"]:
         lines.append("  no common non-index channels")
-    for channel in diff["channels"]:
+    for channel in diff["channels"][:20]:
         bad = channel["numericMismatches"] + channel["nullMismatches"]
         state = "equal" if bad == 0 else "different"
-        extra = f", max difference {channel['maxDifference']}" if channel["maxDifference"] else ""
+        extra = (
+            f", max difference {channel['maxDifference']}"
+            if channel["maxDifference"]
+            else ""
+        )
         lines.append(
             f"  {channel['curve']}: {state}; {channel['equal']}/{channel['compared']} equal, "
             f"{channel['numericMismatches']} numeric and {channel['nullMismatches']} null mismatches{extra}"
@@ -286,4 +358,8 @@ def render_diff_human(result):
                 lines.append(
                     f"    index {example['index']}: {example['reference'] or 'NULL'} vs {example['candidate'] or 'NULL'}"
                 )
+    if len(diff["channels"]) > 20:
+        lines.append(
+            f"  … {len(diff['channels']) - 20} further channels omitted; use --json for the full report"
+        )
     return "\n".join(lines) + "\n"

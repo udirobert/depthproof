@@ -4,20 +4,19 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from decimal import Decimal
-from typing import Optional
 
 from .rules import RULES
 
 
-@dataclass
+@dataclass(slots=True)
 class Finding:
     rule: str
     severity: str
     code: str
     title: str
     message: str
-    line: Optional[int] = None
-    column: Optional[int] = None
+    line: int | None = None
+    column: int | None = None
 
     def asdict(self):
         out = {
@@ -34,7 +33,7 @@ class Finding:
         return out
 
 
-@dataclass
+@dataclass(slots=True)
 class FindingCollector:
     findings: list[Finding] = field(default_factory=list)
     per_rule_limit: int = 20
@@ -74,13 +73,16 @@ class FindingCollector:
         order = {"fatal": 4, "error": 3, "warning": 2, "info": 1}
         if not self.findings:
             return "clean"
-        return max((finding.severity for finding in self.findings), key=lambda x: order.get(x, 0))
+        return max(
+            (finding.severity for finding in self.findings),
+            key=lambda x: order.get(x, 0),
+        )
 
     def aslist(self):
         return [finding.asdict() for finding in self.findings]
 
 
-@dataclass
+@dataclass(slots=True)
 class HeaderItem:
     mnemonic: str
     unit: str
@@ -99,7 +101,7 @@ class HeaderItem:
         }
 
 
-@dataclass
+@dataclass(slots=True)
 class Section:
     key: str
     title: str
@@ -115,14 +117,13 @@ class Section:
         return None
 
 
-@dataclass
+@dataclass(slots=True)
 class DataRow:
-    values: list[Optional[Decimal]]
-    tokens: list[str]
+    values: tuple[Decimal | None, ...]
     line: int
 
 
-@dataclass
+@dataclass(slots=True)
 class LasDocument:
     source: str
     sha256: str

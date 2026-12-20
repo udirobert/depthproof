@@ -59,12 +59,10 @@ def scan_characters(raw: bytes, line_no: int, findings: FindingCollector):
 def parse_header_item(raw: str, line_no: int):
     """Parse MNEM.UNIT VALUE : DESCRIPTION without guessing.
 
-    The unit is present only when non-whitespace text directly follows the dot.
-    This mirrors the ambiguous but conventional LAS text layout.
+    The LAS 2.0 delimiters are the first dot, the first space after that
+    dot, and the last colon. DATA may itself contain colons, which is why the
+    final colon is the description delimiter.
     """
-    # LAS 2.0 delimiters are the first dot, the first space after that dot,
-    # and the LAST colon. Using the last colon is essential because free-text
-    # descriptions may themselves contain colons.
     colon = raw.rfind(":")
     if colon < 0:
         return None
@@ -106,7 +104,11 @@ def parse_number(token: str, line_no: int, findings: FindingCollector, max_token
     elif EXP_NUMBER.match(token):
         exponent = True
     else:
-        findings.add("invalid-number", f"{token!r} is not an integer or decimal floating-point value", line=line_no)
+        findings.add(
+            "invalid-number",
+            f"{token!r} is not an integer or decimal floating-point value",
+            line=line_no,
+        )
         return None
     if exponent:
         exponent_text = re.search(r"[eE]([+-]?\d+)$", token).group(1)
@@ -120,7 +122,11 @@ def parse_number(token: str, line_no: int, findings: FindingCollector, max_token
     try:
         value = Decimal(token)
     except (InvalidOperation, ValueError):
-        findings.add("invalid-number", f"{token!r} cannot be converted to a decimal number", line=line_no)
+        findings.add(
+            "invalid-number",
+            f"{token!r} cannot be converted to a decimal number",
+            line=line_no,
+        )
         return None
     if exponent:
         findings.add(
@@ -131,7 +137,7 @@ def parse_number(token: str, line_no: int, findings: FindingCollector, max_token
     return value
 
 
-def normalize_row(tokens, count, line_no, findings):
+def normalize_row(tokens, count, line_no, findings, max_token=128):
     if len(tokens) != count:
         findings.add(
             "data-row-width",
@@ -144,31 +150,47 @@ def normalize_row(tokens, count, line_no, findings):
         if token is None:
             values.append(None)
         else:
-            values.append(parse_number(token, line_no, findings))
-    return DataRow(values=values, tokens=tokens, line=line_no)
+            values.append(parse_number(token, line_no, findings, max_token=max_token))
+    return DataRow(values=tuple(values), line=line_no)
 
 
-def parse_data_lines(data_lines, curve_count, wrap, findings, max_rows):
+def parse_data_lines(data_lines, curve_count, wrap, findings, max_rows, max_token=128):
     rows = []
     if curve_count <= 0:
         for line_no, _text in data_lines:
             if curve_count == 0:
-                findings.add("missing-curve-definition", "data cannot be mapped because no curves are defined", line=line_no)
+                findings.add(
+                    "missing-curve-definition",
+                    "data cannot be mapped because no curves are defined",
+                    line=line_no,
+                )
         return rows
 
     if wrap != "YES":
         for line_no, text in data_lines:
             stripped = text.strip()
             if not stripped:
-                findings.add("blank-data-line", "blank line inside the data section was ignored", line=line_no)
+                findings.add(
+                    "blank-data-line",
+                    "blank line inside the data section was ignored",
+                    line=line_no,
+                )
                 continue
             if stripped.startswith("#"):
-                findings.add("comment-in-data", "comment line inside the data section was ignored", line=line_no)
+                findings.add(
+                    "comment-in-data",
+                    "comment line inside the data section was ignored",
+                    line=line_no,
+                )
                 continue
-            row = normalize_row(stripped.split(), curve_count, line_no, findings)
+            row = normalize_row(
+                stripped.split(), curve_count, line_no, findings, max_token=max_token
+            )
             rows.append(row)
             if len(rows) > max_rows:
-                findings.add("resource-limit", f"more than {max_rows} data rows", line=line_no)
+                findings.add(
+                    "resource-limit", f"more than {max_rows} data rows", line=line_no
+                )
                 break
         return rows
 
@@ -178,7 +200,15 @@ def parse_data_lines(data_lines, curve_count, wrap, findings, max_rows):
     def finish():
         nonlocal current_tokens, current_line
         if current_tokens:
-            rows.append(normalize_row(current_tokens, curve_count, current_line, findings))
+            rows.append(
+                normalize_row(
+                    current_tokens,
+                    curve_count,
+                    current_line,
+                    findings,
+                    max_token=max_token,
+                )
+            )
             current_tokens = []
             current_line = None
 
@@ -194,10 +224,18 @@ def parse_data_lines(data_lines, curve_count, wrap, findings, max_rows):
             )
         stripped = text.strip()
         if not stripped:
-            findings.add("blank-data-line", "blank line inside the data section was ignored", line=line_no)
+            findings.add(
+                "blank-data-line",
+                "blank line inside the data section was ignored",
+                line=line_no,
+            )
             continue
         if stripped.startswith("#"):
-            findings.add("comment-in-data", "comment line inside the data section was ignored", line=line_no)
+            findings.add(
+                "comment-in-data",
+                "comment line inside the data section was ignored",
+                line=line_no,
+            )
             continue
         tokens = stripped.split()
         if not current_tokens:
@@ -221,7 +259,9 @@ def parse_data_lines(data_lines, curve_count, wrap, findings, max_rows):
         elif len(current_tokens) == curve_count:
             finish()
         if len(rows) > max_rows:
-            findings.add("resource-limit", f"more than {max_rows} data rows", line=line_no)
+            findings.add(
+                "resource-limit", f"more than {max_rows} data rows", line=line_no
+            )
             break
 
     if current_tokens:
@@ -230,7 +270,11 @@ def parse_data_lines(data_lines, curve_count, wrap, findings, max_rows):
             f"wrapped record starting here has {len(current_tokens)} of {curve_count} values at end of file",
             line=current_line,
         )
-        rows.append(normalize_row(current_tokens, curve_count, current_line, findings))
+        rows.append(
+            normalize_row(
+                current_tokens, curve_count, current_line, findings, max_token=max_token
+            )
+        )
     return rows
 
 
@@ -286,14 +330,22 @@ def parse_las_bytes(data: bytes, source="<stdin>", max_rows=100000, max_token=12
 
         if in_data:
             if stripped.startswith("~"):
-                findings.add("section-after-data", "section header occurs inside or after the ASCII data section", line=line_no)
+                findings.add(
+                    "section-after-data",
+                    "section header occurs inside or after the ASCII data section",
+                    line=line_no,
+                )
             else:
                 data_lines.append((line_no, text))
             continue
 
         if current is None:
             if stripped and not stripped.startswith("#"):
-                findings.add("stray-content", "content appears before the first LAS section header", line=line_no)
+                findings.add(
+                    "stray-content",
+                    "content appears before the first LAS section header",
+                    line=line_no,
+                )
             continue
         current.opaque_lines.append((line_no, text))
 
@@ -314,6 +366,24 @@ def parse_las_bytes(data: bytes, source="<stdin>", max_rows=100000, max_token=12
                         line=line_no,
                     )
                     continue
+                prefix = raw[: raw.find(".")]
+                core_mnemonic = prefix.strip()
+                if (
+                    any(char.isspace() for char in core_mnemonic)
+                    or ":" in core_mnemonic
+                    or "." in core_mnemonic
+                ):
+                    findings.add(
+                        "invalid-header-mnemonic",
+                        f"mnemonic {core_mnemonic!r} contains an internal space, dot or colon",
+                        line=line_no,
+                    )
+                if ":" in item.unit or any(char.isspace() for char in item.unit):
+                    findings.add(
+                        "invalid-header-unit",
+                        f"unit {item.unit!r} contains a space or colon",
+                        line=line_no,
+                    )
                 key = item.mnemonic.upper()
                 if key in seen:
                     findings.add(
@@ -324,7 +394,10 @@ def parse_las_bytes(data: bytes, source="<stdin>", max_rows=100000, max_token=12
                 seen.add(key)
                 section.items.append(item)
         elif section.key not in OPAQUE_STANDARD_KEYS and section.key != "A":
-            if any(line.strip() and not line.strip().startswith("#") for _ln, line in section.opaque_lines):
+            if any(
+                line.strip() and not line.strip().startswith("#")
+                for _ln, line in section.opaque_lines
+            ):
                 findings.add(
                     "unparsable-header-section",
                     f"custom section ~{section.key} is retained as opaque text",
@@ -333,6 +406,12 @@ def parse_las_bytes(data: bytes, source="<stdin>", max_rows=100000, max_token=12
                 )
         section.opaque_lines = [line for _line_no, line in section.opaque_lines]
 
-    temp = LasDocument(source, digest, byte_count, sections, [], findings, len(lines), endings)
-    rows = parse_data_lines(data_lines, len(temp.curves), temp.wrap, findings, max_rows)
-    return LasDocument(source, digest, byte_count, sections, rows, findings, len(lines), endings)
+    temp = LasDocument(
+        source, digest, byte_count, sections, [], findings, len(lines), endings
+    )
+    rows = parse_data_lines(
+        data_lines, len(temp.curves), temp.wrap, findings, max_rows, max_token=max_token
+    )
+    return LasDocument(
+        source, digest, byte_count, sections, rows, findings, len(lines), endings
+    )

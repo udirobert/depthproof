@@ -8,7 +8,9 @@ from tests.helpers import codes, encode_las, las_text
 
 
 def validate_text(text, **kwargs):
-    return validate_document(parse_las_bytes(encode_las(text), source="test.las", **kwargs))
+    return validate_document(
+        parse_las_bytes(encode_las(text), source="test.las", **kwargs)
+    )
 
 
 class ValidParsingTests(unittest.TestCase):
@@ -50,7 +52,10 @@ class HeaderValidationTests(unittest.TestCase):
         self.assertEqual("fatal", doc.findings.worst())
 
     def test_malformed_header_item_and_missing_required_field(self):
-        text = las_text().replace(" STRT.FT                       100.0 : START DEPTH", " STRT FT 100.0 START DEPTH")
+        text = las_text().replace(
+            " STRT.FT                       100.0 : START DEPTH",
+            " STRT FT 100.0 START DEPTH",
+        )
         doc = validate_text(text)
         self.assertIn("malformed-header-item", codes(doc))
         self.assertIn("missing-required-field", codes(doc))
@@ -74,7 +79,11 @@ class HeaderValidationTests(unittest.TestCase):
         self.assertIn("duplicate-curve", codes(doc))
 
     def test_invalid_version_and_wrap_are_reported(self):
-        text = las_text().replace("2.0 : CWLS", "1.2 : CWLS").replace("NO : ONE LINE", "MAYBE : ONE LINE")
+        text = (
+            las_text()
+            .replace("2.0 : CWLS", "1.2 : CWLS")
+            .replace("NO : ONE LINE", "MAYBE : ONE LINE")
+        )
         doc = validate_text(text)
         self.assertIn("invalid-version", codes(doc))
         self.assertIn("invalid-wrap", codes(doc))
@@ -91,7 +100,9 @@ class DataValidationTests(unittest.TestCase):
         doc = validate_text(text)
         matches = [f for f in doc.findings.findings if f.rule == "data-row-width"]
         self.assertTrue(matches)
-        expected_line = next(i for i, line in enumerate(las_text().splitlines(), 1) if "100.5" in line)
+        expected_line = next(
+            i for i, line in enumerate(las_text().splitlines(), 1) if "100.5" in line
+        )
         self.assertEqual(expected_line, matches[0].line)
 
     def test_non_numeric_token_is_error(self):
@@ -128,7 +139,10 @@ class DataValidationTests(unittest.TestCase):
         self.assertIn("row-count-mismatch", codes(doc))
 
     def test_step_zero_is_error(self):
-        text = las_text().replace(" STEP.FT                         0.5", " STEP.FT                         0.0")
+        text = las_text().replace(
+            " STEP.FT                         0.5",
+            " STEP.FT                         0.0",
+        )
         doc = validate_text(text)
         self.assertIn("metadata-step-zero", codes(doc))
 
@@ -148,9 +162,16 @@ class DataValidationTests(unittest.TestCase):
     def test_repeated_findings_are_capped_and_counted(self):
         rows = tuple((100 + i * 0.5, "BAD") for i in range(30))
         # Build manually because the helper formats values numerically.
-        text = las_text().split("~A  DEPTH GR")[0] + "~A  DEPTH GR\r\n" + "".join(f" {depth:g} {value}\r\n" for depth, value in rows)
+        text = (
+            las_text().split("~A  DEPTH GR")[0]
+            + "~A  DEPTH GR\r\n"
+            + "".join(f" {depth:g} {value}\r\n" for depth, value in rows)
+        )
         # Header STOP/STEP no longer match, but this test is about suppression.
-        text = text.replace(" STOP.FT                       101.0", " STOP.FT                       114.5")
+        text = text.replace(
+            " STOP.FT                       101.0",
+            " STOP.FT                       114.5",
+        )
         doc = validate_text(text)
         invalid = [f for f in doc.findings.findings if f.rule == "invalid-number"]
         self.assertEqual(20, len(invalid))
@@ -159,7 +180,10 @@ class DataValidationTests(unittest.TestCase):
     def test_max_rows_limit_fails_cleanly(self):
         rows = tuple((100 + i * 0.5, 1.0) for i in range(6))
         text = las_text(rows=rows)
-        text = text.replace(" STOP.FT                       101.0", " STOP.FT                       102.5")
+        text = text.replace(
+            " STOP.FT                       101.0",
+            " STOP.FT                       102.5",
+        )
         doc = validate_text(text, max_rows=3)
         self.assertIn("resource-limit", codes(doc))
 

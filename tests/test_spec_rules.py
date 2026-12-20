@@ -8,7 +8,9 @@ from tests.helpers import codes, encode_las, las_text
 
 
 def validate_text(text, **kwargs):
-    return validate_document(parse_las_bytes(encode_las(text), source="test.las", **kwargs))
+    return validate_document(
+        parse_las_bytes(encode_las(text), source="test.las", **kwargs)
+    )
 
 
 class HeaderDelimiterSpecTests(unittest.TestCase):
@@ -45,23 +47,40 @@ class IndexAndUnitSpecTests(unittest.TestCase):
         self.assertIn("index-unit-mismatch", codes(doc))
 
     def test_depth_index_units_are_restricted_to_m_f_ft(self):
-        text = las_text().replace(" STRT.FT", " STRT.IN").replace(" STOP.FT", " STOP.IN").replace(" STEP.FT", " STEP.IN")
+        text = (
+            las_text()
+            .replace(" STRT.FT", " STRT.IN")
+            .replace(" STOP.FT", " STOP.IN")
+            .replace(" STEP.FT", " STEP.IN")
+        )
         doc = validate_text(text)
         self.assertIn("invalid-index-unit", codes(doc))
 
     def test_index_divided_by_step_must_be_whole_even_on_consistent_relative_grid(self):
         rows = ((100.1, 10.0), (100.6, 11.0), (101.1, 12.0))
         text = las_text(rows=rows)
-        text = text.replace(" STRT.FT                       100.0", " STRT.FT                       100.1")
-        text = text.replace(" STOP.FT                       101.0", " STOP.FT                       101.1")
+        text = text.replace(
+            " STRT.FT                       100.0",
+            " STRT.FT                       100.1",
+        )
+        text = text.replace(
+            " STOP.FT                       101.0",
+            " STOP.FT                       101.1",
+        )
         doc = validate_text(text)
         self.assertIn("index-step-mismatch", codes(doc))
 
     def test_exact_decimal_arithmetic_avoids_binary_float_grid_false_positives(self):
         rows = ((100.0, 1.0), (100.1, 2.0), (100.2, 3.0))
         text = las_text(rows=rows)
-        text = text.replace(" STOP.FT                       101.0", " STOP.FT                       100.2")
-        text = text.replace(" STEP.FT                         0.5", " STEP.FT                         0.1")
+        text = text.replace(
+            " STOP.FT                       101.0",
+            " STOP.FT                       100.2",
+        )
+        text = text.replace(
+            " STEP.FT                         0.5",
+            " STEP.FT                         0.1",
+        )
         doc = validate_text(text)
         self.assertNotIn("index-step-mismatch", codes(doc))
         self.assertNotIn("row-count-mismatch", codes(doc))
@@ -85,15 +104,25 @@ class WrappedModeSpecTests(unittest.TestCase):
 
 class ProvenanceSpecTests(unittest.TestCase):
     def test_missing_core_provenance_line_is_warning_not_numeric_failure(self):
-        text = las_text().replace(" SRVC.                         TESTSERVICE : SERVICE COMPANY\r\n", "")
+        text = las_text().replace(
+            " SRVC.                         TESTSERVICE : SERVICE COMPANY\r\n", ""
+        )
         doc = validate_text(text)
-        finding = next(f for f in doc.findings.findings if f.rule == "missing-provenance-field")
+        finding = next(
+            f for f in doc.findings.findings if f.rule == "missing-provenance-field"
+        )
         self.assertEqual("warning", finding.severity)
 
     def test_regional_alternative_must_be_complete(self):
-        text = las_text().replace(" CTRY.                         TESTCOUNTRY : COUNTRY\r\n", "")
+        text = las_text().replace(
+            " CTRY.                         TESTCOUNTRY : COUNTRY\r\n", ""
+        )
         doc = validate_text(text)
-        messages = [f.message for f in doc.findings.findings if f.rule == "missing-provenance-field"]
+        messages = [
+            f.message
+            for f in doc.findings.findings
+            if f.rule == "missing-provenance-field"
+        ]
         self.assertTrue(any("regional alternative" in message for message in messages))
 
 
@@ -117,13 +146,58 @@ class WrappedContinuationTests(unittest.TestCase):
             " 101.0\r\n 12 2.3\r\n 0.4\r\n"
         )
         doc = validate_text(head + data)
-        self.assertEqual([], [(f.rule, f.message) for f in doc.findings.findings if f.severity in {"fatal", "error"}])
-        self.assertEqual(["100.0", "10", "2.1", "0.2"], [str(value) for value in doc.rows[0].values])
-        self.assertEqual(["101.0", "12", "2.3", "0.4"], [str(value) for value in doc.rows[2].values])
+        self.assertEqual(
+            [],
+            [
+                (f.rule, f.message)
+                for f in doc.findings.findings
+                if f.severity in {"fatal", "error"}
+            ],
+        )
+        self.assertEqual(
+            ["100.0", "10", "2.1", "0.2"], [str(value) for value in doc.rows[0].values]
+        )
+        self.assertEqual(
+            ["101.0", "12", "2.3", "0.4"], [str(value) for value in doc.rows[2].values]
+        )
 
     def test_public_malformed_wrapped_sample_is_diagnosed_without_crash(self):
         with open("fixtures/public/sample_v20_wrapped.las", "rb") as handle:
-            doc = validate_document(parse_las_bytes(handle.read(), source="wrapped-public"))
+            doc = validate_document(
+                parse_las_bytes(handle.read(), source="wrapped-public")
+            )
         self.assertIn("incomplete-wrapped-row", codes(doc))
         self.assertIn("data-row-width", codes(doc))
         self.assertIn("index-step-mismatch", codes(doc))
+
+
+class HeaderComponentCharacterTests(unittest.TestCase):
+    def test_mnemonic_with_internal_space_is_error(self):
+        text = las_text().replace(
+            " WELL.                         TEST-1 : WELL",
+            " WE LL.                        TEST-1 : WELL",
+        )
+        doc = validate_text(text)
+        self.assertIn("invalid-header-mnemonic", codes(doc))
+
+    def test_padding_between_mnemonic_and_dot_is_valid(self):
+        text = las_text().replace(
+            " WELL.                         TEST-1 : WELL",
+            " WELL .                        TEST-1 : WELL",
+        )
+        doc = validate_text(text)
+        self.assertNotIn("invalid-header-mnemonic", codes(doc))
+
+    def test_wrap_value_is_case_sensitive_uppercase(self):
+        text = las_text().replace("NO : ONE LINE", "no : ONE LINE")
+        doc = validate_text(text)
+        self.assertIn("invalid-wrap", codes(doc))
+
+    def test_comment_in_data_is_informational_not_a_compliance_error(self):
+        text = las_text().replace(" 100.5 11", "# acquired before casing\r\n 100.5 11")
+        doc = validate_text(text)
+        finding = next(f for f in doc.findings.findings if f.rule == "comment-in-data")
+        self.assertEqual("info", finding.severity)
+        self.assertFalse(
+            [f for f in doc.findings.findings if f.severity in {"fatal", "error"}]
+        )

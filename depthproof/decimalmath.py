@@ -23,7 +23,7 @@ def parts(value: Decimal):
 
 
 def pow10(count):
-    return 10 ** count
+    return 10**count
 
 
 def subtract_parts(left: Decimal, right: Decimal):

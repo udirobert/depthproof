@@ -10,7 +10,9 @@ class InputFailure(Exception):
     pass
 
 
-def load_document(path_text, max_bytes=64 * 1024 * 1024, max_rows=100000, stdin_buffer=None):
+def load_document(
+    path_text, max_bytes=64 * 1024 * 1024, max_rows=100000, stdin_buffer=None
+):
     source = path_text
     if path_text == "-":
         if stdin_buffer is None:
@@ -23,7 +25,9 @@ def load_document(path_text, max_bytes=64 * 1024 * 1024, max_rows=100000, stdin_
         except OSError as exc:
             raise InputFailure(f"cannot stat input: {exc}") from exc
         if size > max_bytes:
-            raise InputFailure(f"input is {size} bytes, above the {max_bytes}-byte safety limit")
+            raise InputFailure(
+                f"input is {size} bytes, above the {max_bytes}-byte safety limit"
+            )
         try:
             data = path.read_bytes()
         except OSError as exc:

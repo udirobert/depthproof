@@ -17,7 +17,13 @@ def validate_bytes(data, source="fuzz"):
 class GeneratedGridPropertyTests(unittest.TestCase):
     def test_generated_exact_decimal_grids_are_valid(self):
         rng = random.Random(20261220)
-        steps = [Decimal("0.1"), Decimal("0.25"), Decimal("0.5"), Decimal("1"), Decimal("2")]
+        steps = [
+            Decimal("0.1"),
+            Decimal("0.25"),
+            Decimal("0.5"),
+            Decimal(1),
+            Decimal(2),
+        ]
         for case in range(100):
             step = rng.choice(steps)
             multiplier = rng.randint(100, 1000)
@@ -30,19 +36,37 @@ class GeneratedGridPropertyTests(unittest.TestCase):
                 rows.append((str(depth), str(value)))
             stop = start + step * (count - 1)
             text = las_text(rows=rows)
-            text = text.replace(" STRT.FT                       100.0", f" STRT.FT                       {start}")
-            text = text.replace(" STOP.FT                       101.0", f" STOP.FT                       {stop}")
-            text = text.replace(" STEP.FT                         0.5", f" STEP.FT                         {step}")
+            text = text.replace(
+                " STRT.FT                       100.0",
+                f" STRT.FT                       {start}",
+            )
+            text = text.replace(
+                " STOP.FT                       101.0",
+                f" STOP.FT                       {stop}",
+            )
+            text = text.replace(
+                " STEP.FT                         0.5",
+                f" STEP.FT                         {step}",
+            )
             doc = validate_bytes(text.encode("ascii"), source=f"grid-{case}")
-            errors = [f for f in doc.findings.findings if f.severity in {"fatal", "error"}]
+            errors = [
+                f for f in doc.findings.findings if f.severity in {"fatal", "error"}
+            ]
             self.assertEqual([], [(f.rule, f.message) for f in errors])
 
     def test_off_grid_by_one_final_decimal_place_is_always_detected(self):
         for case in range(30):
             depth = Decimal("100.1") + Decimal(case) * Decimal("0.5")
-            rows = ((str(depth), "1"), (str(depth + Decimal("0.5")), "2"), ("101.0", "3"))
+            rows = (
+                (str(depth), "1"),
+                (str(depth + Decimal("0.5")), "2"),
+                ("101.0", "3"),
+            )
             text = las_text(rows=rows)
-            text = text.replace(" STRT.FT                       100.0", f" STRT.FT                       {depth}")
+            text = text.replace(
+                " STRT.FT                       100.0",
+                f" STRT.FT                       {depth}",
+            )
             doc = validate_bytes(text.encode("ascii"), source=f"offgrid-{case}")
             self.assertTrue(
                 any(f.rule == "index-step-mismatch" for f in doc.findings.findings),
@@ -54,7 +78,7 @@ class DeterministicFuzzTests(unittest.TestCase):
     def test_mutations_never_raise_or_produce_unstructured_failure(self):
         base = bytearray(las_text().encode("ascii"))
         rng = random.Random(90210)
-        alphabet = list(range(0, 256))
+        alphabet = list(range(256))
         for case in range(250):
             data = bytearray(base)
             for _ in range(rng.randint(1, 4)):
@@ -66,10 +90,7 @@ class DeterministicFuzzTests(unittest.TestCase):
                     del data[position]
                 else:
                     data.insert(position, rng.choice(alphabet))
-            try:
-                doc = validate_bytes(bytes(data), source=f"mutation-{case}")
-            except Exception as exc:  # pragma: no cover - failure path prints case details
-                self.fail(f"mutation {case} raised {type(exc).__name__}: {exc}")
+            doc = validate_bytes(bytes(data), source=f"mutation-{case}")
             self.assertIsNotNone(doc.findings)
             self.assertIsInstance(doc.findings.aslist(), list)
 
@@ -82,7 +103,10 @@ class DeterministicFuzzTests(unittest.TestCase):
         self.assertTrue(any(f.rule == "resource-limit" for f in doc.findings.findings))
 
     def test_tiny_step_metadata_does_not_overflow_or_hang(self):
-        text = las_text().replace(" STEP.FT                         0.5", " STEP.FT                         1e-999")
+        text = las_text().replace(
+            " STEP.FT                         0.5",
+            " STEP.FT                         1e-999",
+        )
         started = time.monotonic()
         doc = validate_bytes(text.encode("ascii"), source="tiny-step")
         elapsed = time.monotonic() - started
@@ -103,10 +127,18 @@ class ThroughputRegressionTests(unittest.TestCase):
             rows.append((str(depth), "1.0"))
         stop = Decimal(500) + Decimal("0.5") * (count - 1)
         text = las_text(rows=rows)
-        text = text.replace(" STRT.FT                       100.0", " STRT.FT                       500.0")
-        text = text.replace(" STOP.FT                       101.0", f" STOP.FT                       {stop}")
+        text = text.replace(
+            " STRT.FT                       100.0",
+            " STRT.FT                       500.0",
+        )
+        text = text.replace(
+            " STOP.FT                       101.0",
+            f" STOP.FT                       {stop}",
+        )
         started = time.monotonic()
         doc = validate_bytes(text.encode("ascii"), source="large-grid")
         elapsed = time.monotonic() - started
         self.assertLess(elapsed, 5.0)
-        self.assertFalse([f for f in doc.findings.findings if f.severity in {"fatal", "error"}])
+        self.assertFalse(
+            [f for f in doc.findings.findings if f.severity in {"fatal", "error"}]
+        )

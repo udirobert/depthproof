@@ -16,11 +16,13 @@ from depthproof.decimalmath import (
 class ExactDecimalMathTests(unittest.TestCase):
     def test_integral_division_is_not_context_rounded(self):
         self.assertEqual(1001, integral_quotient(Decimal("100.1"), Decimal("0.1")))
-        self.assertIsNone(integral_quotient(Decimal("100.10000000000000000000000001"), Decimal("0.1")))
+        self.assertIsNone(
+            integral_quotient(Decimal("100.10000000000000000000000001"), Decimal("0.1"))
+        )
 
     def test_integral_division_handles_scale_mismatch(self):
-        self.assertEqual(100, integral_quotient(Decimal("200.0000"), Decimal("2")))
-        self.assertIsNone(integral_quotient(Decimal("200.0001"), Decimal("2")))
+        self.assertEqual(100, integral_quotient(Decimal("200.0000"), Decimal(2)))
+        self.assertIsNone(integral_quotient(Decimal("200.0001"), Decimal(2)))
 
     def test_exact_subtraction_across_large_scale_difference(self):
         pair = subtract_parts(Decimal("1e900"), Decimal("1e-900"))
@@ -33,7 +35,7 @@ class ExactDecimalMathTests(unittest.TestCase):
         self.assertEqual("-12", decimal_text_exact(Decimal("-12.00")))
 
     def test_parts_handles_zero(self):
-        self.assertEqual((0, 0), parts(Decimal("0")))
+        self.assertEqual((0, 0), parts(Decimal(0)))
 
 
 if __name__ == "__main__":
