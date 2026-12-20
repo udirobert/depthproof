@@ -14,7 +14,7 @@ Built for the **Precision** discipline of the Code Olympics Winter Championship 
 
 [![tests](https://github.com/udirobert/depthproof/actions/workflows/tests.yml/badge.svg)](https://github.com/udirobert/depthproof/actions/workflows/tests.yml) [![release](https://img.shields.io/github/v/release/udirobert/depthproof)](https://github.com/udirobert/depthproof/releases) [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-**▶ [Watch the 40-second demo](docs/demo-video.mp4)** · **Live sample reports:** <https://udirobert.github.io/depthproof/demo/> (generated from the bundled fixtures above — sample data only)
+**◉ [Project site & live evidence](https://udirobert.github.io/depthproof/)** · **▶ [Watch the 40-second demo](docs/demo-video.mp4)** · **Live sample reports:** <https://udirobert.github.io/depthproof/demo/> (generated from the bundled fixtures above — sample data only)
 
 ## Why this exists
 
