@@ -31,7 +31,7 @@ python3 dist/depthproof-0.2.1.pyz --version
 python3 dist/depthproof-0.2.1.pyz validate fixtures/pair/reference.las
 ```
 
-The `.pyz` uses only the Python standard library and is the build artifact supplied as the submission's required way to see the project.
+The `.pyz` uses only the Python standard library and is the build artifact supplied as the submission's required way to see the project. Release asset SHA-256: `de1f0d90d33868657624b89b69f9373044348ea6baaec2bd1f0a20f3dd86d901`.
 
 Validate a file:
 
@@ -263,8 +263,10 @@ Expected outcomes: the tests pass; the synthetic reference validates cleanly; th
 - `ruff check depthproof tests test_all.py` — passed
 - the bundled WVGES excerpt validates with only the documented LF-line-ending warning
 - the bundled reference/candidate pair produces the expected two-difference semantic diff
-- fresh-archive verification in a clean Daytona Python 3.12 sandbox: 121 tests passed, reference validation exited 0, differing pair diff exited 1
-- remote hostile-input probes: 100,000 valid rows validated in about 1.3 s; 100,001 rows hit the structured row cap; 1 MiB binary input, 20,000 repeated-index rows, oversize input and a 64 MiB NUL input all completed without tracebacks
+- fresh-clone verification in a clean Daytona Python 3.12 sandbox: 121 tests passed, reference validation exited 0, differing pair diff exited 1
+- remote artifact verification: the release zipapp reported `depthproof 0.2.1`, validated the clean reference with exit 0 and returned the expected differing-pair exit 1
+- remote hostile-input probes: 100,000 valid rows validated in 1.17 s; 100,001 rows hit the structured row cap; 1 MiB binary input, 20,000 repeated-index rows, oversize input and a 64 MiB NUL input all completed without tracebacks
+- remote resource-flood probes: 8,000,000 blank data lines hit the structured physical-line cap in 0.92 s, and a single row with 2,100,000 values hit the structured data-value cap in under 1 s, without tracebacks
 
 ## AI-use disclosure
 
