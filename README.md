@@ -56,7 +56,7 @@ cd depthproof
 python3 test_all.py
 ```
 
-Build the prebuilt single-file artifact yourself (the build is byte-reproducible: staging timestamps are normalized, so rebuilds of the same sources produce identical hashes), or download it from the GitHub release:
+Build the prebuilt single-file artifact yourself (the build is byte-reproducible: staging timestamps are normalized, so rebuilds of the same sources produce identical hashes), or download it from the [v0.2.4 release](https://github.com/udirobert/depthproof/releases/tag/v0.2.4):
 
 ```bash
 python3 scripts/build_zipapp.py
