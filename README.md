@@ -13,6 +13,32 @@ DepthProof's design rule is:
 
 > **Never guess. Parse what is present, preserve evidence, and report exactly what violates the format or the measurement grid.**
 
+## Position in the landscape
+
+LAS is the dominant exchange format for subsurface well data — a 1992 public-domain standard maintained by the Canadian Well Logging Society through which nearly all borehole measurements pass between service companies, operators, regulators and archives. The existing tooling falls into three groups, each with a gap DepthProof addresses:
+
+| Tooling | What it does | Where it stops |
+|---|---|---|
+| **lasio** (the de-facto Python library) | Reads and writes LAS; explicitly *lenient by design* — its own documentation states it is "designed to read as many LAS files as possible, including those containing common errors" | Lenience is the product: malformed input is silently normalized before the user ever sees it. It is I/O infrastructure, not a validator |
+| **lascheck** and lasio-derived checkers | Spec-conformity rule checks (required sections, index mnemonics, STRT/STOP divisibility) | Derived *from* lasio, so the lenient parse has already repaired or discarded evidence before checks run; library-only APIs; no diff capability; no resource hardening or hostile-input posture |
+| **Commercial petrophysics suites** (Techlog, Interactive Petrophysics, etc.) | QC embedded in full interpretation platforms | Proprietary, licensed per seat, interactive rather than automatable; not usable as an independent evidence-producing gate at data intake |
+
+### What is novel here
+
+1. **An independent strict parser.** DepthProof shares no code with lasio. Where a lenient parser and a strict parser diverge is exactly where silent data corruption lives — a second, independent reading of the same bytes is itself the contribution.
+2. **Semantic diffing.** The open LAS ecosystem has no semantic comparison capability: DepthProof compares two files by canonical measurement interpretation — insensitive to whitespace and column order, aware of each file's own NULL sentinel, with explicit numeric tolerance and a stable fingerprint. This answers the operational question nobody else does — "did this file *change*?" across versions, vendors and deliveries.
+3. **Evidence-grade output.** Every report carries the input's SHA-256, a canonical semantic fingerprint and stable rule identifiers — designed for audit trails, intake receipts and dispute resolution, not just a human reading a terminal.
+4. **Hostile-input posture with measured limits.** Byte/line/row/value caps enforced as structured fatal findings, verified against floods up to 64 MiB with zero tracebacks — the difference between a tool you can point at one file and a gate you can point at ten thousand files of unknown provenance.
+
+### Who benefits, and why it matters commercially
+
+- **Regulatory and archival intake** (state geological surveys, national data repositories): LAS is the mandated or de-facto submission format; automated conformance evidence at intake replaces manual review and gives submitters precise, reproducible rejection reasons.
+- **Operators' data-management teams**: well logs underpin drilling, completion and investment decisions worth orders of magnitude more than any software cost; corrupted depth registration or null handling propagates silently into every downstream interpretation and model.
+- **Service companies and digitization vendors**: pre-delivery conformance checking with evidence hashes turns "the file you sent was broken" disputes into a shared factual record.
+- **Subsurface data science**: ML pipelines trained on LAS corpora inherit every silent corruption; a strict validation gate with semantic fingerprinting makes dataset versioning and deduplication measurable.
+
+The single-file, zero-dependency artifact matters commercially too: it runs in air-gapped data rooms, on regulatory portals, in CI pipelines and on any machine with Python 3.10+, with nothing to license, install or audit beyond the 23 KB artifact itself.
+
 ## Quick start
 
 Requirements: Python **3.10 or newer**. There are no package dependencies and no installation step.
