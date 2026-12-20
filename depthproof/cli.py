@@ -95,6 +95,12 @@ def build_parser():
         default="0",
         help="decimal absolute tolerance for numeric equality",
     )
+    diff.add_argument(
+        "--report",
+        "--reports",
+        metavar="HTML",
+        help="write a self-contained visual HTML diff report with overlay curve plots to this path (not available when reading stdin)",
+    )
     diff.add_argument("--max-bytes", type=positive_int, default=64 * 1024 * 1024)
     diff.add_argument("--max-rows", type=positive_int, default=100000)
     diff.add_argument("--max-lines", type=positive_int, default=1000000)
@@ -214,6 +220,39 @@ def diff_command(args):
                 )
             )
         return 2
+    if args.report:
+        from decimal import Decimal
+
+        from .diffreport import render_diff_html
+
+        if args.reference == "-" or args.candidate == "-":
+            sys.stderr.write(
+                "depthproof: --report is not available when reading stdin\n"
+            )
+            return 2
+        try:
+            reference_doc = load_document(
+                args.reference,
+                max_bytes=args.max_bytes,
+                max_rows=args.max_rows,
+                max_lines=args.max_lines,
+                max_values=args.max_values,
+            )
+            candidate_doc = load_document(
+                args.candidate,
+                max_bytes=args.max_bytes,
+                max_rows=args.max_rows,
+                max_lines=args.max_lines,
+                max_values=args.max_values,
+            )
+            Path(args.report).write_text(
+                render_diff_html(
+                    reference_doc, candidate_doc, result, Decimal(str(args.tolerance))
+                )
+            )
+        except (InputFailure, OSError) as exc:
+            sys.stderr.write(f"depthproof: cannot write report: {exc}\n")
+            return 2
     if args.json:
         sys.stdout.write(dumps_report(result))
     else:
