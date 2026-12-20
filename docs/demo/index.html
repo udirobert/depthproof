@@ -24,6 +24,11 @@ footer { margin-top: 36px; color: #6c6c78; font-size: 12px; }
 <div class="muted mono">fixtures · 5 LAS files</div>
 <div class="headline">4/5 files conform (80.0%) · 1 fail validation</div>
 <div class="muted">every file parsed strictly; no input was repaired or skipped</div>
+<h2>Flagship evidence — a real 18,497-row regulatory well</h2>
+<table><thead><tr><th>report</th><th>what it shows</th></tr></thead><tbody>
+<tr><td><a href="wvges-real-validation.html">validation report — WVGES 4700101200</a></td><td>a real 18,497-row, 5-curve regulatory well log rendered as log tracks: evidence hashes, index range 1350&rarr;5974 ft, conforming cleanly</td></tr>
+<tr><td><a href="wvges-real-diff.html">semantic diff — original vs reprocessed</a></td><td>the same file after a synthetic vendor-reprocessing that rewrites all 37,002 data lines textually (columns reordered, whitespace changed): the overlay isolates exactly the two planted measurement changes, pinned at their depths</td></tr>
+</tbody></table>
 <h2>Most frequent conformance failures</h2>
 <table><thead><tr><th>rule</th><th>check</th><th>severity</th><th>occurrences</th></tr></thead>
 <tbody><tr><td class="mono">DP014</td><td>data-row-width</td><td><span class="sev" style="background:#f76b15"></span>error</td><td class="mono">4</td></tr><tr><td class="mono">DP011</td><td>nonstandard-line-ending</td><td><span class="sev" style="background:#f5d90a"></span>warning</td><td class="mono">2</td></tr><tr><td class="mono">DP017</td><td>incomplete-wrapped-row</td><td><span class="sev" style="background:#f76b15"></span>error</td><td class="mono">2</td></tr><tr><td class="mono">DP041</td><td>missing-provenance-field</td><td><span class="sev" style="background:#f5d90a"></span>warning</td><td class="mono">2</td></tr><tr><td class="mono">DP021</td><td>index-step-mismatch</td><td><span class="sev" style="background:#f76b15"></span>error</td><td class="mono">2</td></tr><tr><td class="mono">DP020</td><td>index-stop-mismatch</td><td><span class="sev" style="background:#f76b15"></span>error</td><td class="mono">1</td></tr></tbody></table>
