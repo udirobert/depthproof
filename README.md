@@ -60,11 +60,11 @@ Build the prebuilt single-file artifact yourself (the build is byte-reproducible
 
 ```bash
 python3 scripts/build_zipapp.py
-python3 dist/depthproof-0.2.3.pyz --version
-python3 dist/depthproof-0.2.3.pyz validate fixtures/pair/reference.las
+python3 dist/depthproof-0.2.4.pyz --version
+python3 dist/depthproof-0.2.4.pyz validate fixtures/pair/reference.las
 ```
 
-The `.pyz` uses only the Python standard library and is the build artifact supplied as the submission's required way to see the project. Artifact SHA-256: `5c9a70892ed9c3a19a83b176732c5fc17ea4b017881e9211ca514777c2200192`.
+The `.pyz` uses only the Python standard library and is the build artifact supplied as the submission's required way to see the project. Artifact SHA-256: `cad775939992c612da4dcb1b38527bc3754db36ff009064b91feab9fd8bef756`.
 
 Validate a file with a visual, self-contained HTML report (curve plots, findings pinned at depth, evidence hashes):
 
@@ -198,7 +198,7 @@ Every validation summary contains `semanticSha256`: a SHA-256 fingerprint of Dep
 Example against the bundled pair:
 
 ```text
-DepthProof 0.2.3 diff: DIFFERENT
+DepthProof 0.2.4 diff: DIFFERENT
 ...
 channels:
   GR: different; 3/5 equal, 1 numeric and 1 null mismatches, max difference 0.4
@@ -351,7 +351,7 @@ Expected outcomes: the tests pass; the synthetic reference and the valid wrapped
 - the bundled WVGES excerpt validates with only the documented LF-line-ending warning
 - the bundled valid wrapped fixture validates cleanly (exit 0, zero findings)
 - the bundled reference/candidate pair produces the expected two-difference semantic diff
-- the built `.pyz` artifact reports `depthproof 0.2.3`, validates the clean reference with exit 0, and returns the expected differing-pair exit 1; rebuilds are byte-identical (see *Quick start*)
+- the built `.pyz` artifact reports `depthproof 0.2.4`, validates the clean reference with exit 0, and returns the expected differing-pair exit 1; rebuilds are byte-identical (see *Quick start*)
 
 Resource-cap behavior (row/line/value/byte limits, exponent bound, mutation fuzzing) is covered by automated tests in `tests/test_adversarial.py` and `tests/test_properties_and_fuzz.py`, which any judge can re-run — no timing or scale claims beyond the suite are made.
 
