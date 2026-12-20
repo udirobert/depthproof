@@ -95,20 +95,20 @@ def lasio_interpretation(path):
         warnings.simplefilter("always")
         try:
             las = lasio.read(str(path), ignore_header_errors=True)
-        except Exception as exc:  # lasio failure is itself evidence
+        except Exception as exc:  # noqa: BLE001 - lasio failure is itself evidence
             return {"error": f"{type(exc).__name__}: {exc}", "warnings": []}
     curves = [c.mnemonic for c in las.curves]
     rows = {}
     index_mnemonic = las.curves[0].mnemonic if las.curves else None
     try:
         depth_values = las[index_mnemonic] if index_mnemonic else []
-    except Exception:
+    except Exception:  # noqa: BLE001 - probing third-party behavior, not control flow
         depth_values = []
     data = {}
     for curve in las.curves:
         try:
             data[curve.mnemonic.upper()] = list(curve.data)
-        except Exception:
+        except Exception:  # noqa: BLE001 - probing third-party behavior, not control flow
             data[curve.mnemonic.upper()] = []
     for position in range(len(depth_values)):
         values = {}
