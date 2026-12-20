@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import sys
+from pathlib import Path
 
 from . import __version__
 from .report import (
@@ -51,6 +52,11 @@ def build_parser():
         action="store_true",
         help="show every collected finding in text output",
     )
+    validate.add_argument(
+        "--report",
+        metavar="HTML",
+        help="write a self-contained visual HTML report with curve plots to this path",
+    )
     validate.add_argument("--max-bytes", type=positive_int, default=64 * 1024 * 1024)
     validate.add_argument("--max-rows", type=positive_int, default=100000)
     validate.add_argument("--max-lines", type=positive_int, default=1000000)
@@ -69,6 +75,23 @@ def build_parser():
     diff.add_argument("--max-rows", type=positive_int, default=100000)
     diff.add_argument("--max-lines", type=positive_int, default=1000000)
     diff.add_argument("--max-values", type=positive_int, default=2000000)
+
+    scan = sub.add_parser(
+        "scan", help="validate every .las file in a directory and summarize"
+    )
+    scan.add_argument("directory", help="directory containing .las files")
+    scan.add_argument("--json", action="store_true")
+    scan.add_argument("--recursive", action="store_true")
+    scan.add_argument(
+        "--reports",
+        metavar="DIR",
+        help="write per-file HTML reports plus an index.html intake dashboard here",
+    )
+    scan.add_argument("--max-files", type=positive_int, default=1000)
+    scan.add_argument("--max-bytes", type=positive_int, default=64 * 1024 * 1024)
+    scan.add_argument("--max-rows", type=positive_int, default=100000)
+    scan.add_argument("--max-lines", type=positive_int, default=1000000)
+    scan.add_argument("--max-values", type=positive_int, default=2000000)
 
     rules = sub.add_parser("rules", help="print the stable validation-rule catalog")
     rules.add_argument("--json", action="store_true")
@@ -92,6 +115,14 @@ def validate_command(args):
             sys.stdout.write(render_input_failure_human(args.file, str(exc)))
         return 2
 
+    if args.report:
+        from .htmlreport import render_html_report
+
+        try:
+            Path(args.report).write_text(render_html_report(doc, strict=args.strict))
+        except OSError as exc:
+            sys.stderr.write(f"depthproof: cannot write report: {exc}\n")
+            return 2
     if args.json:
         sys.stdout.write(dumps_report(validation_report(doc, strict=args.strict)))
     else:
@@ -143,6 +174,43 @@ def diff_command(args):
     return 1 if result["status"] in {"fatal", "error", "different"} else 0
 
 
+def scan_command(args):
+    from .scan import (
+        render_scan_html,
+        render_scan_human,
+        scan_directory,
+        scan_report_json,
+    )
+
+    try:
+        result = scan_directory(
+            args.directory,
+            recursive=args.recursive,
+            max_files=args.max_files,
+            max_bytes=args.max_bytes,
+            max_rows=args.max_rows,
+            max_lines=args.max_lines,
+            max_values=args.max_values,
+            reports_dir=args.reports,
+        )
+    except InputFailure as exc:
+        sys.stderr.write(f"depthproof: {exc}\n")
+        return 2
+    if args.reports:
+        from pathlib import Path as _Path
+
+        try:
+            (_Path(args.reports) / "index.html").write_text(render_scan_html(result))
+        except OSError as exc:
+            sys.stderr.write(f"depthproof: cannot write scan dashboard: {exc}\n")
+            return 2
+    if args.json:
+        sys.stdout.write(scan_report_json(result))
+    else:
+        sys.stdout.write(render_scan_human(result))
+    return 0
+
+
 def rules_command(args):
     catalog = as_catalog()
     if args.json:
@@ -164,6 +232,8 @@ def main(argv=None):
         return validate_command(args)
     if args.command == "diff":
         return diff_command(args)
+    if args.command == "scan":
+        return scan_command(args)
     if args.command == "rules":
         return rules_command(args)
     parser.print_help()
