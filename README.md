@@ -23,6 +23,16 @@ cd depthproof
 python3 test_all.py
 ```
 
+Build and run the single-file artifact:
+
+```bash
+python3 scripts/build_zipapp.py
+python3 dist/depthproof-0.1.0.pyz --version
+python3 dist/depthproof-0.1.0.pyz validate fixtures/pair/reference.las
+```
+
+The `.pyz` uses only the Python standard library and is the build artifact supplied as the submission's required way to see the project.
+
 Validate a file:
 
 ```bash
@@ -66,7 +76,7 @@ python3 -m depthproof rules --json
 python3 test_all.py
 ```
 
-At the time of submission preparation this runs **101 tests** in about one second on the development machine. The suite includes:
+At the time of submission preparation this runs **102 tests** in about one second on the development machine. The suite includes:
 
 - strict LAS delimiter and section-structure tests
 - increasing and decreasing exact depth-grid tests
@@ -77,7 +87,7 @@ At the time of submission preparation this runs **101 tests** in about one secon
 - deterministic mutation fuzzing over malformed bytes
 - pathological exponent/resource tests
 - a 10,000-row throughput regression test
-- CLI exit-code, stdin, JSON-contract and no-traceback tests
+- CLI exit-code, stdin, JSON-contract, zipapp-artifact and no-traceback tests
 - independent test-only oracle comparisons for parsing and diff counts
 - a cwd-independent one-command runner and fixture paths
 
@@ -213,6 +223,8 @@ depthproof/
   model.py        row/header/finding/document model
   report.py       text and JSON evidence reports
   rules.py        stable public rule catalog
+scripts/
+  build_zipapp.py  reproducible single-file artifact build
 tests/
   specification, adversarial, property, mutation, oracle, throughput and CLI tests
 fixtures/
@@ -243,11 +255,13 @@ Expected outcomes: the tests pass; the synthetic reference validates cleanly; th
 
 ## Development verification performed
 
-- `python3 test_all.py` — 101 tests passed
-- `python3.12 test_all.py` — 101 tests passed
+- `python3 test_all.py` — 102 tests passed
+- `python3.12 test_all.py` — 102 tests passed
 - `ruff check depthproof tests test_all.py` — passed
 - the bundled WVGES excerpt validates with only the documented LF-line-ending warning
 - the bundled reference/candidate pair produces the expected two-difference semantic diff
+- fresh-archive verification in a clean Daytona Python 3.12 sandbox: 102 tests passed, reference validation exited 0, differing pair diff exited 1
+- remote hostile-input probes: 100,000 valid rows validated in about 1.3 s; 100,001 rows hit the structured row cap; 1 MiB binary input, 20,000 repeated-index rows, oversize input and a 64 MiB NUL input all completed without tracebacks
 
 ## AI-use disclosure
 
