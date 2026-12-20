@@ -1,0 +1,65 @@
+{
+  "counts": {
+    "error": 0,
+    "fatal": 0,
+    "info": 0,
+    "warning": 0
+  },
+  "findings": [],
+  "input": {
+    "bytes": 1085,
+    "lines": 27,
+    "sha256": "3a4517413a98246da5dde9fd0054e69e80c3ba874f8d222e1bbe5830052c36f6"
+  },
+  "status": "valid",
+  "summary": {
+    "bytes": 1085,
+    "curveCount": 2,
+    "curves": [
+      {
+        "description": "DEPTH",
+        "maximum": "102",
+        "minimum": "100",
+        "mnemonic": "DEPT",
+        "nullCount": 0,
+        "nullPercent": 0.0,
+        "parsedValues": 5,
+        "unit": "FT"
+      },
+      {
+        "description": "GAMMA RAY",
+        "maximum": "14",
+        "minimum": "10",
+        "mnemonic": "GR",
+        "nullCount": 0,
+        "nullPercent": 0.0,
+        "parsedValues": 5,
+        "unit": "GAPI"
+      }
+    ],
+    "index": {
+      "first": "100",
+      "last": "102"
+    },
+    "lineEndings": {
+      "cr": 0,
+      "crlf": 27,
+      "lf": 0,
+      "none": 0
+    },
+    "lines": 27,
+    "rowCount": 5,
+    "sections": [
+      "V",
+      "W",
+      "C",
+      "A"
+    ],
+    "semanticSha256": "9ed4503dfc5a9f9931ab26bb6fa270c935ad0e6bf157e0f942bfd5f322af0d3e",
+    "sha256": "3a4517413a98246da5dde9fd0054e69e80c3ba874f8d222e1bbe5830052c36f6",
+    "source": "fixtures/pair/reference.las",
+    "version": "2.0",
+    "wrap": "NO"
+  },
+  "suppressedFindingCounts": {}
+}

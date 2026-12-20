@@ -264,11 +264,12 @@ class MetadataNumericFormTests(unittest.TestCase):
         self.assertIn("numeric-exponent-limit", codes(doc))
         self.assertNotIn("invalid-metadata-number", codes(doc))
 
-    def test_exponential_metadata_is_nonstandard_even_within_safety_bound(self):
+    def test_exponential_metadata_is_accepted_within_safety_bound(self):
         text = las_text().replace("100.0 : START DEPTH", "1e2 : START DEPTH")
         doc = validate_text(text)
-        self.assertIn("nonstandard-exponent", codes(doc))
+        self.assertNotIn("nonstandard-exponent", codes(doc))
         self.assertNotIn("invalid-metadata-number", codes(doc))
+        self.assertEqual([], [f.rule for f in doc.findings.findings])
 
 
 if __name__ == "__main__":

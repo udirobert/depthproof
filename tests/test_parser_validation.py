@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import unittest
+from decimal import Decimal
 
 from depthproof.parser import parse_las_bytes
 from depthproof.validate import validate_document
@@ -52,6 +53,29 @@ class HeaderValidationTests(unittest.TestCase):
         doc = validate_document(parse_las_bytes(b"", source="empty"))
         self.assertIn("empty-file", codes(doc))
         self.assertEqual("fatal", doc.findings.worst())
+
+    def test_empty_input_has_no_cascade_findings(self):
+        doc = validate_document(parse_las_bytes(b"", source="empty"))
+        self.assertEqual({"empty-file"}, codes(doc))
+
+    def test_missing_sections_do_not_cascade_into_member_checks(self):
+        doc = validate_document(
+            parse_las_bytes(b"hello world\r\n", source="garbage")
+        )
+        self.assertTrue(
+            codes(doc) <= {"missing-section", "stray-content"}, codes(doc)
+        )
+        self.assertNotIn("missing-required-field", codes(doc))
+        self.assertNotIn("missing-provenance-field", codes(doc))
+        self.assertNotIn("no-data-rows", codes(doc))
+
+    def test_utf8_bom_is_reported_once_and_parsing_continues(self):
+        data = b"\xef\xbb\xbf" + encode_las(las_text())
+        doc = validate_document(parse_las_bytes(data, source="bom"))
+        self.assertIn("byte-order-mark", codes(doc))
+        self.assertNotIn("missing-section", codes(doc))
+        self.assertNotIn("invalid-character", codes(doc))
+        self.assertEqual(3, len(doc.rows))
 
     def test_malformed_header_item_and_missing_required_field(self):
         text = las_text().replace(
@@ -112,11 +136,13 @@ class DataValidationTests(unittest.TestCase):
         doc = validate_text(text)
         self.assertIn("invalid-number", codes(doc))
 
-    def test_exponential_numeric_token_is_warning_not_crash(self):
+    def test_exponential_numeric_token_is_accepted_exactly(self):
         text = las_text().replace(" 100.5 11", " 100.5 1.1E1")
         doc = validate_text(text)
-        self.assertIn("nonstandard-exponent", codes(doc))
+        self.assertNotIn("nonstandard-exponent", codes(doc))
         self.assertNotIn("invalid-number", codes(doc))
+        self.assertEqual([], [f.rule for f in doc.findings.findings])
+        self.assertEqual(Decimal(11), doc.rows[1].values[1])
 
     def test_index_grid_mismatch_is_detected(self):
         text = las_text().replace(" 100.5 11", " 100.6 11")

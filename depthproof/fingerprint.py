@@ -52,6 +52,15 @@ def value_map(doc):
 
 
 def semantic_fingerprint(doc):
+    """Return the canonical fingerprint, or None when it would be meaningless.
+
+    An invalid or empty document has no trustworthy semantic interpretation:
+    every such document would otherwise collapse to the same empty-canonical
+    hash, falsely implying semantic equality between unrelated broken inputs.
+    """
+    counts = doc.findings.counts()
+    if not doc.curves or not doc.rows or counts.get("fatal") or counts.get("error"):
+        return None
     curves, _duplicates = curve_map(doc)
     curve_entries = []
     for key in sorted(curves):

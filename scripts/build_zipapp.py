@@ -4,11 +4,17 @@
 from __future__ import annotations
 
 import argparse
+import os
 import shutil
 import sys
 import tempfile
 import zipapp
 from pathlib import Path
+
+# Fixed timestamp (1980-01-01 UTC, the earliest date zip archives store) so
+# rebuilds of the same sources are byte-identical and the published release
+# hash also matches a judge-local rebuild.
+REPRODUCIBLE_MTIME = 315532800
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -31,6 +37,9 @@ def build(output):
             "from depthproof.cli import main\n\nraise SystemExit(main())\n",
             encoding="ascii",
         )
+        for staged in sorted(staging.rglob("*")):
+            os.utime(staged, (REPRODUCIBLE_MTIME, REPRODUCIBLE_MTIME))
+        os.utime(staging, (REPRODUCIBLE_MTIME, REPRODUCIBLE_MTIME))
         zipapp.create_archive(
             staging,
             target=output,

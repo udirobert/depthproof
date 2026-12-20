@@ -87,7 +87,13 @@ def render_validation_human(doc, strict=False, show_all=False):
         f"{summary['curveCount']} curves, {summary['rowCount']} rows, "
         f"index {summary['index']['first']} → {summary['index']['last']}, wrap {summary['wrap'] or 'unknown'}"
     )
-    lines.append(f"semantic sha256: {summary['semanticSha256'][:16]}…")
+    fingerprint = summary["semanticSha256"]
+    if fingerprint:
+        lines.append(f"semantic sha256: {fingerprint[:16]}…")
+    else:
+        lines.append(
+            "semantic sha256: unavailable (no valid curves/rows in this input)"
+        )
     findings = sorted(
         doc.findings.findings,
         key=lambda f: (SEVERITY_ORDER.get(f.severity, 9), f.line or 0, f.code),

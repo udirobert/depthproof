@@ -110,7 +110,50 @@ class CliTests(unittest.TestCase):
         result = run_cli("validate", "-", input_bytes=b"")
         self.assertEqual(1, result.returncode)
         self.assertIn(b"DP029", result.stdout)
+        self.assertNotIn(b"DP001", result.stdout)
+        self.assertIn(b"unavailable", result.stdout)
         self.assertNotIn(b"Traceback", result.stderr)
+
+    def test_reference_validation_matches_golden_snapshot(self):
+        result = run_cli("validate", "fixtures/pair/reference.las", "--json")
+        self.assertEqual(0, result.returncode, result.stdout.decode())
+        report = json.loads(result.stdout)
+        subset = {
+            "status": report["status"],
+            "counts": report["counts"],
+            "input": {
+                key: report["input"][key] for key in ("bytes", "lines", "sha256")
+            },
+            "summary": report["summary"],
+            "findings": report["findings"],
+            "suppressedFindingCounts": report["suppressedFindingCounts"],
+        }
+        golden_path = (
+            Path(__file__).resolve().parents[1]
+            / "tests"
+            / "golden"
+            / "reference_validation.json"
+        )
+        self.assertEqual(json.loads(golden_path.read_text()), subset)
+
+    def test_bundled_valid_wrapped_fixture_exits_zero(self):
+        result = run_cli("validate", "fixtures/wrapped/valid_wrapped.las")
+        self.assertEqual(
+            0, result.returncode, result.stderr.decode() + result.stdout.decode()
+        )
+        self.assertIn(b"wrap YES", result.stdout)
+
+    def test_bundled_real_excerpt_validates_with_only_line_ending_warning(self):
+        result = run_cli(
+            "validate", "fixtures/wvges/4700101200-excerpt.las", "--json"
+        )
+        self.assertEqual(0, result.returncode, result.stdout.decode())
+        report = json.loads(result.stdout)
+        self.assertEqual("valid-with-warnings", report["status"])
+        self.assertEqual(
+            {"nonstandard-line-ending"},
+            {finding["rule"] for finding in report["findings"]},
+        )
 
 
 if __name__ == "__main__":

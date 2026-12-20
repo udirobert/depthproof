@@ -13,6 +13,8 @@ show() {
 }
 
 show python3 -m depthproof validate fixtures/pair/reference.las
+show python3 -m depthproof validate fixtures/wrapped/valid_wrapped.las
+show python3 -m depthproof validate fixtures/wvges/4700101200-excerpt.las
 show python3 -m depthproof validate fixtures/public/sample_v20_wrapped.las
 show python3 -m depthproof diff fixtures/pair/reference.las fixtures/pair/candidate.las
 show python3 -m depthproof diff fixtures/pair/reference.las fixtures/pair/candidate.las --tolerance 0.5

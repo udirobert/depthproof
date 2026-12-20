@@ -116,8 +116,8 @@ RULES = {
     "nonstandard-exponent": _r(
         "DP016",
         "Exponential notation",
-        "error",
-        "Exponential notation is outside the LAS 2.0 numeric format but was interpreted numerically.",
+        "info",
+        "Reserved for catalog stability. Exponential (FORTRAN-style) numeric notation is accepted and interpreted exactly within the documented exponent bound, so this rule is no longer emitted.",
     ),
     "incomplete-wrapped-row": _r(
         "DP017",
@@ -290,6 +290,12 @@ RULES = {
         "Numeric exponent outside exact-arithmetic bound",
         "error",
         "An exponential numeric token exceeds the documented exact-arithmetic safety bound.",
+    ),
+    "byte-order-mark": _r(
+        "DP047",
+        "UTF-8 byte order mark",
+        "error",
+        "The input begins with a UTF-8 byte order mark, which is outside the LAS 2.0 ASCII format. The mark is reported and skipped so the remaining bytes can still be parsed, but the file does not conform.",
     ),
 }
 

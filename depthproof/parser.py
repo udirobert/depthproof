@@ -166,12 +166,9 @@ def parse_number(token: str, line_no: int, findings: FindingCollector, max_token
             line=line_no,
         )
         return None
-    if exponent:
-        findings.add(
-            "nonstandard-exponent",
-            f"{token!r} uses exponential notation outside the LAS 2.0 numeric format",
-            line=line_no,
-        )
+    # Exponential notation is accepted: Decimal parses it exactly into a
+    # coefficient/exponent pair, so grid arithmetic stays exact (the ±999
+    # bound above is the safety limit, not the notation).
     return value
 
 
@@ -355,6 +352,17 @@ def parse_las_bytes(
         findings.add("empty-file", "input contains no bytes")
         return LasDocument(source, digest, byte_count, [], [], findings, 0, {})
 
+    # A leading UTF-8 BOM is reported once and skipped for parsing; the
+    # evidence digest and byte count above still cover the original bytes.
+    if data.startswith(b"\xef\xbb\xbf"):
+        findings.add(
+            "byte-order-mark",
+            "input starts with a UTF-8 byte order mark, which is outside the LAS 2.0 ASCII format; the mark was skipped for parsing",
+            line=1,
+            column=1,
+        )
+        data = data[3:]
+
     crlf_count = data.count(b"\r\n")
     endings = {
         "crlf": crlf_count,
@@ -367,6 +375,7 @@ def parse_las_bytes(
     current = None
     data_lines = []
     in_data = False
+    stray_reported = False
 
     for line_no, raw, ending in physical_lines(data):
         if line_no > max_lines:
@@ -431,12 +440,13 @@ def parse_las_bytes(
             continue
 
         if current is None:
-            if stripped and not stripped.startswith("#"):
+            if stripped and not stripped.startswith("#") and not stray_reported:
                 findings.add(
                     "stray-content",
                     "content appears before the first LAS section header",
                     line=line_no,
                 )
+                stray_reported = True
             continue
         current.opaque_lines.append((line_no, text))
 

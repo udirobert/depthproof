@@ -40,6 +40,27 @@ class SemanticFingerprintTests(unittest.TestCase):
             semantic_fingerprint(doc(reference)), semantic_fingerprint(doc(candidate))
         )
 
+    def test_invalid_document_has_no_fingerprint(self):
+        broken = doc(las_text().replace(" 100.5 11", " 100.5 BAD"))
+        self.assertIsNone(semantic_fingerprint(broken))
+        self.assertIsNone(summarize_document(broken)["semanticSha256"])
+
+    def test_empty_and_garbage_do_not_share_a_fingerprint(self):
+        empty = validate_document(parse_las_bytes(b"", source="empty"))
+        garbage = validate_document(
+            parse_las_bytes(b"hello\r\n", source="garbage")
+        )
+        self.assertIsNone(semantic_fingerprint(empty))
+        self.assertIsNone(semantic_fingerprint(garbage))
+        result = diff_documents(empty, garbage)
+        self.assertIsNone(result["semanticFingerprintsEqual"])
+        self.assertEqual("error", result["status"])
+
+    def test_exponential_spelling_does_not_change_fingerprint(self):
+        left = doc(las_text())
+        right = doc(las_text().replace(" 100.5 11", " 100.5 1.1E1"))
+        self.assertEqual(semantic_fingerprint(left), semantic_fingerprint(right))
+
     def test_value_and_unit_changes_change_fingerprint(self):
         base = semantic_fingerprint(doc(las_text()))
         changed_value = semantic_fingerprint(

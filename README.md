@@ -26,7 +26,7 @@ LAS is the dominant exchange format for subsurface well data — a 1992 public-d
 ### What is novel here
 
 1. **An independent strict parser.** DepthProof shares no code with lasio. Where a lenient parser and a strict parser diverge is exactly where silent data corruption lives — a second, independent reading of the same bytes is itself the contribution.
-2. **Semantic diffing.** The open LAS ecosystem has no semantic comparison capability: DepthProof compares two files by canonical measurement interpretation — insensitive to whitespace and column order, aware of each file's own NULL sentinel, with explicit numeric tolerance and a stable fingerprint. This answers the operational question nobody else does — "did this file *change*?" across versions, vendors and deliveries.
+2. **Semantic diffing.** The mainstream open LAS tooling offers no widely adopted semantic comparison capability: DepthProof compares two files by canonical measurement interpretation — insensitive to whitespace and column order, aware of each file's own NULL sentinel, with explicit numeric tolerance and a stable fingerprint. This answers the operational question nobody else does — "did this file *change*?" across versions, vendors and deliveries.
 3. **Evidence-grade output.** Every report carries the input's SHA-256, a canonical semantic fingerprint and stable rule identifiers — designed for audit trails, intake receipts and dispute resolution, not just a human reading a terminal.
 4. **Hostile-input posture with measured limits.** Byte/line/row/value caps enforced as structured fatal findings, verified against floods up to 64 MiB with zero tracebacks — the difference between a tool you can point at one file and a gate you can point at ten thousand files of unknown provenance.
 
@@ -37,7 +37,7 @@ LAS is the dominant exchange format for subsurface well data — a 1992 public-d
 - **Service companies and digitization vendors**: pre-delivery conformance checking with evidence hashes turns "the file you sent was broken" disputes into a shared factual record.
 - **Subsurface data science**: ML pipelines trained on LAS corpora inherit every silent corruption; a strict validation gate with semantic fingerprinting makes dataset versioning and deduplication measurable.
 
-The single-file, zero-dependency artifact matters commercially too: it runs in air-gapped data rooms, on regulatory portals, in CI pipelines and on any machine with Python 3.10+, with nothing to license, install or audit beyond the 23 KB artifact itself.
+The single-file, zero-dependency artifact matters commercially too: it runs in air-gapped data rooms, on regulatory portals, in CI pipelines and on any machine with Python 3.10+, with nothing to license (MIT — see `LICENSE`), install or audit beyond the 24 KB artifact itself.
 
 ## Quick start
 
@@ -49,15 +49,15 @@ cd depthproof
 python3 test_all.py
 ```
 
-Download the prebuilt single-file artifact from the [v0.2.1 release](https://github.com/udirobert/depthproof/releases/tag/v0.2.1), or build it yourself:
+Build the prebuilt single-file artifact yourself (the build is byte-reproducible: staging timestamps are normalized, so rebuilds of the same sources produce identical hashes), or download it from the GitHub release:
 
 ```bash
 python3 scripts/build_zipapp.py
-python3 dist/depthproof-0.2.1.pyz --version
-python3 dist/depthproof-0.2.1.pyz validate fixtures/pair/reference.las
+python3 dist/depthproof-0.2.2.pyz --version
+python3 dist/depthproof-0.2.2.pyz validate fixtures/pair/reference.las
 ```
 
-The `.pyz` uses only the Python standard library and is the build artifact supplied as the submission's required way to see the project. Release asset SHA-256: `de1f0d90d33868657624b89b69f9373044348ea6baaec2bd1f0a20f3dd86d901`.
+The `.pyz` uses only the Python standard library and is the build artifact supplied as the submission's required way to see the project. Artifact SHA-256: `0f16ca7005f34484edef84c0e26fdeb82012665b54ff94ff208a847338a8249c`.
 
 Validate a file:
 
@@ -102,7 +102,7 @@ python3 -m depthproof rules --json
 python3 test_all.py
 ```
 
-At the time of submission preparation this runs **121 tests** in a few seconds on the development machine. The suite includes:
+At the time of submission preparation this runs **130 tests** in a few seconds on the development machine. The suite includes:
 
 - strict LAS delimiter and section-structure tests
 - increasing and decreasing exact depth-grid tests
@@ -135,7 +135,7 @@ DepthProof targets **LAS 2.0**. It validates, among other things:
 - depth-index unit restrictions (`M`, `F` or `FT`) when the index is depth
 - unwrapped row width and wrapped record reconstruction, with ASCII space as the only column separator
 - the 80-character wrapped-mode line limit, including CR/LF
-- integer/decimal numeric form; text, comma decimals, `(null)` and run-on fixed-width values are not repaired
+- numeric grammar: optional sign, digits with an optional fraction (or a leading-dot fraction such as `.5`; `5.` is also accepted), and an optional FORTRAN-style exponent (`1.1E1`, `1e2`) interpreted exactly within the ±999 bound below. Text, comma decimals, `(null)`, `NaN`/`Inf` and run-on fixed-width values are not repaired
 - exact divisibility of index values by `STEP` using coefficient/exponent integer arithmetic, not binary floats or context-rounded `Decimal` division
 - monotonic increasing or decreasing index order
 - duplicate index values
@@ -171,12 +171,12 @@ The first curve is treated as the index and is not also compared as a measuremen
 
 ### Canonical semantic fingerprints
 
-Every validation summary contains `semanticSha256`: a SHA-256 fingerprint of DepthProof's canonical measurement interpretation. The canonical form sorts indexes and curve keys, normalizes decimal scale, ignores whitespace/column-order layout, and applies each file's own NULL sentinel. It is evidence for comparing normalized interpretations, **not a validity proof**; validation findings remain authoritative. `diff --json` exposes `semanticFingerprintsEqual`, and human diff output labels the comparison as exact because a nonzero tolerance can make files equal for diff purposes even when their exact fingerprints differ.
+Every validation summary contains `semanticSha256`: a SHA-256 fingerprint of DepthProof's canonical measurement interpretation. The canonical form sorts indexes and curve keys, normalizes decimal scale, ignores whitespace/column-order layout, and applies each file's own NULL sentinel. It is evidence for comparing normalized interpretations, **not a validity proof**; validation findings remain authoritative. When an input is empty or carries fatal/error findings it has no trustworthy semantic interpretation, so `semanticSha256` is `null` rather than a hash shared by all broken inputs. `diff --json` exposes `semanticFingerprintsEqual` (`true`/`false`, or `null` when either side has no fingerprint), and human diff output labels the comparison as exact because a nonzero tolerance can make files equal for diff purposes even when their exact fingerprints differ.
 
 Example against the bundled pair:
 
 ```text
-DepthProof 0.2.1 diff: DIFFERENT
+DepthProof 0.2.2 diff: DIFFERENT
 ...
 channels:
   GR: different; 3/5 equal, 1 numeric and 1 null mismatches, max difference 0.4
@@ -267,6 +267,7 @@ The implementation uses only the Python standard library.
 - `fixtures/wvges/4700101200-excerpt.las` — 80-row excerpt derived during the competition window from public West Virginia Geological and Economic Survey sample data; see `fixtures/wvges/README.md`. Data courtesy of the West Virginia Geological and Economic Survey.
 - `fixtures/public/sample_v20_wrapped.las` — small MIT-licensed public wrapped-mode sample used as a **negative** fixture because its rows do not supply one value per declared curve; provenance and license notice are in `fixtures/public/README.md` and `fixtures/public/LICENSE-las_rs.MIT`.
 - `fixtures/pair/` — original synthetic files created for the semantic-diff demo.
+- `fixtures/wrapped/valid_wrapped.las` — original synthetic wrapped-mode (`WRAP YES`) file that validates cleanly; see `fixtures/wrapped/README.md`.
 
 ## Notes for judges
 
@@ -275,25 +276,26 @@ A fast evaluation path is:
 ```bash
 python3 test_all.py
 python3 -m depthproof validate fixtures/pair/reference.las
+python3 -m depthproof validate fixtures/wrapped/valid_wrapped.las
+python3 -m depthproof validate fixtures/wvges/4700101200-excerpt.las
 python3 -m depthproof validate fixtures/public/sample_v20_wrapped.las
 python3 -m depthproof diff fixtures/pair/reference.las fixtures/pair/candidate.las
 python3 -m depthproof diff fixtures/pair/reference.las fixtures/pair/candidate.las --tolerance 0.5
 ```
 
-Expected outcomes: the tests pass; the synthetic reference validates cleanly; the public wrapped sample exits nonzero with wrapped-record/grid evidence because it is intentionally malformed; the zero-tolerance diff exits nonzero with one numeric and one NULL mismatch; and the `--tolerance 0.5` diff still exits nonzero because tolerance does not erase NULL-versus-value mismatches. `examples/demo.sh` follows the same path.
+Expected outcomes: the tests pass; the synthetic reference and the valid wrapped file validate cleanly (exit 0); the real WVGES excerpt validates with only the LF-line-ending warning (exit 0); the public wrapped sample exits nonzero with wrapped-record/grid evidence because it is intentionally malformed; the zero-tolerance diff exits nonzero with one numeric and one NULL mismatch; and the `--tolerance 0.5` diff still exits nonzero because tolerance does not erase NULL-versus-value mismatches. `examples/demo.sh` follows the same path.
 
 ## Development verification performed
 
-- `python3 test_all.py` — 121 tests passed
-- `python3.12 test_all.py` — 121 tests passed
+- `python3 test_all.py` — 130 tests passed (including a golden-snapshot test pinning the reference file's JSON contract)
 - `ruff check depthproof tests test_all.py` — passed
 - the bundled WVGES excerpt validates with only the documented LF-line-ending warning
+- the bundled valid wrapped fixture validates cleanly (exit 0, zero findings)
 - the bundled reference/candidate pair produces the expected two-difference semantic diff
-- fresh-clone verification in a clean Daytona Python 3.12 sandbox: 121 tests passed, reference validation exited 0, differing pair diff exited 1
-- remote artifact verification: the release zipapp reported `depthproof 0.2.1`, validated the clean reference with exit 0 and returned the expected differing-pair exit 1
-- remote hostile-input probes: 100,000 valid rows validated in 1.17 s; 100,001 rows hit the structured row cap; 1 MiB binary input, 20,000 repeated-index rows, oversize input and a 64 MiB NUL input all completed without tracebacks
-- remote resource-flood probes: 8,000,000 blank data lines hit the structured physical-line cap in 0.92 s, and a single row with 2,100,000 values hit the structured data-value cap in under 1 s, without tracebacks
+- the built `.pyz` artifact reports `depthproof 0.2.2`, validates the clean reference with exit 0, and returns the expected differing-pair exit 1; rebuilds are byte-identical (see *Quick start*)
+
+Resource-cap behavior (row/line/value/byte limits, exponent bound, mutation fuzzing) is covered by automated tests in `tests/test_adversarial.py` and `tests/test_properties_and_fuzz.py`, which any judge can re-run — no timing or scale claims beyond the suite are made.
 
 ## AI-use disclosure
 
-This project was designed and implemented with assistance from Devin/Cognition AI during the competition window. The implementation, tests and documentation were iteratively reviewed and executed locally. No pre-kickoff project implementation code was copied. Public LAS documentation was used as the format reference; `lasio` documentation informed known real-world pathologies but no lasio code is included or required.
+This project was designed and implemented with assistance from Devin/Cognition AI during the competition window. Pre-kickoff work was planning only (topic and lane selection, LAS 2.0 spec reading); all code was written after kickoff, as the commit history shows. The implementation, tests and documentation were iteratively reviewed and executed locally. No pre-kickoff project implementation code was copied. Public LAS documentation was used as the format reference; `lasio` documentation informed known real-world pathologies but no lasio code is included or required.

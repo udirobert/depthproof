@@ -202,9 +202,15 @@ def diff_documents(reference, candidate, tolerance=Decimal(0)):
 
     reference_summary = summarize_document(reference)
     candidate_summary = summarize_document(candidate)
-    fingerprints_equal = (
-        reference_summary["semanticSha256"] == candidate_summary["semanticSha256"]
-    )
+    if (
+        reference_summary["semanticSha256"] is None
+        or candidate_summary["semanticSha256"] is None
+    ):
+        fingerprints_equal = None
+    else:
+        fingerprints_equal = (
+            reference_summary["semanticSha256"] == candidate_summary["semanticSha256"]
+        )
 
     return {
         "tool": {"name": "depthproof", "version": __version__, "mode": "diff"},
@@ -283,10 +289,13 @@ def render_diff_human(result):
         "validation: "
         f"reference {validation['reference']['status']}, candidate {validation['candidate']['status']}"
     )
-    lines.append(
-        "exact semantic fingerprints: "
-        + ("equal" if result["semanticFingerprintsEqual"] else "different")
-    )
+    if result["semanticFingerprintsEqual"] is None:
+        fingerprint_text = "not comparable (invalid or empty input has no fingerprint)"
+    elif result["semanticFingerprintsEqual"]:
+        fingerprint_text = "equal"
+    else:
+        fingerprint_text = "different"
+    lines.append("exact semantic fingerprints: " + fingerprint_text)
     diff = result["differences"]
     lines.append("")
     lines.append("inventory:")

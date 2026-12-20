@@ -26,7 +26,15 @@ def decimal_text(value):
 def validate_document(doc):
     """Validate a parsed document in place and return it."""
     findings = doc.findings
+    if doc.byte_count == 0:
+        # Empty input already carries the fatal DP029 finding; every other
+        # finding would be cascade noise derived from the same absence.
+        return doc
     keys = [section.key for section in doc.sections]
+    has_v = "V" in keys
+    has_w = "W" in keys
+    has_c = "C" in keys
+    has_a = "A" in keys
 
     for required in ("V", "W", "C", "A"):
         if required not in keys:
@@ -59,7 +67,8 @@ def validate_document(doc):
     version_item = doc.header_value("V", "VERS")
     wrap_item = doc.header_value("V", "WRAP")
     if version_item is None:
-        findings.add("missing-required-field", "VERS is missing from ~V")
+        if has_v:
+            findings.add("missing-required-field", "VERS is missing from ~V")
     else:
         version_value = metadata_decimal(version_item.value)
         if version_value != Decimal("2.0"):
@@ -69,7 +78,8 @@ def validate_document(doc):
                 line=version_item.line,
             )
     if wrap_item is None:
-        findings.add("missing-required-field", "WRAP is missing from ~V")
+        if has_v:
+            findings.add("missing-required-field", "WRAP is missing from ~V")
     elif wrap_item.value.strip(" ") not in {"YES", "NO"}:
         findings.add(
             "invalid-wrap",
@@ -81,7 +91,10 @@ def validate_document(doc):
     for mnemonic in ("STRT", "STOP", "STEP", "NULL"):
         item = doc.header_value("W", mnemonic)
         if item is None:
-            findings.add("missing-required-field", f"{mnemonic} is missing from ~W")
+            if has_w:
+                findings.add(
+                    "missing-required-field", f"{mnemonic} is missing from ~W"
+                )
             metadata[mnemonic] = None
             continue
         raw_value = item.value.strip(" ")
@@ -100,10 +113,10 @@ def validate_document(doc):
                     f"{mnemonic} exponent {exponent_text} exceeds the ±999 exact-arithmetic safety bound",
                     line=item.line,
                 )
-            elif value is not None:
+            elif value is None:
                 findings.add(
-                    "nonstandard-exponent",
-                    f"{mnemonic} value {item.value!r} uses exponential notation outside the LAS 2.0 numeric format",
+                    "invalid-metadata-number",
+                    f"{mnemonic} value {item.value!r} is not an integer or decimal floating-point number",
                     line=item.line,
                 )
         elif value is None:
@@ -117,31 +130,36 @@ def validate_document(doc):
     # LAS 2.0 also names provenance lines in ~W. Regional practice varies:
     # PROV is the Canadian form, while CNTY/STAT/CTRY are the non-Canadian
     # alternative. These are compatibility warnings rather than numeric-core
-    # errors, but they are explicit rather than silently ignored.
-    for mnemonic in ("COMP", "WELL", "FLD", "LOC", "SRVC", "DATE"):
-        if doc.header_value("W", mnemonic) is None:
-            findings.add("missing-provenance-field", f"{mnemonic} is absent from ~W")
-    if doc.header_value("W", "PROV") is None:
-        missing_region = [
-            key
-            for key in ("CNTY", "STAT", "CTRY")
-            if doc.header_value("W", key) is None
-        ]
-        if missing_region:
+    # errors, but they are explicit rather than silently ignored. When ~W
+    # itself is absent, DP001 already reports that; per-field warnings would
+    # be cascade noise.
+    if has_w:
+        for mnemonic in ("COMP", "WELL", "FLD", "LOC", "SRVC", "DATE"):
+            if doc.header_value("W", mnemonic) is None:
+                findings.add(
+                    "missing-provenance-field", f"{mnemonic} is absent from ~W"
+                )
+        if doc.header_value("W", "PROV") is None:
+            missing_region = [
+                key
+                for key in ("CNTY", "STAT", "CTRY")
+                if doc.header_value("W", key) is None
+            ]
+            if missing_region:
+                findings.add(
+                    "missing-provenance-field",
+                    "neither PROV nor the complete CNTY/STAT/CTRY regional alternative is present; missing "
+                    + ", ".join(missing_region),
+                )
+        if doc.header_value("W", "UWI") is None and doc.header_value("W", "API") is None:
             findings.add(
-                "missing-provenance-field",
-                "neither PROV nor the complete CNTY/STAT/CTRY regional alternative is present; missing "
-                + ", ".join(missing_region),
+                "missing-provenance-field", "neither UWI nor API identifies the well"
             )
-    if doc.header_value("W", "UWI") is None and doc.header_value("W", "API") is None:
-        findings.add(
-            "missing-provenance-field", "neither UWI nor API identifies the well"
-        )
 
     well = doc.header_value("W", "WELL")
     uwi = doc.header_value("W", "UWI")
     api = doc.header_value("W", "API")
-    if not any(item and item.value.strip(" ") for item in (well, uwi, api)):
+    if has_w and not any(item and item.value.strip(" ") for item in (well, uwi, api)):
         findings.add(
             "missing-well-identity",
             "none of WELL, UWI or API contains a non-empty identifier",
@@ -149,9 +167,11 @@ def validate_document(doc):
 
     curves = doc.curves
     if not curves:
-        findings.add(
-            "missing-curve-definition", "~C contains no parseable curve definitions"
-        )
+        if has_c:
+            findings.add(
+                "missing-curve-definition",
+                "~C contains no parseable curve definitions",
+            )
     else:
         seen = {}
         for curve in curves:
@@ -211,7 +231,10 @@ def validate_document(doc):
         finding.rule == "resource-limit" for finding in findings.findings
     )
     if not rows:
-        findings.add("no-data-rows", "the ~A section contains no complete data rows")
+        if has_a:
+            findings.add(
+                "no-data-rows", "the ~A section contains no complete data rows"
+            )
         return doc
 
     strt = metadata.get("STRT")
