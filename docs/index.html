@@ -269,6 +269,22 @@ footer .foot-links { display: flex; gap: 22px; flex-wrap: wrap; }
   <div class="prose" style="margin-top:26px;"><p><a href="demo/">Open the live evidence gallery &rarr;</a> — a real 18,497-row regulatory well rendered as log tracks, and the semantic diff isolating two real changes inside 37,002 rewritten lines.</p></div>
 </div></section>
 
+<!-- ———————————— VOLVE ———————————— -->
+<section id="volve"><div class="wrap">
+  <div class="sec-kicker">The data the industry trains on</div>
+  <h2>One in two files in the world's most-used well-log dataset violates the format. The standard toolchain never says so.</h2>
+  <div class="prose"><p>Volve — Equinor's open field dataset — is the corpus petroleum data science learns on: thousands of students, researchers and ML pipelines consume it every year. We ran DepthProof over its <strong>complete well-log LAS inventory — 301 files, 898&nbsp;MB</strong>, frozen as a SHA-256 manifest with every artifact <a href="https://github.com/udirobert/depthproof/blob/main/docs/evidence/volve-las-measurement.md">committed in the repository</a>. Then we ran lasio, the de-facto standard library, over the same bytes and recorded exactly what it does.</p></div>
+  <div class="statgrid">
+    <div class="stat"><div class="n errn">52.2%</div><div class="l">of the corpus — 157 of 301 files — carries hard conformance errors or worse. Regulatory submissions (WVGES): 2.0%. The data the industry <em>trains</em> on is an order of magnitude less conforming than the data regulators <em>receive</em>.</div></div>
+    <div class="stat"><div class="n errn">16.3% crash</div><div class="l">49 files kill lasio with <code>IndexError: too many indices for array</code> — no file, no line, no reason. The opaque notebook failure every petroleum data scientist knows.</div></div>
+    <div class="stat"><div class="n errn">14.6% fabricate</div><div class="l">44 files return normal-looking dataframes — <strong style="color:var(--ink)">432,004 measurement rows</strong>, up to 54,361 in a single file — manufactured from bytes strict parsing proves invalid. Nothing warns. The numbers look plausible. They are not measurements.</div></div>
+    <div class="stat"><div class="n">108 / 108 silent</div><div class="l">files DepthProof rejects with hard, line-precise evidence, lasio reads without emitting a single warning. Every strictness divergence in the corpus is invisible to the lenient reader.</div></div>
+    <div class="stat"><div class="n">5,752,629</div><div class="l">measurement values compared on files both parsers accept — zero numeric mismatches, zero null mismatches. Strictness costs nothing in measurement fidelity. Lenience buys nothing but silence.</div></div>
+    <div class="stat"><div class="n amb">0.0001 m off-grid</div><div class="l">the signature of feet→meter conversion rounding — 661 depth-grid violations invisible to every lenient reader, because lenient pipelines never check whether depths land on the mandated grid.</div></div>
+  </div>
+  <div class="prose" style="margin-top:26px;"><p>Violation anatomy, audit-the-auditor notes and reproduction commands: <a href="https://github.com/udirobert/depthproof/blob/main/docs/evidence/volve-las-measurement.md">the full measurement writeup &rarr;</a></p></div>
+</div></section>
+
 <!-- ———————————— INSTRUMENTS ———————————— -->
 <section id="instruments"><div class="wrap">
   <div class="sec-kicker">The instrument</div>

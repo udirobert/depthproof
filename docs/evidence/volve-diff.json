@@ -1,0 +1,6385 @@
+{
+  "summary": {
+    "files": 301,
+    "strictnessDivergences": 108,
+    "valueDivergences": 0,
+    "shapeDivergences": 44,
+    "lasioReadFailures": 49,
+    "depthproofInputFailures": 1,
+    "cleanAgreement": 143
+  },
+  "entries": [
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-19 A/05.PETROPHYSICAL INTERPRETATION/CPI/15_9-19_A_CPI.las",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 2,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 3008,
+        "lasio": 3008
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-19 A/06.LFP/159-19A_LFP.las",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 21,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 3905,
+        "lasio": 3905
+      },
+      "sharedIndexes": 3450,
+      "valuesCompared": 589950,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-19 B&BT2/05.PETROPHYSICAL INTERPRETATION/CPI/15_9-19_BT2_CPI.las",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 3162,
+        "lasio": 3162
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-19 B&BT2/05.PETROPHYSICAL INTERPRETATION/geomod09/NO_15_9-19_BT2_KLOGH_NEW.las",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 1
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 940,
+        "lasio": 940
+      },
+      "sharedIndexes": 845,
+      "valuesCompared": 1690,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-19 B&BT2/06.LFP/159-19BT2_LFP.las",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 21,
+        "warning": 2,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 6955,
+        "lasio": 6955
+      },
+      "sharedIndexes": 6165,
+      "valuesCompared": 1060380,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-19 B&BT2/13.GEOCHEM/FI080096a_enclosures/FI080096a-2.las",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 40,
+        "warning": 1,
+        "info": 1
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 264,
+        "lasio": 264
+      },
+      "sharedIndexes": 264,
+      "valuesCompared": 47784,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-19 B&BT2/13.GEOCHEM/FI080096a_enclosures/FI080096a-2a.las",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 40,
+        "warning": 1,
+        "info": 1
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 264,
+        "lasio": 264
+      },
+      "sharedIndexes": 264,
+      "valuesCompared": 47784,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-19 B&BT2/13.GEOCHEM/GCH_REPORT_1_ENCL_2.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 40,
+        "warning": 1,
+        "info": 1
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 264,
+        "lasio": 264
+      },
+      "sharedIndexes": 264,
+      "valuesCompared": 47784,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-19 B&BT2/13.GEOCHEM/GCH_REPORT_1_ENCL_3.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 40,
+        "warning": 1,
+        "info": 1
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 264,
+        "lasio": 264
+      },
+      "sharedIndexes": 264,
+      "valuesCompared": 47784,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-19 S&SR/04.COMPOSITE/STAT1990__30-1__15-9-19_SR__COMPOSITE__1.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 20,
+        "warning": 12,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 29754,
+        "lasio": 29754
+      },
+      "sharedIndexes": 23803,
+      "valuesCompared": 190424,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-19 S&SR/05.PETROPHYSICAL INTERPRETATION/CPI/15_9-19_SR_CPI.las",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 2,
+        "info": 1
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 7013,
+        "lasio": 7013
+      },
+      "sharedIndexes": 5518,
+      "valuesCompared": 49662,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-19 S&SR/06.LFP/159-19SR_LFP.las",
+      "kind": "depthproof-input-failure",
+      "detail": "input is 88423751 bytes, above the 67108864-byte safety limit"
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1/03.PRESSURE/FM_PRESS_COMPUTED_MWD_1.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 2,
+        "warning": 1,
+        "info": 1
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 4,
+        "lasio": 4
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1/03.PRESSURE/FM_PRESS_RAW_RUN4_MWD_1.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 5338,
+        "lasio": 5338
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1/03.PRESSURE/FM_PRESS_RAW_RUN4_MWD_2.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 3687,
+        "lasio": 3687
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1/03.PRESSURE/FM_PRESS_RAW_RUN4_MWD_3.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 5708,
+        "lasio": 5708
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1/03.PRESSURE/FM_PRESS_RAW_RUN4_MWD_4.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 5729,
+        "lasio": 5729
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1/03.PRESSURE/FM_PRESS_RAW_RUN4_MWD_5.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 2054,
+        "lasio": 2054
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1/03.PRESSURE/FM_PRESS_RAW_RUN4_MWD_6.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 5701,
+        "lasio": 5701
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1/05.PETROPHYSICAL INTERPRETATION/WLC_PETRO_COMPUTED_INPUT_1.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 10,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 34861,
+        "lasio": 34861
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1/05.PETROPHYSICAL INTERPRETATION/WLC_PETRO_COMPUTED_OUTPUT_1.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 3610,
+        "lasio": 3610
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1 A/03.PRESSURE/FM_PRESS_COMPUTED_MWD_1.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 2,
+        "warning": 1,
+        "info": 1
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 4,
+        "lasio": 4
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1 A/03.PRESSURE/FM_PRESS_RAW_RUN5_MWD_1.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 5695,
+        "lasio": 5695
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1 A/03.PRESSURE/FM_PRESS_RAW_RUN5_MWD_2.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 5729,
+        "lasio": 5729
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1 A/03.PRESSURE/FM_PRESS_RAW_RUN5_MWD_3.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 5715,
+        "lasio": 5715
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1 A/03.PRESSURE/FM_PRESS_RAW_RUN5_MWD_4.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 5744,
+        "lasio": 5744
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1 A/03.PRESSURE/FM_PRESS_RAW_RUN5_MWD_5.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1869,
+        "lasio": 1869
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1 A/03.PRESSURE/FM_PRESS_RAW_RUN5_MWD_6.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1677,
+        "lasio": 1677
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1 A/03.PRESSURE/FM_PRESS_RAW_RUN5_MWD_7.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 2846,
+        "lasio": 2846
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1 A/05.PETROPHYSICAL INTERPRETATION/WLC_PETRO_COMPUTED_INPUT_1.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 11,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 35361,
+        "lasio": 35361
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1 A/05.PETROPHYSICAL INTERPRETATION/WLC_PETRO_COMPUTED_OUTPUT_1.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 3240,
+        "lasio": 3240
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1 B/03.PRESSURE/FM_PRESS_COMPUTED_MWD_1.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 2,
+        "warning": 1,
+        "info": 1
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 10,
+        "lasio": 10
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1 B/03.PRESSURE/FM_PRESS_RAW_RUN7_MWD_1.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 5785,
+        "lasio": 5785
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1 B/03.PRESSURE/FM_PRESS_RAW_RUN7_MWD_10.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1827,
+        "lasio": 1827
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1 B/03.PRESSURE/FM_PRESS_RAW_RUN7_MWD_2.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 1,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 2271,
+        "lasio": 2271
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1 B/03.PRESSURE/FM_PRESS_RAW_RUN7_MWD_3.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1855,
+        "lasio": 1855
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1 B/03.PRESSURE/FM_PRESS_RAW_RUN7_MWD_4.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1600,
+        "lasio": 1600
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1 B/03.PRESSURE/FM_PRESS_RAW_RUN7_MWD_5.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1896,
+        "lasio": 1896
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1 B/03.PRESSURE/FM_PRESS_RAW_RUN7_MWD_6.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1913,
+        "lasio": 1913
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1 B/03.PRESSURE/FM_PRESS_RAW_RUN7_MWD_7.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1661,
+        "lasio": 1661
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1 B/03.PRESSURE/FM_PRESS_RAW_RUN7_MWD_8.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 2124,
+        "lasio": 2124
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1 B/03.PRESSURE/FM_PRESS_RAW_RUN7_MWD_9.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1800,
+        "lasio": 1800
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1 B/05.PETROPHYSICAL INTERPRETATION/WLC_PETRO_COMPUTED_INPUT_1.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 17,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 33191,
+        "lasio": 33191
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1 B/05.PETROPHYSICAL INTERPRETATION/WLC_PETRO_COMPUTED_OUTPUT_1.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 2610,
+        "lasio": 2610
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1 C/03.PRESSURE/FM_PRESS_COMPUTED_MWD_1.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 2,
+        "warning": 1,
+        "info": 1
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 13,
+        "lasio": 13
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1 C/03.PRESSURE/FM_PRESS_RAW_RUN4_MWD_1.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1684,
+        "lasio": 1684
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1 C/03.PRESSURE/FM_PRESS_RAW_RUN4_MWD_10.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1694,
+        "lasio": 1694
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1 C/03.PRESSURE/FM_PRESS_RAW_RUN4_MWD_11.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1628,
+        "lasio": 1628
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1 C/03.PRESSURE/FM_PRESS_RAW_RUN4_MWD_12.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1588,
+        "lasio": 1588
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1 C/03.PRESSURE/FM_PRESS_RAW_RUN4_MWD_13.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1633,
+        "lasio": 1633
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1 C/03.PRESSURE/FM_PRESS_RAW_RUN4_MWD_2.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 2021,
+        "lasio": 2021
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1 C/03.PRESSURE/FM_PRESS_RAW_RUN4_MWD_3.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 2036,
+        "lasio": 2036
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1 C/03.PRESSURE/FM_PRESS_RAW_RUN4_MWD_4.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 2105,
+        "lasio": 2105
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1 C/03.PRESSURE/FM_PRESS_RAW_RUN4_MWD_5.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1697,
+        "lasio": 1697
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1 C/03.PRESSURE/FM_PRESS_RAW_RUN4_MWD_6.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1741,
+        "lasio": 1741
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1 C/03.PRESSURE/FM_PRESS_RAW_RUN4_MWD_7.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1654,
+        "lasio": 1654
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1 C/03.PRESSURE/FM_PRESS_RAW_RUN4_MWD_8.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1714,
+        "lasio": 1714
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1 C/03.PRESSURE/FM_PRESS_RAW_RUN4_MWD_9.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1807,
+        "lasio": 1807
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1 C/05.PETROPHYSICAL INTERPRETATION/WLC_PETRO_COMPUTED_INPUT_1.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 10,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 39481,
+        "lasio": 39481
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1 C/05.PETROPHYSICAL INTERPRETATION/WLC_PETRO_COMPUTED_OUTPUT_1.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 8889,
+        "lasio": 8889
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1 C/10.PRODUCTION LOGS/RAW/WL_RAW_PROD_CCL-PERF_2014-12-03_1.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 2,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 4269,
+        "lasio": 4269
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1 C/10.PRODUCTION LOGS/RAW/WL_RAW_PROD_CCL-PERF_2014-12-03_2.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 2,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 2409,
+        "lasio": 2409
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1 C/10.PRODUCTION LOGS/RAW/WL_RAW_PROD_CCL-PERF_2014-12-03_3.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 2,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 2025,
+        "lasio": 2025
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1 C/10.PRODUCTION LOGS/RAW/WL_RAW_PROD_CCL-PERF_2014-12-03_4.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 2,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1973,
+        "lasio": 1973
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1 C/10.PRODUCTION LOGS/RST nov 2014/no_15_9-f-1_c_rstd_1114.las",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 20,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 2079,
+        "lasio": 2079
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1 C/10.PRODUCTION LOGS/RST nov 2014/no_15_9-f-1_c_rstd_1114_1.las",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 3274,
+        "lasio": 3274
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1 C/10.PRODUCTION LOGS/RST nov 2014/no_15_9-f-1_c_rstd_1114_ic1.las",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 2,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 2190,
+        "lasio": 2190
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1 C/10.PRODUCTION LOGS/RST nov 2014/no_15_9-f-1_c_rstd_1114_ic2.las",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 2,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 2221,
+        "lasio": 2221
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1 C/10.PRODUCTION LOGS/RST nov 2014/no_15_9-f-1_c_rstd_1114_ic3.las",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 2,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 2218,
+        "lasio": 2218
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1 C/10.PRODUCTION LOGS/RST nov 2014/no_15_9-f-1_c_rstd_1114_sig1.las",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 2,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 3274,
+        "lasio": 3274
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-1 C/10.PRODUCTION LOGS/RST nov 2014/no_15_9-f-1_c_rstd_1114_sig2.las",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 2,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 890,
+        "lasio": 890
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-10/02.LWD_EWL/WLC_RAW_AAC_MWD_1.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 22,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 12507,
+        "lasio": 12507
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-10/02.LWD_EWL/WLC_RAW_BHPR-GR-MECH_MWD_1.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 22,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 8508,
+        "lasio": 8508
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-10/02.LWD_EWL/WLC_RAW_BHPR-GR-MECH_MWD_2.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 6,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 5525,
+        "lasio": 5525
+      },
+      "sharedIndexes": 4420,
+      "valuesCompared": 75140,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-10/02.LWD_EWL/WLC_RAW_BHPR-GR-MECH_MWD_3.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 5,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 12734,
+        "lasio": 12734
+      },
+      "sharedIndexes": 10187,
+      "valuesCompared": 142618,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-10/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_MWD_1.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 2,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 8032,
+        "lasio": 8032
+      },
+      "sharedIndexes": 6425,
+      "valuesCompared": 102800,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-10/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_TIME_MWD_1.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness",
+        "curve-inventory",
+        "row-count"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 34,
+        "warning": 2,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 0,
+        "lasio": 8640
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-10/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_TIME_MWD_2.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness",
+        "row-count"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 24,
+        "warning": 6,
+        "info": 1
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 0,
+        "lasio": 13141
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-10/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_TIME_MWD_3.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness",
+        "row-count"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 24,
+        "warning": 6,
+        "info": 1
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 0,
+        "lasio": 54361
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-10/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_TIME_MWD_4.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness",
+        "curve-inventory",
+        "row-count"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 34,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 0,
+        "lasio": 8640
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-10/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_TIME_MWD_5.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness",
+        "curve-inventory",
+        "row-count"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 34,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 0,
+        "lasio": 8640
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-10/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_TIME_MWD_6.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness",
+        "curve-inventory",
+        "row-count"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 34,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 0,
+        "lasio": 8640
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-10/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_TIME_MWD_7.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness",
+        "curve-inventory",
+        "row-count"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 34,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 0,
+        "lasio": 8640
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-10/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_TIME_MWD_8.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness",
+        "curve-inventory",
+        "row-count"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 34,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 0,
+        "lasio": 8640
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-10/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_TIME_MWD_9.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness",
+        "curve-inventory",
+        "row-count"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 34,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 0,
+        "lasio": 8640
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-10/03.PRESSURE/FM_PRESS_RAW_RUN10_MWD_1.LAS",
+      "kind": "lasio-read-failure",
+      "detail": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+      "depthproofRejected": true
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-10/03.PRESSURE/FM_PRESS_RAW_RUN10_MWD_2.LAS",
+      "kind": "lasio-read-failure",
+      "detail": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+      "depthproofRejected": true
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-10/03.PRESSURE/FM_PRESS_RAW_RUN10_MWD_3.LAS",
+      "kind": "lasio-read-failure",
+      "detail": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+      "depthproofRejected": true
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-11/05.PETROPHYSICAL INTERPRETATION/WLC_PETRO_COMPUTED_INPUT_1.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1583,
+        "lasio": 1583
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-11 A/03.PRESSURE/FM_PRESS_COMPUTED_MWD_1.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 1,
+        "warning": 11,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 29557,
+        "lasio": 29557
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-11 A/03.PRESSURE/FM_PRESS_RAW_RUN8_MWD_1.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1671,
+        "lasio": 1671
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-11 A/03.PRESSURE/FM_PRESS_RAW_RUN8_MWD_10.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1625,
+        "lasio": 1625
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-11 A/03.PRESSURE/FM_PRESS_RAW_RUN8_MWD_11.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 5703,
+        "lasio": 5703
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-11 A/03.PRESSURE/FM_PRESS_RAW_RUN8_MWD_12.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 5688,
+        "lasio": 5688
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-11 A/03.PRESSURE/FM_PRESS_RAW_RUN8_MWD_13.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 5708,
+        "lasio": 5708
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-11 A/03.PRESSURE/FM_PRESS_RAW_RUN8_MWD_14.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 5709,
+        "lasio": 5709
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-11 A/03.PRESSURE/FM_PRESS_RAW_RUN8_MWD_15.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1615,
+        "lasio": 1615
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-11 A/03.PRESSURE/FM_PRESS_RAW_RUN8_MWD_16.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 3618,
+        "lasio": 3618
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-11 A/03.PRESSURE/FM_PRESS_RAW_RUN8_MWD_17.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 5698,
+        "lasio": 5698
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-11 A/03.PRESSURE/FM_PRESS_RAW_RUN8_MWD_18.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 5723,
+        "lasio": 5723
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-11 A/03.PRESSURE/FM_PRESS_RAW_RUN8_MWD_19.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 5694,
+        "lasio": 5694
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-11 A/03.PRESSURE/FM_PRESS_RAW_RUN8_MWD_2.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1627,
+        "lasio": 1627
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-11 A/03.PRESSURE/FM_PRESS_RAW_RUN8_MWD_20.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1593,
+        "lasio": 1593
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-11 A/03.PRESSURE/FM_PRESS_RAW_RUN8_MWD_21.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1728,
+        "lasio": 1728
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-11 A/03.PRESSURE/FM_PRESS_RAW_RUN8_MWD_22.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1620,
+        "lasio": 1620
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-11 A/03.PRESSURE/FM_PRESS_RAW_RUN8_MWD_23.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 2121,
+        "lasio": 2121
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-11 A/03.PRESSURE/FM_PRESS_RAW_RUN8_MWD_24.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 3193,
+        "lasio": 3193
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-11 A/03.PRESSURE/FM_PRESS_RAW_RUN8_MWD_3.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1705,
+        "lasio": 1705
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-11 A/03.PRESSURE/FM_PRESS_RAW_RUN8_MWD_4.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1808,
+        "lasio": 1808
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-11 A/03.PRESSURE/FM_PRESS_RAW_RUN8_MWD_5.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 2032,
+        "lasio": 2032
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-11 A/03.PRESSURE/FM_PRESS_RAW_RUN8_MWD_6.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 2532,
+        "lasio": 2532
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-11 A/03.PRESSURE/FM_PRESS_RAW_RUN8_MWD_7.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1878,
+        "lasio": 1878
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-11 A/03.PRESSURE/FM_PRESS_RAW_RUN8_MWD_8.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1731,
+        "lasio": 1731
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-11 A/03.PRESSURE/FM_PRESS_RAW_RUN8_MWD_9.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 2211,
+        "lasio": 2211
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-11 A/05.PETROPHYSICAL INTERPRETATION/WLC_PETRO_COMPUTED_INPUT_1.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 15,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 35735,
+        "lasio": 35735
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-11 A/05.PETROPHYSICAL INTERPRETATION/WLC_PETRO_COMPUTED_OUTPUT_1.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1869,
+        "lasio": 1869
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-11 B/05.PETROPHYSICAL INTERPRETATION/WLC_PETRO_COMPUTED_INPUT_1.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 13,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 45818,
+        "lasio": 45818
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-11 B/05.PETROPHYSICAL INTERPRETATION/WLC_PETRO_COMPUTED_OUTPUT_1.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 14077,
+        "lasio": 14077
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-11 B/10.PRODUCTION LOGS/RST Oct 2015/no_15!9-f-11_b_rstd_1015.las",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 20,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 5262,
+        "lasio": 5262
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-11 B/10.PRODUCTION LOGS/RST Oct 2015/no_15!9-f-11_b_rstd_1015_1.las",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 7306,
+        "lasio": 7306
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-11 B/10.PRODUCTION LOGS/RST Oct 2015/no_15!9-f-11_b_rstd_1015_ic1.las",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 2,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 5355,
+        "lasio": 5355
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-11 B/10.PRODUCTION LOGS/RST Oct 2015/no_15!9-f-11_b_rstd_1015_sig1.las",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 2,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 7363,
+        "lasio": 7363
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-11 T2/03.PRESSURE/FM_PRESS_COMPUTED_MWD_1.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 1,
+        "warning": 5,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 35921,
+        "lasio": 35921
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-11 T2/03.PRESSURE/FM_PRESS_RAW_RUN7_MWD_1.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 2369,
+        "lasio": 2369
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-11 T2/03.PRESSURE/FM_PRESS_RAW_RUN7_MWD_2.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1809,
+        "lasio": 1809
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-11 T2/03.PRESSURE/FM_PRESS_RAW_RUN7_MWD_3.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1610,
+        "lasio": 1610
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-11 T2/03.PRESSURE/FM_PRESS_RAW_RUN7_MWD_4.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 2346,
+        "lasio": 2346
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-11 T2/03.PRESSURE/FM_PRESS_RAW_RUN7_MWD_5.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 2081,
+        "lasio": 2081
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-11 T2/03.PRESSURE/FM_PRESS_RAW_RUN7_MWD_6.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 4234,
+        "lasio": 4234
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-11 T2/05.PETROPHYSICAL INTERPRETATION/WLC_PETRO_COMPUTED_INPUT_1.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 11,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 43733,
+        "lasio": 43733
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-11 T2/05.PETROPHYSICAL INTERPRETATION/WLC_PETRO_COMPUTED_OUTPUT_1.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 2271,
+        "lasio": 2271
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-12/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_MWD_1.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 5,
+        "info": 1
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 10142,
+        "lasio": 10142
+      },
+      "sharedIndexes": 9129,
+      "valuesCompared": 146064,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-12/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_MWD_2.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 4,
+        "info": 1
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 7629,
+        "lasio": 7629
+      },
+      "sharedIndexes": 6624,
+      "valuesCompared": 105984,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-12/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_MWD_3.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 0,
+        "info": 1
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 606,
+        "lasio": 606
+      },
+      "sharedIndexes": 556,
+      "valuesCompared": 8896,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-12/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_MWD_4.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 3,
+        "info": 1
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 4353,
+        "lasio": 4353
+      },
+      "sharedIndexes": 3997,
+      "valuesCompared": 67949,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-12/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_TIME_MWD_1.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness",
+        "curve-inventory",
+        "row-count"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 34,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 0,
+        "lasio": 8640
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-12/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_TIME_MWD_2.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness",
+        "curve-inventory",
+        "row-count"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 34,
+        "warning": 6,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 0,
+        "lasio": 8640
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-12/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_TIME_MWD_3.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness",
+        "curve-inventory",
+        "row-count"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 34,
+        "warning": 6,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 0,
+        "lasio": 8640
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-12/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_TIME_MWD_4.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness",
+        "curve-inventory",
+        "row-count"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 34,
+        "warning": 9,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 0,
+        "lasio": 6120
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-12/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_TIME_MWD_5.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness",
+        "curve-inventory",
+        "row-count"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 34,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 0,
+        "lasio": 8640
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-12/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_TIME_MWD_6.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness",
+        "curve-inventory",
+        "row-count"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 34,
+        "warning": 5,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 0,
+        "lasio": 2880
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-12/05.PETROPHYSICAL INTERPRETATION/WLC_PETRO_COMPUTED_INPUT_1.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 3,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 25899,
+        "lasio": 25899
+      },
+      "sharedIndexes": 25889,
+      "valuesCompared": 310668,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-12/05.PETROPHYSICAL INTERPRETATION/WLC_PETRO_COMPUTED_OUTPUT_1.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 2650,
+        "lasio": 2650
+      },
+      "sharedIndexes": 2649,
+      "valuesCompared": 15894,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-12/05.PETROPHYSICAL INTERPRETATION/geomod09/NO_15_9-F-12_KLOGH_NEW.las",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 21,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1013,
+        "lasio": 1013
+      },
+      "sharedIndexes": 912,
+      "valuesCompared": 1824,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-12/10.PRODUCTION LOGS/PLT Sept 2010/F12_PLT_302A.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 22,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1449,
+        "lasio": 1449
+      },
+      "sharedIndexes": 1306,
+      "valuesCompared": 13060,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-12/10.PRODUCTION LOGS/PLT Sept 2010/F12_PLT_302B.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 21,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1528,
+        "lasio": 1528
+      },
+      "sharedIndexes": 1256,
+      "valuesCompared": 12560,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-12/10.PRODUCTION LOGS/PLT Sept 2010/F12_PLT_302S.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 21,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1250,
+        "lasio": 1250
+      },
+      "sharedIndexes": 1136,
+      "valuesCompared": 11360,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-12/10.PRODUCTION LOGS/RAW/WL_RAW_PROD_CCL-GR-PLUG_2014-11-26_1.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1838,
+        "lasio": 1838
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-12/10.PRODUCTION LOGS/RAW/WL_RAW_PROD_CCL-GR-PLUG_2014-11-26_2.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1866,
+        "lasio": 1866
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-12/10.PRODUCTION LOGS/RAW/WL_RAW_PROD_CCL-GR-PLUG_2014-11-26_3.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 2,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 3541,
+        "lasio": 3541
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-12/10.PRODUCTION LOGS/RAW/WL_RAW_PROD_CCL-PERF_2014-11-26_1.LAS",
+      "kind": "lasio-read-failure",
+      "detail": "ValueError: Cannot reshape ~A data size (9115,) into 6 columns",
+      "depthproofRejected": true
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-12/10.PRODUCTION LOGS/RAW/WL_RAW_PROD_CCL-PERF_2014-11-26_2.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1904,
+        "lasio": 1904
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-14/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_MWD_1.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 8,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 8082,
+        "lasio": 8082
+      },
+      "sharedIndexes": 6465,
+      "valuesCompared": 122835,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-14/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_MWD_2.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 6,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 3530,
+        "lasio": 3530
+      },
+      "sharedIndexes": 2824,
+      "valuesCompared": 53656,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-14/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_MWD_3.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 5,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 6378,
+        "lasio": 6378
+      },
+      "sharedIndexes": 5102,
+      "valuesCompared": 96938,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-14/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_TIME_MWD_1.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness",
+        "curve-inventory",
+        "row-count"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 34,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 0,
+        "lasio": 8640
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-14/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_TIME_MWD_2.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness",
+        "curve-inventory",
+        "row-count"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 34,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 0,
+        "lasio": 8640
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-14/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_TIME_MWD_3.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness",
+        "curve-inventory",
+        "row-count"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 34,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 0,
+        "lasio": 8640
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-14/03.PRESSURE/FM_PRESS_RAW_RUN5_MWD_1.LAS",
+      "kind": "lasio-read-failure",
+      "detail": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+      "depthproofRejected": true
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-14/03.PRESSURE/FM_PRESS_RAW_RUN5_MWD_10.LAS",
+      "kind": "lasio-read-failure",
+      "detail": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+      "depthproofRejected": true
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-14/03.PRESSURE/FM_PRESS_RAW_RUN5_MWD_11.LAS",
+      "kind": "lasio-read-failure",
+      "detail": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+      "depthproofRejected": true
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-14/03.PRESSURE/FM_PRESS_RAW_RUN5_MWD_12.LAS",
+      "kind": "lasio-read-failure",
+      "detail": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+      "depthproofRejected": true
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-14/03.PRESSURE/FM_PRESS_RAW_RUN5_MWD_13.LAS",
+      "kind": "lasio-read-failure",
+      "detail": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+      "depthproofRejected": true
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-14/03.PRESSURE/FM_PRESS_RAW_RUN5_MWD_14.LAS",
+      "kind": "lasio-read-failure",
+      "detail": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+      "depthproofRejected": true
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-14/03.PRESSURE/FM_PRESS_RAW_RUN5_MWD_2.LAS",
+      "kind": "lasio-read-failure",
+      "detail": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+      "depthproofRejected": true
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-14/03.PRESSURE/FM_PRESS_RAW_RUN5_MWD_3.LAS",
+      "kind": "lasio-read-failure",
+      "detail": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+      "depthproofRejected": true
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-14/03.PRESSURE/FM_PRESS_RAW_RUN5_MWD_4.LAS",
+      "kind": "lasio-read-failure",
+      "detail": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+      "depthproofRejected": true
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-14/03.PRESSURE/FM_PRESS_RAW_RUN5_MWD_5.LAS",
+      "kind": "lasio-read-failure",
+      "detail": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+      "depthproofRejected": true
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-14/03.PRESSURE/FM_PRESS_RAW_RUN5_MWD_6.LAS",
+      "kind": "lasio-read-failure",
+      "detail": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+      "depthproofRejected": true
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-14/03.PRESSURE/FM_PRESS_RAW_RUN5_MWD_7.LAS",
+      "kind": "lasio-read-failure",
+      "detail": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+      "depthproofRejected": true
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-14/03.PRESSURE/FM_PRESS_RAW_RUN5_MWD_8.LAS",
+      "kind": "lasio-read-failure",
+      "detail": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+      "depthproofRejected": true
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-14/03.PRESSURE/FM_PRESS_RAW_RUN5_MWD_9.LAS",
+      "kind": "lasio-read-failure",
+      "detail": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+      "depthproofRejected": true
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-14/05.PETROPHYSICAL INTERPRETATION/geomod09/NO_15_9-F-14_KLOGH_NEW.las",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 20,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1364,
+        "lasio": 1364
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-14/10.PRODUCTION LOGS/PLT_RST Sept 2010/F14_PLT_302A.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 21,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 3039,
+        "lasio": 3039
+      },
+      "sharedIndexes": 2733,
+      "valuesCompared": 27330,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-14/10.PRODUCTION LOGS/PLT_RST Sept 2010/F14_PLT_302B.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 21,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 2962,
+        "lasio": 2962
+      },
+      "sharedIndexes": 2664,
+      "valuesCompared": 26640,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-14/10.PRODUCTION LOGS/PLT_RST Sept 2010/F14_PLT_302C.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 22,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 2903,
+        "lasio": 2903
+      },
+      "sharedIndexes": 2613,
+      "valuesCompared": 26130,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-14/10.PRODUCTION LOGS/PLT_RST Sept 2010/F14_PLT_302S.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 22,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 3503,
+        "lasio": 3503
+      },
+      "sharedIndexes": 3154,
+      "valuesCompared": 28386,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-14/10.PRODUCTION LOGS/PLT_RST Sept 2010/F14_RST_201IC.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 21,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 4550,
+        "lasio": 4550
+      },
+      "sharedIndexes": 4315,
+      "valuesCompared": 38835,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15/02.LWD_EWL/WLC_RAW_BHPR-GR-MECH_MWD_1.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 3,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 10203,
+        "lasio": 10203
+      },
+      "sharedIndexes": 8162,
+      "valuesCompared": 114268,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_MWD_1.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 7,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 7687,
+        "lasio": 7687
+      },
+      "sharedIndexes": 6150,
+      "valuesCompared": 141450,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_MWD_2.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 2,
+        "info": 1
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 7621,
+        "lasio": 7621
+      },
+      "sharedIndexes": 6858,
+      "valuesCompared": 96012,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_TIME_MWD_1.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness",
+        "curve-inventory",
+        "row-count"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 34,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 0,
+        "lasio": 8640
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_TIME_MWD_2.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness",
+        "curve-inventory",
+        "row-count"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 34,
+        "warning": 2,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 0,
+        "lasio": 8640
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_TIME_MWD_3.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness",
+        "curve-inventory",
+        "row-count"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 34,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 0,
+        "lasio": 8640
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_TIME_MWD_4.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness",
+        "curve-inventory",
+        "row-count"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 34,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 0,
+        "lasio": 8640
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15/03.PRESSURE/FM_PRESS_RAW_RUN5_MWD_1.LAS",
+      "kind": "lasio-read-failure",
+      "detail": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+      "depthproofRejected": true
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15/03.PRESSURE/FM_PRESS_RAW_RUN5_MWD_2.LAS",
+      "kind": "lasio-read-failure",
+      "detail": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+      "depthproofRejected": true
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15/13.GEOCHEM/FI090048b_enclosures/FI090048b-2.las",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 40,
+        "warning": 1,
+        "info": 1
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 51,
+        "lasio": 51
+      },
+      "sharedIndexes": 51,
+      "valuesCompared": 9231,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15/13.GEOCHEM/FI090048b_enclosures/FI090048b-2a.las",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 40,
+        "warning": 1,
+        "info": 1
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 51,
+        "lasio": 51
+      },
+      "sharedIndexes": 51,
+      "valuesCompared": 9231,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15/13.GEOCHEM/GCH_REPORT_1_ENCL_2.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 40,
+        "warning": 1,
+        "info": 1
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 61,
+        "lasio": 61
+      },
+      "sharedIndexes": 61,
+      "valuesCompared": 11041,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15/13.GEOCHEM/GCH_REPORT_1_ENCL_3.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 40,
+        "warning": 1,
+        "info": 1
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 61,
+        "lasio": 61
+      },
+      "sharedIndexes": 61,
+      "valuesCompared": 11041,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15 A/02.LWD_EWL/WLC_RAW_BHPR-GR-MECH_MWD_1.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 7,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 10466,
+        "lasio": 10466
+      },
+      "sharedIndexes": 8372,
+      "valuesCompared": 150696,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15 A/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_MWD_1.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 0,
+        "info": 1
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 8144,
+        "lasio": 8144
+      },
+      "sharedIndexes": 7098,
+      "valuesCompared": 120666,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15 A/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_TIME_MWD_1.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness",
+        "curve-inventory",
+        "row-count"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 35,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 0,
+        "lasio": 8640
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15 A/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_TIME_MWD_2.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness",
+        "curve-inventory",
+        "row-count"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 34,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 0,
+        "lasio": 8640
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15 A/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_TIME_MWD_3.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness",
+        "curve-inventory",
+        "row-count"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 34,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 0,
+        "lasio": 8640
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15 A/03.PRESSURE/FM_PRESS_RAW_RUN6_MWD_1.LAS",
+      "kind": "lasio-read-failure",
+      "detail": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+      "depthproofRejected": true
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15 A/03.PRESSURE/FM_PRESS_RAW_RUN6_MWD_2.LAS",
+      "kind": "lasio-read-failure",
+      "detail": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+      "depthproofRejected": true
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15 A/03.PRESSURE/FM_PRESS_RAW_RUN6_MWD_3.LAS",
+      "kind": "lasio-read-failure",
+      "detail": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+      "depthproofRejected": true
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15 A/03.PRESSURE/FM_PRESS_RAW_RUN6_MWD_4.LAS",
+      "kind": "lasio-read-failure",
+      "detail": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+      "depthproofRejected": true
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15 A/03.PRESSURE/FM_PRESS_RAW_RUN6_MWD_5.LAS",
+      "kind": "lasio-read-failure",
+      "detail": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+      "depthproofRejected": true
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15 A/03.PRESSURE/FM_PRESS_RAW_RUN6_MWD_6.LAS",
+      "kind": "lasio-read-failure",
+      "detail": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+      "depthproofRejected": true
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15 A/03.PRESSURE/FM_PRESS_RAW_RUN6_MWD_7.LAS",
+      "kind": "lasio-read-failure",
+      "detail": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+      "depthproofRejected": true
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15 A/03.PRESSURE/FM_PRESS_RAW_RUN6_MWD_8.LAS",
+      "kind": "lasio-read-failure",
+      "detail": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+      "depthproofRejected": true
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15 A/03.PRESSURE/FM_PRESS_RAW_RUN6_MWD_9.LAS",
+      "kind": "lasio-read-failure",
+      "detail": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+      "depthproofRejected": true
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15 A/05.PETROPHYSICAL INTERPRETATION/geomod09/NO_15_9-F-15_A_KLOGH_NEW.las",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 21,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 639,
+        "lasio": 639
+      },
+      "sharedIndexes": 576,
+      "valuesCompared": 1152,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15 A/08.VSP_VELOCITY/TZV_DEPTH_MD_COMPUTED_1.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 21,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 26446,
+        "lasio": 26446
+      },
+      "sharedIndexes": 21156,
+      "valuesCompared": 169248,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15 A/08.VSP_VELOCITY/TZV_TIME_SYNSEIS_1.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 4001,
+        "lasio": 4001
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15 A/08.VSP_VELOCITY/TZV_TIME_SYNSEIS_2.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 4001,
+        "lasio": 4001
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15 A/08.VSP_VELOCITY/TZV_TIME_SYNSEIS_3.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 4001,
+        "lasio": 4001
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15 A/08.VSP_VELOCITY/TZV_TIME_SYNSEIS_4.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 4001,
+        "lasio": 4001
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15 A/08.VSP_VELOCITY/VSPNI_COMPUTED_31.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 5000,
+        "lasio": 5000
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15 B/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_MWD_1.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 3,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 2117,
+        "lasio": 2117
+      },
+      "sharedIndexes": 1693,
+      "valuesCompared": 23702,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15 B/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_TIME_MWD_1.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness",
+        "curve-inventory",
+        "row-count"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 34,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 0,
+        "lasio": 8640
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15 B/03.PRESSURE/FM_PRESS_RAW_RUN11_MWD_1.LAS",
+      "kind": "lasio-read-failure",
+      "detail": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+      "depthproofRejected": true
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15 B/03.PRESSURE/FM_PRESS_RAW_RUN11_MWD_2.LAS",
+      "kind": "lasio-read-failure",
+      "detail": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+      "depthproofRejected": true
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15 B/03.PRESSURE/FM_PRESS_RAW_RUN11_MWD_3.LAS",
+      "kind": "lasio-read-failure",
+      "detail": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+      "depthproofRejected": true
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15 B/03.PRESSURE/FM_PRESS_RAW_RUN11_MWD_4.LAS",
+      "kind": "lasio-read-failure",
+      "detail": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+      "depthproofRejected": true
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15 B/05.PETROPHYSICAL INTERPRETATION/geomod09/NO_15_9-F-15_B_KLOGH_NEW.las",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 20,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 54,
+        "lasio": 54
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15 C/02.LWD_EWL/WLC_RAW_BHPR-GR-MECH_MWD_1.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 2428,
+        "lasio": 2428
+      },
+      "sharedIndexes": 1942,
+      "valuesCompared": 36898,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15 C/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_MWD_1.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 8,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 2047,
+        "lasio": 2047
+      },
+      "sharedIndexes": 1638,
+      "valuesCompared": 37674,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15 C/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_TIME_MWD_1.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness",
+        "curve-inventory",
+        "row-count"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 34,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 0,
+        "lasio": 8640
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15 C/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_TIME_MWD_2.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness",
+        "curve-inventory",
+        "row-count"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 34,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 0,
+        "lasio": 8640
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15 C/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_TIME_MWD_3.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness",
+        "curve-inventory",
+        "row-count"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 34,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 0,
+        "lasio": 8640
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15 C/03.PRESSURE/FM_PRESS_RAW_RUN14_MWD_1.LAS",
+      "kind": "lasio-read-failure",
+      "detail": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+      "depthproofRejected": true
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15 C/03.PRESSURE/FM_PRESS_RAW_RUN14_MWD_2.LAS",
+      "kind": "lasio-read-failure",
+      "detail": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+      "depthproofRejected": true
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15 C/03.PRESSURE/FM_PRESS_RAW_RUN14_MWD_3.LAS",
+      "kind": "lasio-read-failure",
+      "detail": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+      "depthproofRejected": true
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15 C/03.PRESSURE/FM_PRESS_RAW_RUN14_MWD_4.LAS",
+      "kind": "lasio-read-failure",
+      "detail": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+      "depthproofRejected": true
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15 C/03.PRESSURE/FM_PRESS_RAW_RUN14_MWD_5.LAS",
+      "kind": "lasio-read-failure",
+      "detail": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+      "depthproofRejected": true
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15 C/03.PRESSURE/FM_PRESS_RAW_RUN14_MWD_6.LAS",
+      "kind": "lasio-read-failure",
+      "detail": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+      "depthproofRejected": true
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15 C/03.PRESSURE/FM_PRESS_RAW_RUN14_MWD_7.LAS",
+      "kind": "lasio-read-failure",
+      "detail": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+      "depthproofRejected": true
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15 C/03.PRESSURE/FM_PRESS_RAW_RUN14_MWD_8.LAS",
+      "kind": "lasio-read-failure",
+      "detail": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+      "depthproofRejected": true
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15 C/05.PETROPHYSICAL INTERPRETATION/geomod09/NO_15_9-F-15_C_KLOGH_NEW.las",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 22,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 237,
+        "lasio": 237
+      },
+      "sharedIndexes": 214,
+      "valuesCompared": 428,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15 C/12.BIOSTRAT/NO_15_9-F-15_C.las",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 21,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 4345,
+        "lasio": 4345
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15 D/05.PETROPHYSICAL INTERPRETATION/WLC_PETRO_COMPUTED_INPUT_1.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 9,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 45391,
+        "lasio": 45391
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-15 D/05.PETROPHYSICAL INTERPRETATION/WLC_PETRO_COMPUTED_OUTPUT_1.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 12198,
+        "lasio": 12198
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-4/02.LWD_EWL/Run4_EcoScope_Processed_Data/Volve_15_9_F_4_LWD_Run4_EcoScope_CRC_PrePlus_Basic_Logs.las",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 22,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1650,
+        "lasio": 1650
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-4/02.LWD_EWL/Run4_EcoScope_Processed_Data/Volve_15_9_F_4_LWD_Run4_EcoScope_EcoView_CRC_Interpretation_Customer.las",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 3,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1318,
+        "lasio": 1318
+      },
+      "sharedIndexes": 1054,
+      "valuesCompared": 60078,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-4/02.LWD_EWL/Run5_EcoScope_Processed_Data/Volve_15_9_F_4_LWD_Run5_EcoScope_CRC_PrePlus_Basic_Logs.las",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 22,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 3636,
+        "lasio": 3636
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-4/02.LWD_EWL/Run5_EcoScope_Processed_Data/Volve_15_9_F_4_LWD_Run5_EcoScope_EcoView_CRC_Interpretation_Customer.las",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 3,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 3531,
+        "lasio": 3531
+      },
+      "sharedIndexes": 2825,
+      "valuesCompared": 163850,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-4/02.LWD_EWL/WLC_RAW_BHPR-GR-MECH_MWD_1.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 12,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 5589,
+        "lasio": 5589
+      },
+      "sharedIndexes": 4471,
+      "valuesCompared": 116246,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-4/02.LWD_EWL/WL_COMPUTED_CAL-DEN-ELEM-GR-NEU-REMP_MWD_1.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 3,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1318,
+        "lasio": 1318
+      },
+      "sharedIndexes": 1054,
+      "valuesCompared": 60078,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-4/02.LWD_EWL/WL_COMPUTED_CAL-DEN-ELEM-GR-NEU-REMP_MWD_2.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 3,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 3531,
+        "lasio": 3531
+      },
+      "sharedIndexes": 2825,
+      "valuesCompared": 163850,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-4/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_MWD_2.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 7,
+        "info": 1
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 7397,
+        "lasio": 7397
+      },
+      "sharedIndexes": 6658,
+      "valuesCompared": 99870,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-4/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_MWD_3.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 3,
+        "info": 1
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 9380,
+        "lasio": 9380
+      },
+      "sharedIndexes": 8443,
+      "valuesCompared": 109759,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-4/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_TIME_MWD_1.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness",
+        "curve-inventory",
+        "row-count"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 34,
+        "warning": 2,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 0,
+        "lasio": 8640
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-4/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_TIME_MWD_2.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness",
+        "curve-inventory",
+        "row-count"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 1,
+        "error": 34,
+        "warning": 3,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 0,
+        "lasio": 17280
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-4/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_TIME_MWD_3.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness",
+        "curve-inventory",
+        "row-count"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 34,
+        "warning": 12,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 0,
+        "lasio": 17280
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-4/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_TIME_MWD_4.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness",
+        "curve-inventory",
+        "row-count"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 1,
+        "error": 34,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 0,
+        "lasio": 17280
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-4/05.PETROPHYSICAL INTERPRETATION/geomod09/NO_15_9-F-4_KLOGH_NEW.las",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 20,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1147,
+        "lasio": 1147
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-4/10.PRODUCTION LOGS/RST Sept 2010/no_15_9-f-4_rstd_0910.las",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 21,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1123,
+        "lasio": 1123
+      },
+      "sharedIndexes": 1010,
+      "valuesCompared": 6060,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-4/10.PRODUCTION LOGS/RST Sept 2010/no_15_9-f-4_rstd_0910_1.las",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 22,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1227,
+        "lasio": 1227
+      },
+      "sharedIndexes": 1104,
+      "valuesCompared": 7728,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-4/10.PRODUCTION LOGS/RST Sept 2010/no_15_9-f-4_rstd_0910_2.las",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1272,
+        "lasio": 1272
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-4/10.PRODUCTION LOGS/RST Sept 2012/no_15_9-f-4_rstd_0912_ic.las",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 1
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1284,
+        "lasio": 1284
+      },
+      "sharedIndexes": 1027,
+      "valuesCompared": 7189,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-4/10.PRODUCTION LOGS/RST Sept 2012/no_15_9-f-4_rstd_0912_ic1.las",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1382,
+        "lasio": 1382
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-4/10.PRODUCTION LOGS/RST Sept 2012/no_15_9-f-4_rstd_0912_ic2.las",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1373,
+        "lasio": 1373
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-4/10.PRODUCTION LOGS/RST Sept 2012/no_15_9-f-4_rstd_0912_ic3.las",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1050,
+        "lasio": 1050
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-4/10.PRODUCTION LOGS/RST Sept 2012/no_15_9-f-4_rstd_0912_ic_nocor.las",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 20,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1283,
+        "lasio": 1283
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-4/10.PRODUCTION LOGS/RST Sept 2012/no_15_9-f-4_rstd_0912_sig1.las",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1630,
+        "lasio": 1630
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-5/02.LWD_EWL/WLC_RAW_BHPR-GR-MECH_MWD_1.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 6,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 5901,
+        "lasio": 5901
+      },
+      "sharedIndexes": 4721,
+      "valuesCompared": 75536,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-5/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_MWD_1.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 2,
+        "info": 1
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 8104,
+        "lasio": 8104
+      },
+      "sharedIndexes": 7293,
+      "valuesCompared": 123981,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-5/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_MWD_2.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 9,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 10680,
+        "lasio": 10680
+      },
+      "sharedIndexes": 8544,
+      "valuesCompared": 187968,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-5/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_TIME_MWD_1.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness",
+        "curve-inventory",
+        "row-count"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 34,
+        "warning": 2,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 0,
+        "lasio": 8640
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-5/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_TIME_MWD_2.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness",
+        "curve-inventory",
+        "row-count"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 34,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 0,
+        "lasio": 8640
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-5/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_TIME_MWD_3.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness",
+        "curve-inventory",
+        "row-count"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 34,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 0,
+        "lasio": 8640
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-5/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_TIME_MWD_4.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness",
+        "curve-inventory",
+        "row-count"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 34,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 0,
+        "lasio": 8640
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-5/03.PRESSURE/FM_PRESS_RAW_RUN5_MWD_1.LAS",
+      "kind": "lasio-read-failure",
+      "detail": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+      "depthproofRejected": true
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-5/03.PRESSURE/FM_PRESS_RAW_RUN5_MWD_2.LAS",
+      "kind": "lasio-read-failure",
+      "detail": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+      "depthproofRejected": true
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-5/03.PRESSURE/FM_PRESS_RAW_RUN5_MWD_3.LAS",
+      "kind": "lasio-read-failure",
+      "detail": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+      "depthproofRejected": true
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-5/03.PRESSURE/FM_PRESS_RAW_RUN5_MWD_4.LAS",
+      "kind": "lasio-read-failure",
+      "detail": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+      "depthproofRejected": true
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-5/03.PRESSURE/FM_PRESS_RAW_RUN5_MWD_5.LAS",
+      "kind": "lasio-read-failure",
+      "detail": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+      "depthproofRejected": true
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-5/03.PRESSURE/FM_PRESS_RAW_RUN5_MWD_6.LAS",
+      "kind": "lasio-read-failure",
+      "detail": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+      "depthproofRejected": true
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-5/03.PRESSURE/FM_PRESS_RAW_RUN5_MWD_7.LAS",
+      "kind": "lasio-read-failure",
+      "detail": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+      "depthproofRejected": true
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-5/03.PRESSURE/FM_PRESS_RAW_RUN5_MWD_8.LAS",
+      "kind": "lasio-read-failure",
+      "detail": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+      "depthproofRejected": true
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-5/05.PETROPHYSICAL INTERPRETATION/geomod09/NO_15_9-F-5_KLOGH_NEW.las",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 20,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1577,
+        "lasio": 1577
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-5/10.PRODUCTION LOGS/RST Nov 2015/no_15_9-f-5_rstd_1115.las",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1278,
+        "lasio": 1278
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-5/10.PRODUCTION LOGS/RST Nov 2015/no_15_9-f-5_rstd_1115_1.las",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 20,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 433,
+        "lasio": 433
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-5/10.PRODUCTION LOGS/RST Nov 2015/no_15_9-f-5_rstd_1115_ic1.las",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 2,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 486,
+        "lasio": 486
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-5/10.PRODUCTION LOGS/RST Nov 2015/no_15_9-f-5_rstd_1115_ic2.las",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 2,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 460,
+        "lasio": 460
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-5/10.PRODUCTION LOGS/RST Nov 2015/no_15_9-f-5_rstd_1115_ic3.las",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 2,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 389,
+        "lasio": 389
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-5/10.PRODUCTION LOGS/RST Nov 2015/no_15_9-f-5_rstd_1115_ic4.las",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 2,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 460,
+        "lasio": 460
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-5/10.PRODUCTION LOGS/RST Nov 2015/no_15_9-f-5_rstd_1115_sig1.las",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 2,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1299,
+        "lasio": 1299
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-5/10.PRODUCTION LOGS/RST Nov 2015/no_15_9-f-5_rstd_1115_sig1_ds.las",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1305,
+        "lasio": 1305
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-5/10.PRODUCTION LOGS/RST Nov 2015/no_15_9-f-5_rstd_1115_sig1_shift.las",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 1
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 3,
+        "lasio": 3
+      },
+      "sharedIndexes": 2,
+      "valuesCompared": 4,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-5/10.PRODUCTION LOGS/RST Sept 2012/no_15_9-f-5_rstd_0912.las",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 20,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1168,
+        "lasio": 1168
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-5/10.PRODUCTION LOGS/RST Sept 2012/no_15_9-f-5_rstd_0912_ic1.las",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1251,
+        "lasio": 1251
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-5/10.PRODUCTION LOGS/RST Sept 2012/no_15_9-f-5_rstd_0912_ic2.las",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1267,
+        "lasio": 1267
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-5/10.PRODUCTION LOGS/RST Sept 2012/no_15_9-f-5_rstd_0912_ic3.las",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1273,
+        "lasio": 1273
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-5/10.PRODUCTION LOGS/RST Sept 2012/no_15_9-f-5_rstd_0912_sig1.las",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1332,
+        "lasio": 1332
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-7/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_MWD_1.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 4,
+        "info": 1
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1534,
+        "lasio": 1534
+      },
+      "sharedIndexes": 1241,
+      "valuesCompared": 23579,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-7/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_TIME_MWD_1.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness",
+        "curve-inventory",
+        "row-count"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 34,
+        "warning": 7,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 0,
+        "lasio": 4320
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-7/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_TIME_MWD_2.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness",
+        "curve-inventory",
+        "row-count"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 34,
+        "warning": 7,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 0,
+        "lasio": 1800
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-7/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_TIME_MWD_3.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness",
+        "curve-inventory",
+        "row-count"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 34,
+        "warning": 3,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 0,
+        "lasio": 8640
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-7/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_TIME_MWD_4.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness",
+        "curve-inventory",
+        "row-count"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 34,
+        "warning": 6,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 0,
+        "lasio": 8640
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-7/04.COMPOSITE/WLC_PETROPHYSICAL_COMPOSITE.las",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 17,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 5538,
+        "lasio": 5538
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-9/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_MWD_1.LAS",
+      "kind": "compared",
+      "divergences": [],
+      "depthproofRejected": false,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1136,
+        "lasio": 1136
+      },
+      "sharedIndexes": 909,
+      "valuesCompared": 11817,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-9/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_TIME_MWD_1.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness",
+        "curve-inventory",
+        "row-count"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 34,
+        "warning": 0,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 0,
+        "lasio": 6480
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-9 A/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_MWD_1.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 22,
+        "warning": 9,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 3814,
+        "lasio": 3814
+      },
+      "sharedIndexes": 3051,
+      "valuesCompared": 57969,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-9 A/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_MWD_2.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 22,
+        "warning": 9,
+        "info": 0
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 1450,
+        "lasio": 1450
+      },
+      "sharedIndexes": 1160,
+      "valuesCompared": 25520,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-9 A/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_TIME_MWD_1.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness",
+        "row-count"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 24,
+        "warning": 10,
+        "info": 1
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 0,
+        "lasio": 11161
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    },
+    {
+      "file": "/tmp/volve-corpus/Well_logs_pr_WELL/15_9-F-9 A/02.LWD_EWL/WL_RAW_BHPR-GR-MECH_TIME_MWD_2.LAS",
+      "kind": "compared",
+      "divergences": [
+        "strictness",
+        "row-count"
+      ],
+      "depthproofRejected": true,
+      "depthproofCounts": {
+        "fatal": 0,
+        "error": 24,
+        "warning": 11,
+        "info": 1
+      },
+      "lasioWarnings": 0,
+      "lasioWarningExamples": [],
+      "rowCounts": {
+        "depthproof": 0,
+        "lasio": 3421
+      },
+      "sharedIndexes": 0,
+      "valuesCompared": 0,
+      "numericMismatches": 0,
+      "nullMismatches": 0,
+      "examples": []
+    }
+  ]
+}
