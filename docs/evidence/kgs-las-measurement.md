@@ -42,18 +42,21 @@ The artifact is not evenly distributed through time. It is an era:
 |---|---|---|---|
 | 2021 | 592 | 65% | 61% |
 | 2022 | 264 | 16% | 0% |
-| 2023 | 708 | **100%** | 96% |
+| 2023 | 708 | **99.9%** | 96% |
 | 2024 | 3,810 | **98%** | **98%** |
 | 2025 | 2,715 | 36% | 0% |
 | 2026 | 374 | 8% | 0% |
 
-In 2023, every single LAS file submitted to the archive carried hard conformance errors.
-In 2024, 98% did — and 98% carried the same line-ending corruption, a mechanical signature
-of one broken conversion pipeline operating at scale. Then the artifact vanishes from the
-2025–2026 submissions entirely. Something corrupted an entire state's regulatory intake for
-two years; something fixed it; **no tool anywhere in the chain ever said a word**, because
-every lenient reader silently absorbs the corruption. The permanent public archive now
-serves these bytes to every researcher, operator and regulator who downloads them.
+In 2023, all but one of the 708 LAS files submitted to the archive carried hard
+conformance errors — and 96% carried the line-ending corruption. In 2024 the artifact
+reached near-total saturation: 98% of 3,810 submissions. The year-resolved distribution is
+not simple decay but something stranger and more forensic: heavy presence in 2021 (61%),
+absence in 2022 (0%), peak saturation across 2023–2024, then complete absence again in
+2025–2026 — the signature of specific conversion pipelines entering and leaving the
+submission chain, each mechanically visible in the bytes. Whatever its causes, **no tool
+anywhere in the chain ever said a word**, because every lenient reader silently absorbs
+the corruption. The permanent public archive now serves these bytes to every researcher,
+operator and regulator who downloads them.
 
 This is what format decay looks like in the wild: not gradual rot, but a datable,
 mechanical, archive-scale event — invisible until measured.
