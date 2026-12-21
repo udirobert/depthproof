@@ -61,19 +61,19 @@ operator and regulator who downloads them.
 This is what format decay looks like in the wild: not gradual rot, but a datable,
 mechanical, archive-scale event — invisible until measured.
 
-## The lenient toolchain on 8,110 files: replication at scale
+## The lenient toolchain on all 8,463 files: replication at scale
 
 The committed differential harness (`scripts/differential_lasio.py`; lasio 0.34,
 development-only) ran both parsers across the corpus:
 
 | Behavior | Files | Notes |
 |---|---|---|
-| lasio reads files DepthProof rejects, **zero warnings** | **5,594 / 5,594 — all of them** | Every strictness divergence in the corpus is invisible to the lenient reader |
-| lasio fabrication mode | 31 files, 108,587 rows | Plausible-looking arrays manufactured from invalid bytes |
-| lasio opaque crashes | 31 | Unhandled exceptions, no line-precise evidence |
+| lasio reads files DepthProof rejects, **zero warnings** | **5,832 / 5,832 — all of them** | Every strictness divergence in the corpus is invisible to the lenient reader |
+| lasio fabrication mode | 34 files, 119,452 rows | Plausible-looking arrays manufactured from invalid bytes |
+| lasio opaque crashes | 37 | Unhandled exceptions, no line-precise evidence |
 | **Measurement disagreement** | **2 files** | See below — the first measured instances in any corpus |
 
-On files both parsers accept: **14,864,733 measurement values compared, zero numeric
+On files both parsers accept: **14,988,003 measurement values compared, zero numeric
 mismatches** — the strictness-is-free result replicates on a third corpus type.
 
 ## Case study: how one echoed line destroys a dataset
@@ -140,5 +140,3 @@ python3 scripts/differential_lasio.py /path/to/kgs-las --recursive --json
   in pre-2021 submissions is an open measurement question, not an assumption either way.
 - The artifact's origin — submitter software versus archive-side ingestion processing — is
   not identifiable from the bytes alone. What is measurable is what the archive serves today.
-- 353 files (one analysis shard) are excluded from the differential totals if noted; the
-  scan totals always cover the full 8,463.
