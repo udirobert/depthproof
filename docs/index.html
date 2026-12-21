@@ -2,9 +2,9 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DepthProof — every byte accounted for</title>
-<meta name="description" content="Strict, zero-dependency LAS 2.0 well-log validation and semantic diffing. Measured evidence: 7.9M values compared, zero leniency.">
+<meta name="description" content="Strict, zero-dependency LAS 2.0 well-log validation and semantic diffing. Measured across regulatory and training corpora: the lenient toolchain crashes, fabricates, or stays silent. Strictness costs nothing.">
 <meta property="og:title" content="DepthProof — strict LAS well-log validation with evidence">
-<meta property="og:description" content="Lenient parsers silently repair broken well-log files. DepthProof parses strictly, diffs semantically, and proves everything: 7,932,004 measurement values compared, zero interpretation disagreement.">
+<meta property="og:description" content="52.2% of the world's most-used well-log dataset violates the LAS format — and the standard toolchain crashes, fabricates plausible data, or stays silent. DepthProof parses strictly, diffs semantically, and proves everything.">
 <meta property="og:image" content="https://udirobert.github.io/depthproof/img/html-report.png">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c0d10'/%3E%3Cpath d='M8 4v24M8 4h6l3 5-4 4 5 4-3 4 4 4-4 3' stroke='%233ddc84' stroke-width='2.4' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -146,7 +146,7 @@ h2 { font-size: clamp(26px, 4vw, 36px); font-weight: 750; letter-spacing: -0.02e
 }
 .term-head { padding: 10px 16px; border-bottom: 1px solid var(--rule); display: flex; gap: 7px; align-items: center; }
 .term-dot { width: 10px; height: 10px; border-radius: 50%; background: #2c2f38; }
-.term-body { padding: 18px 20px; font-family: ui-monospace, monospace; font-size: 13px; line-height: 1.85; overflow-x: auto; }
+.term-body { padding: 18px 20px; font-family: ui-monospace, monospace; font-size: 13px; line-height: 1.85; overflow-x: auto; white-space: pre-wrap; }
 .term-body .c { color: var(--faint); }
 .term-body .g { color: var(--gr); }
 .term-body .y { color: var(--amber); }
@@ -281,6 +281,25 @@ footer .foot-links { display: flex; gap: 22px; flex-wrap: wrap; }
     <div class="stat"><div class="n">108 / 108 silent</div><div class="l">files DepthProof rejects with hard, line-precise evidence, lasio reads without emitting a single warning. Every strictness divergence in the corpus is invisible to the lenient reader.</div></div>
     <div class="stat"><div class="n">5,752,629</div><div class="l">measurement values compared on files both parsers accept — zero numeric mismatches, zero null mismatches. Strictness costs nothing in measurement fidelity. Lenience buys nothing but silence.</div></div>
     <div class="stat"><div class="n amb">0.0001 m off-grid</div><div class="l">the signature of feet→meter conversion rounding — 661 depth-grid violations invisible to every lenient reader, because lenient pipelines never check whether depths land on the mandated grid.</div></div>
+  </div>
+  <div class="term" style="margin-top:34px;">
+    <div class="term-head"><span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span></div>
+    <div class="term-body"><span class="c"># The same bytes, two readings. WL_RAW_BHPR-GR-MECH_TIME_MWD_3.LAS — 16 MB, real Volve drilling data.</span>
+<span class="c"># Inside the file: the index column is clock times, the second column is dates-as-text.</span>
+<span class="w">STRT.           08-FEB-2008 09:41:01 : START INDEX</span>
+<span class="w">~A TIME       DATE       DEPT       BPOS       HKLD …</span>
+<span class="w">09:41:01 08-Feb-08    -999.25    46.1779    29.1844 …</span>
+
+<span class="y">❯</span> <span class="w">python3 -c "import lasio; lasio.read('WL_RAW_BHPR-GR-MECH_TIME_MWD_3.LAS')"</span>
+<span class="c"># warnings emitted: 0 &nbsp;·&nbsp; rows returned: 44,767 &nbsp;·&nbsp; curves: 32</span>
+<span class="c"># the index array is literally strings: ['09:41:01' '09:41:06' '09:41:11']</span>
+<span class="errn" style="color:#e07060"># a normal-looking dataframe. nothing warns. nothing is a depth-indexed measurement.</span>
+
+<span class="y">$</span> <span class="w">python3 -m depthproof validate WL_RAW_BHPR-GR-MECH_TIME_MWD_3.LAS</span>
+<span class="g">DP035 ERROR at line 8: STRT value '08-FEB-2008 09:41:01' is not a number</span>
+<span class="g">DP015 ERROR at line 69: '09:41:01' is not an integer or decimal floating-point value</span>
+<span class="g">DP015 ERROR at line 69: '08-Feb-08' is not an integer or decimal floating-point value</span>
+<span class="c"># 0 fatal, 34 errors, 12 warnings — line-precise · semantic fingerprint: refused for invalid input</span></div>
   </div>
   <div class="prose" style="margin-top:26px;"><p>Violation anatomy, audit-the-auditor notes and reproduction commands: <a href="https://github.com/udirobert/depthproof/blob/main/docs/evidence/volve-las-measurement.md">the full measurement writeup &rarr;</a></p></div>
 </div></section>
